@@ -1,0 +1,5 @@
+@model Wakeel.Controllers.BankEntry
+@{Layout=null;}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تطبيق البنك التجريبي</title><link rel="stylesheet" href="/shared/design-tokens.css"><link rel="stylesheet" href="/shared/client-update.css"><link rel="stylesheet" href="/shared/flow.css"></head><body><main class="cliq-sheet"><span class="cliq-badge">محاكاة، لا أموال حقيقية</span><h1>تطبيق البنك التجريبي</h1><h2>@Model.Recipient</h2><p>@Model.Amount د.أ · <bdi>@Model.Reference</bdi></p>
+@if(Model.State=="Processing"){<form method="post">@Html.AntiForgeryToken()<button class="wf-button primary" formaction="/sim/bank/@Model.Reference/approve">موافقة</button><button class="wf-button" formaction="/sim/bank/@Model.Reference/reject">رفض</button><button class="wf-button" formaction="/sim/bank/@Model.Reference/wait">تركه ينتهي</button></form>}
+else{<p role="status">@(Model.State switch {"Paid"=>"تم الدفع","Failed"=>"رُفض الدفع",_=>"انتهت المحاولة"})</p>}<p>يمكنك العودة إلى نافذة وكيل لمتابعة الحالة.</p></main></body></html>

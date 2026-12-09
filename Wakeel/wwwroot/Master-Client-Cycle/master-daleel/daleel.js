@@ -1,0 +1,9 @@
+(() => {"use strict";const D=WakeelData,U=WakeelFlow,id=new URLSearchParams(location.search).get("draft"),form=U.$("createRequestForm");
+const fields={title:"daleelTitle",targetDays:"daleelDays",applicationUrl:"applicationUrl",description:"daleelDescription"};
+if(id){const r=D.request(id);if(r?.type==="daleel"&&D.canEdit(r)&&r.owner===window.WakeelData.uid&&!r.deletedAt)Object.entries(fields).forEach(([k,v])=>U.$(v).value=r[k]||"");else {form.hidden=true;U.toast("المسودة غير متاحة.");return;}}
+const input=()=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,U.$(v).value.trim()]));
+async function save(status){const result=await D.createDaleel(input(),status,id);if(U.check(result))location.href=status==="draft"?"../master-my-requests/my-requests.html":"../master-posted-requests/posted-requests.html";}
+const editingId=id;if(editingId&&D.request(editingId)?.status!=="draft"){form.querySelector(".btn-draft").hidden=true;const heading=document.querySelector("h1");if(heading)heading.textContent="تعديل الطلب";const note=document.createElement("p");note.className="wf-help";note.textContent="حفظ التعديل يُلغي العروض السابقة واختيار الوكيل والمطالبة غير المدفوعة. سيحتاج الوكلاء لتقديم عروض جديدة.";form.prepend(note);}
+form.querySelector(".btn-draft").addEventListener("click",()=>save("draft"));
+form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const v=input();U.open("مراجعة طلب دليلك",'<dl class="wf-details"><div><dt>اسم الطلب</dt><dd>'+U.esc(v.title)+'</dd></div><div><dt>المهلة</dt><dd>'+U.esc(v.targetDays)+' أيام</dd></div><div><dt>رابط التقديم</dt><dd dir="ltr" style="overflow-wrap:anywhere">'+U.esc(v.applicationUrl)+'</dd></div></dl><p>ستختار موعد الجلسة وسعرها من عروض الوكلاء. تضاف رسوم المنصة: 1 د.أ.</p><button class="wf-button primary" id="publishDaleel">طرح طلب دليلك</button>');U.$("publishDaleel").addEventListener("click",()=>save("published"));});
+})();

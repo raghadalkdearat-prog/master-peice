@@ -1,0 +1,179 @@
+@{ Layout = null; }
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<script defer src="../../shared/service-details.js"></script>
+<meta charset="utf-8"/>
+@await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إنشاء طلب دليلك | وكيل</title>
+
+
+
+<link href="../master-creat-request/creat-request.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../shared/shared.css">
+<link rel="stylesheet" href="../../shared/flow.css">
+<script src="../../shared/account-schema.js" defer></script>
+<script src="../../shared/service-catalog.js" defer></script>
+<script src="../../shared/wakeel-data.js" defer></script>
+<script src="../../shared/daleel-ui.js" defer></script>
+<script src="../../shared/car-ui.js" defer></script>
+<link rel="stylesheet" href="../../shared/car.css">
+<link rel="stylesheet" href="../../shared/client-form-refinements.css">
+<script src="../../shared/demo-session.js" defer></script>
+<script src="../../shared/contact-config.js" defer></script>
+<script src="../../shared/chrome-contact.js" defer></script>
+<script src="../../shared/payment-provider.js?v=checkout-2" defer></script>
+<script src="../../shared/flow-ui.js" defer></script>
+<script src="../../shared/payment-ui.js?v=checkout-2" defer></script>
+<script src="../../shared/review-ui.js" defer></script>
+<link rel="stylesheet" href="../../shared/client-update.css">
+<link rel="stylesheet" href="../../shared/client-refresh.css">
+<link rel="stylesheet" href="../../shared/client-assistant.css">
+<script src="../../shared/client-assistant.js" defer></script>
+<link rel="stylesheet" href="../../shared/design-tokens.css">
+<link rel="stylesheet" href="../../shared/sidebar.css">
+<script defer src="../../shared/sidebar.js"></script>
+
+<script src="../../shared/communication-ui.js" defer></script>
+<script src="../../shared/documents-ui.js" defer></script>
+<script src="../../shared/session-reminders.js" defer></script>
+</head>
+<body>
+  <div id="shared-navbar" class="landing-chrome"></div>
+<!-- ========== Icons ========== -->
+<svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-user" viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M4 21a8 8 0 0 1 16 0"></path>
+</symbol>
+<symbol id="i-logout" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+</symbol>
+<symbol id="i-grid" viewbox="0 0 24 24">
+<rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+</symbol>
+<symbol id="i-file" viewbox="0 0 24 24">
+<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path>
+<path d="M13 2v7h7M8 13h8M8 17h6"></path>
+</symbol>
+<symbol id="i-plus" viewbox="0 0 24 24">
+<path d="M12 5v14M5 12h14"></path>
+</symbol>
+<symbol id="i-wallet" viewbox="0 0 24 24">
+<rect height="16" rx="3" width="20" x="2" y="5"></rect>
+<path d="M2 9h20M6 5V3h13M17 15h1"></path>
+</symbol>
+<symbol id="i-bell" viewbox="0 0 24 24">
+<path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
+</symbol>
+<symbol id="i-help" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M9.6 9a2.5 2.5 0 1 1 4.6 1.5c-.5.7-2.2 1.3-2.2 3.2M12 17.5h.01"></path>
+</symbol>
+<symbol id="i-sparkles" viewbox="0 0 24 24">
+<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 17l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path>
+</symbol>
+<symbol id="i-upload" viewbox="0 0 24 24">
+<path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"></path>
+</symbol>
+<symbol id="i-shield" viewbox="0 0 24 24">
+<path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6l9-4Z"></path>
+<path d="m8 12 3 3 5-5"></path>
+</symbol>
+<symbol id="i-chevron" viewbox="0 0 24 24">
+<path d="m9 18 6-6-6-6"></path>
+</symbol>
+<symbol id="i-menu" viewbox="0 0 24 24">
+<path d="M4 7h16M4 12h16M4 17h16"></path>
+</symbol>
+<symbol id="i-check" viewbox="0 0 24 24">
+<path d="m4 12 5 5L20 6"></path>
+</symbol>
+</svg>
+
+<!-- ======================================
+       CLIENT LAYOUT
+  ======================================= -->
+<div class="app-shell">
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
+<!-- ======================================
+         CREATE REQUEST CONTENT
+    ======================================= -->
+<main class="main-content">
+<!-- Page Header -->
+<div class="page-heading">
+<div>
+<div class="breadcrumb">
+<a href="../master-client-dash/client-dash.html">لوحة التحكم</a>
+<svg><use href="#i-chevron"></use></svg>
+<span>إنشاء طلب دليلك</span>
+</div>
+<h1>إنشاء طلب دليلك</h1>
+<p>قدّم طلبك الإلكتروني بمساعدة وكيل خلال جلسة مباشرة عبر Zoom.</p>
+</div>
+<span class="draft-label">
+<span></span>
+          طلب جديد
+        </span>
+</div>
+<div class="request-layout">
+<!-- Main Form -->
+<div class="request-main">
+<!-- Step Indicator -->
+<div aria-label="مراحل إنشاء الطلب" class="stepper">
+<div class="step active">
+<span>1</span>
+<strong>تفاصيل طلب دليلك</strong>
+</div>
+<div class="step-line"></div>
+<div class="step">
+<span>2</span>
+<strong>المراجعة</strong>
+</div>
+<div class="step-line"></div>
+<div class="step">
+<span>3</span>
+<strong>النشر</strong>
+</div>
+</div>
+<!-- Form -->
+<form class="request-form" enctype="multipart/form-data" id="createRequestForm" method="post">
+<section class="form-card"><div class="section-heading"><span class="section-number">01</span><div><h2>ما الطلب الذي تحتاج مساعدة في تقديمه؟</h2><p>يعرض الوكلاء سعر الجلسة وموعدها، وأنت تختار الأنسب.</p></div></div>
+<div class="form-group"><label for="daleelTitle">اسم الطلب <em>*</em></label><input id="daleelTitle" required minlength="3" maxlength="120" placeholder="مثل: طلب القبول الموحد أو التقديم لوظيفة"></div>
+<div class="form-row"><div class="form-group"><label for="daleelDays">خلال كم يوم يجب تقديم الطلب؟ <em>*</em></label><input id="daleelDays" type="number" min="1" max="365" step="1" required placeholder="مثال: 7"></div><div class="form-group"><label for="applicationUrl">رابط التقديم المباشر <em>*</em></label><input id="applicationUrl" type="url" dir="ltr" required maxlength="2000" placeholder="https://..."></div></div>
+<div class="form-group"><label for="daleelDescription">تفاصيل إضافية (اختياري)</label><textarea id="daleelDescription" rows="4" maxlength="3000" placeholder="أي معلومات تساعد الوكيل على فهم طلبك"></textarea></div></section>
+<!-- Form Actions -->
+<div class="form-actions">
+<a class="btn-cancel" href="../master-client-dash/client-dash.html">
+                إلغاء
+              </a>
+<div class="action-buttons">
+<button class="btn-draft" type="button">حفظ كمسودة</button>
+<button class="btn-next" type="submit">متابعة وطرح المعاملة ←</button>
+</div>
+</div>
+</form>
+</div>
+<!-- ======================================
+             RIGHT-SIDE INFO PANELS
+        ======================================= -->
+<aside class="request-aside"><section class="wk-journey"><div class="wk-journey-head"><span class="wk-overline">معك خطوة بخطوة</span><h3>كيف يعمل دليلك؟</h3><p>مساعدة مباشرة في تقديم طلبك، من أول خطوة.</p></div><ol><li><div><strong>حدّد طلبك</strong><p>اكتب اسم الطلب ورابط التقديم والمهلة المتاحة.</p></div></li><li><div><strong>اختر الجلسة الأنسب</strong><p>قارن السعر والتقييم والموعد المقترح.</p></div></li><li><div><strong>ثبّت موعدك</strong><p>ادفع سعر الجلسة + دينار رسوم المنصة.</p></div></li><li><div><strong>قدّم طلبك مع الوكيل</strong><p>انضم للجلسة داخل الموقع في الموعد المتفق عليه.</p></div></li></ol></section><section class="tips-card daleel-pre-session" aria-labelledby="daleelPreTitle"><div class="daleel-pre-title"><span class="daleel-pre-icon" aria-hidden="true">✓</span><div><span class="daleel-pre-label">نصائح قبل الحجز</span><h3 id="daleelPreTitle">قبل اختيار الجلسة</h3></div></div><div class="daleel-pre-copy"><p>تأكد من أن رابط التقديم يعمل، وأن الموعد المقترح يناسبك ويسبق انتهاء مهلة الطلب.</p><p>تتأكد الجلسة بعد الدفع. يُفتح اجتماع الفيديو داخل الموقع عند حلول الموعد بعد تأكيد الدفع.</p></div></section></aside>
+</div>
+</main>
+</div>
+<div id="shared-footer" class="landing-chrome"></div>
+
+<script src="../shared/shared.js" defer></script>
+<script src="daleel.js" defer></script><script src="../wakeel-client-links.js" defer></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,5 @@
+(() => {"use strict";
+const D=AgentData,U=AgentUI,F=WakeelFlow,W=WakeelData;
+F.fillSelect(U.$("ministry"),W.serviceTypes,"كل الخدمات");F.fillSelect(U.$("governorate"),WakeelAccount.provinces,"كل المحافظات");[U.$("ministry"),U.$("governorate")].forEach(F.enhance);
+function render(){const rows=D.state.requests.filter(r=>r.status==="open"&&r.visibility!=="hidden"&&(!D.offer(r.id)||!["rejected","blocked"].includes(D.offer(r.id).status))&&W.matchesRequest(r,U.$("ministry").value,U.$("governorate").value,U.$("search").value));U.$("resultCount").textContent=rows.length+" طلبات";U.$("requestCards").innerHTML=rows.length?rows.map(U.card).join(""):U.empty();}
+["ministry","governorate"].forEach(id=>U.$(id).addEventListener("change",render));U.$("search").addEventListener("input",render);U.$("resetFilters").addEventListener("click",()=>{U.$("search").value="";["ministry","governorate"].forEach(id=>{U.$(id).value="";F.refreshSelect(U.$(id));});render();});window.addEventListener("wakeel:change",render);render();})();

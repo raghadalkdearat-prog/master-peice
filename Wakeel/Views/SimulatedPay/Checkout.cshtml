@@ -1,0 +1,10 @@
+
+@{ Layout = null; var cliq=ViewData["Cliq"] as Wakeel.Controllers.CheckoutSummary; }
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدفع | وكيل</title><link rel="stylesheet" href="/shared/design-tokens.css"><link rel="stylesheet" href="/shared/flow.css"><link rel="stylesheet" href="/Master-Client-Cycle/master-payments/payments.css"><style>#cliqStatus [hidden]{display:none}#cliqStatus progress{max-width:100%;accent-color:var(--color-teal)}#cliqStatus [role=status]{min-height:2em}.wf-card bdi{overflow-wrap:anywhere}</style>@if(cliq!=null){<link rel="stylesheet" href="/shared/client-update.css?v=bank-flow-1">}</head>
+<body>
+@if(cliq!=null){
+<main class="cliq-sheet"><header class="cliq-heading"><h1 id="cliqHeading" tabindex="-1">متابعة الدفع</h1><a class="wf-button" href="/Master-Client-Cycle/master-request-details/request-details.html?id=@cliq.RequestId" aria-label="العودة للطلب">×</a></header>
+<div id="cliqStandalone"></div></main>
+<script type="application/json" id="cliqInitial">@Json.Serialize(new { summary=cliq,simulated=ViewData["Simulated"],serviceType=ViewData["ServiceType"],history=ViewData["History"] })</script>
+<script src="/shared/payment-provider.js?v=bank-flow-1" defer></script>
+}</body></html>
