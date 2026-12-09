@@ -1,0 +1,12 @@
+const fs=require('fs');let s=fs.readFileSync('The-Master-Peice/shared/tests/timeline-browser-qa.cjs','utf8');
+s=s.replace("await go(agent+'master-agent-request-details/request-details.html?id='+id);",`await evaluate('(()=>{const D=WakeelData,id='+JSON.stringify(id)+',data="data:application/pdf;base64,JVBERi0xLjQ=";for(const [role,name]of [["client","client-document.pdf"],["agent","agent-document.pdf"]]){const result=D.addDocuments(id,[{name,data}],role);if(!result.ok)throw Error(result.error);}})()');
+await go(agent+'master-agent-request-details/request-details.html?id='+id);
+assert(await evaluate('document.getElementById("executionDocuments").textContent.includes("client-document.pdf")&&!document.getElementById("executionDocuments").textContent.includes("agent-document.pdf")'),'Agent sees only client documents');
+assert(await evaluate('[...document.querySelectorAll("#detailContent .panel:first-child h2")].filter(e=>e.textContent.includes("خلّص معاملتك")).length===1'),'Agent service heading appears once');
+await evaluate('document.getElementById("executionDocuments").scrollIntoView({block:"center",behavior:"instant"})');await screenshot('agent-incoming-documents');`);
+s=s.replace("await go(client+'master-request-details/request-details.html?id='+id);",`await go(client+'master-request-details/request-details.html?id='+id);
+assert(await evaluate('document.getElementById("executionDocuments").textContent.includes("agent-document.pdf")&&!document.getElementById("executionDocuments").textContent.includes("client-document.pdf")'),'Client sees only agent documents');
+await evaluate('window.documentDownloadName=null;HTMLAnchorElement.prototype.click=function(){window.documentDownloadName=this.download};document.querySelector("#executionDocuments [data-download-doc]").click()');
+assert(await evaluate('window.documentDownloadName==="agent-document.pdf"'),'Filtered list downloads the correct file');
+await evaluate('document.getElementById("executionDocuments").scrollIntoView({block:"center",behavior:"instant"})');await screenshot('client-incoming-documents');`);
+fs.writeFileSync('The-Master-Peice/shared/tests/incoming-documents-browser-qa.cjs',s);

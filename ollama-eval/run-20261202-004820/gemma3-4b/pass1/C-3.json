@@ -1,0 +1,159 @@
+{
+  "wallSeconds": 1.6759925,
+  "id": "C-3",
+  "group": "C",
+  "request": {
+    "model": "gemma3:4b",
+    "stream": false,
+    "keep_alive": "10m",
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serviceType",
+        "title",
+        "description",
+        "provinceId",
+        "carMake",
+        "carModel",
+        "carYear",
+        "mileage",
+        "askingPrice",
+        "propertyKind",
+        "propertySize",
+        "area",
+        "catalogueServiceId"
+      ],
+      "properties": {
+        "serviceType": {
+          "enum": [
+            "Transaction",
+            "Daleel",
+            "CarMarketing",
+            "PropertyMarketing"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "provinceId": {
+          "enum": [
+            "amman",
+            "irbid",
+            "zarqa",
+            "balqa",
+            "ajloun",
+            "jerash",
+            "mafraq",
+            "madaba",
+            "karak",
+            "tafilah",
+            "maan",
+            "aqaba",
+            null
+          ]
+        },
+        "carMake": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carYear": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mileage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "askingPrice": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "propertyKind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "propertySize": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "catalogueServiceId": {
+          "enum": [
+            "dvld-1",
+            "dvld-2",
+            "dvld-3",
+            "dvld-4",
+            "dvld-5",
+            "cspd-1",
+            "cspd-2",
+            "cspd-5",
+            "cspd-6",
+            "cspd-11",
+            null
+          ]
+        }
+      }
+    },
+    "options": {
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.2,
+      "num_ctx": 8192
+    },
+    "messages": [
+      {
+        "content": "استخرج JSON فقط. اكتب عنواناً ووصفاً موجزين من النص. كل حقل غير مذكور أو غير منطبق null. المحافظة إحدى المعرفات التالية. استخدم الاسم العربي للموديل والموقع ونوع العقار. لا تعتبر اسم المحافظة اسم حي. الكتالوج: [{\"id\":\"dvld-1\",\"name\":\"تجديد رخصة مركبة\"},{\"id\":\"dvld-2\",\"name\":\"نقل ملكية مركبة\"},{\"id\":\"dvld-3\",\"name\":\"إصدار رخصة سواقين بدل تالف\"},{\"id\":\"dvld-4\",\"name\":\"إصدار رخصة سواقين بدل فاقد\"},{\"id\":\"dvld-5\",\"name\":\"تجديد رخصة سواقين\"},{\"id\":\"cspd-1\",\"name\":\"إصدار بطاقة شخصية ذكية\"},{\"id\":\"cspd-2\",\"name\":\"تجديد البطاقة الشخصية\"},{\"id\":\"cspd-5\",\"name\":\"إصدار جواز سفر لأول مرة\"},{\"id\":\"cspd-6\",\"name\":\"تجديد جواز السفر\"},{\"id\":\"cspd-11\",\"name\":\"إصدار شهادة ميلاد\"}]\nالمخطط: {\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"serviceType\",\"title\",\"description\",\"provinceId\",\"carMake\",\"carModel\",\"carYear\",\"mileage\",\"askingPrice\",\"propertyKind\",\"propertySize\",\"area\",\"catalogueServiceId\"],\"properties\":{\"serviceType\":{\"enum\":[\"Transaction\",\"Daleel\",\"CarMarketing\",\"PropertyMarketing\"]},\"title\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"provinceId\":{\"enum\":[\"amman\",\"irbid\",\"zarqa\",\"balqa\",\"ajloun\",\"jerash\",\"mafraq\",\"madaba\",\"karak\",\"tafilah\",\"maan\",\"aqaba\",null]},\"carMake\":{\"type\":[\"string\",\"null\"]},\"carModel\":{\"type\":[\"string\",\"null\"]},\"carYear\":{\"type\":[\"number\",\"null\"]},\"mileage\":{\"type\":[\"number\",\"null\"]},\"askingPrice\":{\"type\":[\"number\",\"null\"]},\"propertyKind\":{\"type\":[\"string\",\"null\"]},\"propertySize\":{\"type\":[\"number\",\"null\"]},\"area\":{\"type\":[\"string\",\"null\"]},\"catalogueServiceId\":{\"enum\":[\"dvld-1\",\"dvld-2\",\"dvld-3\",\"dvld-4\",\"dvld-5\",\"cspd-1\",\"cspd-2\",\"cspd-5\",\"cspd-6\",\"cspd-11\",null]}}}",
+        "role": "system"
+      },
+      {
+        "content": "بدّي أقدّم معاملة اعتماد شهادة جامعية بس لسا ما اخترت وين.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "model": "gemma3:4b",
+    "created_at": "2026-12-01T21:52:09.7134303Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"serviceType\":\"Daleel\",\"title\":\"تقديم معاملة اعتماد شهادة جامعية\",\"description\":\"تقديم معاملة اعتماد شهادة جامعية\",\"provinceId\":null,\"carMake\":null,\"carModel\":null,\"carYear\":null,\"mileage\":null,\"askingPrice\":null,\"propertyKind\":null,\"propertySize\":null,\"area\":null,\"catalogueServiceId\":\"cspd-11\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1674141800,
+    "load_duration": 3985300,
+    "prompt_eval_count": 559,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 614794000,
+    "eval_count": 85,
+    "eval_duration": 1049847000
+  },
+  "utc": "2026-12-01T21:52:09.7143704Z"
+}

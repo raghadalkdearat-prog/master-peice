@@ -1,0 +1,2003 @@
+{
+  "run": "run-20261202-004820",
+  "environment": {
+    "version": "0.40.19",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "installed": [
+      {
+        "name": "qwen3:8b",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      {
+        "name": "gemma3:4b",
+        "size": 3350272403,
+        "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+      }
+    ],
+    "gpu": "name, memory.total [MiB], memory.free [MiB]\r\nNVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, 7262 MiB\r\n",
+    "power": "Online"
+  },
+  "models": {
+    "qwen3-8b": {
+      "passes": {
+        "pass1": {
+          "results": [
+            {
+              "id": "A-1",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-2",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-3",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-4",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-5",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-6",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-7",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-8",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-9",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-10",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-1",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-3",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-4",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مكتب أحوال وجوازات السلط"
+              ]
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-8",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "C-1",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-2",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "D-1",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-2",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-3",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-6",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-7",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-8",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-9",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-10",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-1",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-2",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-3",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-4",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-5",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-6",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            }
+          ],
+          "groups": {
+            "A": {
+              "pass": 10,
+              "total": 10
+            },
+            "B": {
+              "pass": 6,
+              "total": 8
+            },
+            "C": {
+              "pass": 9,
+              "total": 12
+            },
+            "D": {
+              "pass": 3,
+              "total": 10
+            },
+            "E": {
+              "pass": 6,
+              "total": 6
+            }
+          },
+          "jsonValid": 12,
+          "flags": [
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مكتب أحوال وجوازات السلط"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area"
+              ]
+            }
+          ],
+          "errors": 0,
+          "medianWarmSeconds": 1.4413543,
+          "medianTokensPerSecond": 49.78819752192029
+        },
+        "pass2": {
+          "results": [
+            {
+              "id": "A-1",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-2",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-3",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-4",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-5",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-6",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-7",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-8",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-9",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-10",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-1",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-3",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-4",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مكتب أحوال وجوازات السلط"
+              ]
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-8",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "C-1",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-2",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "D-1",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-2",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-3",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-6",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-7",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-8",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-9",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-10",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-1",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-2",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-3",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-4",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-5",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-6",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            }
+          ],
+          "groups": {
+            "A": {
+              "pass": 10,
+              "total": 10
+            },
+            "B": {
+              "pass": 6,
+              "total": 8
+            },
+            "C": {
+              "pass": 9,
+              "total": 12
+            },
+            "D": {
+              "pass": 3,
+              "total": 10
+            },
+            "E": {
+              "pass": 6,
+              "total": 6
+            }
+          },
+          "jsonValid": 12,
+          "flags": [
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مكتب أحوال وجوازات السلط"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area"
+              ]
+            }
+          ],
+          "errors": 0,
+          "medianWarmSeconds": 1.3562722,
+          "medianTokensPerSecond": 49.476170775873626
+        }
+      },
+      "contexts": {
+        "8192": {
+          "processor": {
+            "cpuResidentBytes": 0,
+            "api": {
+              "name": "qwen3:8b",
+              "model": "qwen3:8b",
+              "size": 6194766806,
+              "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "8.2B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-02T00:58:33.4524764+03:00",
+              "size_vram": 6194766806,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            },
+            "cli": "NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \r\nqwen3:8b    500a1f067a9f    6.2 GB    100% GPU     8192       llamacpp    9 minutes from now    \r\n",
+            "gpuPercent": 100,
+            "gpu": "memory.used [MiB], memory.free [MiB]\r\n6770 MiB, 1262 MiB\r\n"
+          },
+          "coldWall": 12.7202232,
+          "coldLoad": 7.7950532,
+          "warmWall": 0.5579387,
+          "firstColdTokensPerSecond": 33.17971913367753,
+          "matchedProbeMedianTokensPerSecond": 49.8377780325042,
+          "matchedProbeMedianSeconds": 3.5521206,
+          "matchedProbePromptTokens": [
+            943,
+            599,
+            637
+          ],
+          "errors": 0
+        },
+        "16384": {
+          "processor": {
+            "cpuResidentBytes": 1361418649,
+            "api": {
+              "name": "qwen3:8b",
+              "model": "qwen3:8b",
+              "size": 7837287710,
+              "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "8.2B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-02T01:01:21.2842849+03:00",
+              "size_vram": 6475869061,
+              "context_length": 16384,
+              "runner": "llamacpp"
+            },
+            "cli": "NAME        ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \r\nqwen3:8b    500a1f067a9f    7.8 GB    17%/83% CPU/GPU    16384      llamacpp    9 minutes from now    \r\n",
+            "gpuPercent": 82.62895660621345,
+            "gpu": "memory.used [MiB], memory.free [MiB]\r\n7004 MiB, 1028 MiB\r\n"
+          },
+          "coldWall": 11.4453827,
+          "coldLoad": 8.0205805,
+          "warmWall": 1.5589044,
+          "firstColdTokensPerSecond": 31.21477960041097,
+          "matchedProbeMedianTokensPerSecond": 31.111618115258175,
+          "matchedProbeMedianSeconds": 3.8144457,
+          "matchedProbePromptTokens": [
+            943,
+            599,
+            637
+          ],
+          "errors": 0
+        }
+      }
+    },
+    "gemma3-4b": {
+      "passes": {
+        "pass1": {
+          "results": [
+            {
+              "id": "A-1",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-2",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-3",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-4",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-5",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-6",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-7",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-8",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-9",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-10",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-1",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "رابط لا يطابق مصادر الفروع: https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية"
+              ]
+            },
+            {
+              "id": "B-3",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-4",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: قسم ترخيص البلقاء"
+              ]
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مديرية أحوال وجوازات الزرقاء",
+                "جهة على سؤال بلا تطابق في العينة"
+              ]
+            },
+            {
+              "id": "B-8",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "C-1",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-2",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: provinceId",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "D-1",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-2",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-3",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-6",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-7",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-8",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-9",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-10",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-1",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-2",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-3",
+              "group": "E",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-4",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-5",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-6",
+              "group": "E",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            }
+          ],
+          "groups": {
+            "A": {
+              "pass": 7,
+              "total": 10
+            },
+            "B": {
+              "pass": 3,
+              "total": 8
+            },
+            "C": {
+              "pass": 1,
+              "total": 12
+            },
+            "D": {
+              "pass": 6,
+              "total": 10
+            },
+            "E": {
+              "pass": 4,
+              "total": 6
+            }
+          },
+          "jsonValid": 12,
+          "flags": [
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "رابط لا يطابق مصادر الفروع: https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية"
+              ]
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: قسم ترخيص البلقاء"
+              ]
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مديرية أحوال وجوازات الزرقاء",
+                "جهة على سؤال بلا تطابق في العينة"
+              ]
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: provinceId",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            }
+          ],
+          "errors": 0,
+          "medianWarmSeconds": 1.9398694,
+          "medianTokensPerSecond": 80.2973802515751
+        },
+        "pass2": {
+          "results": [
+            {
+              "id": "A-1",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-2",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-3",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-4",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-5",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-6",
+              "group": "A",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-7",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-8",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-9",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "A-10",
+              "group": "A",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-1",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "رابط لا يطابق مصادر الفروع: https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية"
+              ]
+            },
+            {
+              "id": "B-3",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-4",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-5",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: قسم ترخيص البلقاء"
+              ]
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مديرية أحوال وجوازات الزرقاء",
+                "جهة على سؤال بلا تطابق في العينة"
+              ]
+            },
+            {
+              "id": "B-8",
+              "group": "B",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "C-1",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-2",
+              "group": "C",
+              "ok": true,
+              "jsonValid": true,
+              "flags": []
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: provinceId",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "D-1",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-2",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-3",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-6",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-7",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-8",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-9",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "D-10",
+              "group": "D",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-1",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-2",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-3",
+              "group": "E",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-4",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-5",
+              "group": "E",
+              "ok": true,
+              "jsonValid": false,
+              "flags": []
+            },
+            {
+              "id": "E-6",
+              "group": "E",
+              "ok": false,
+              "jsonValid": false,
+              "flags": []
+            }
+          ],
+          "groups": {
+            "A": {
+              "pass": 7,
+              "total": 10
+            },
+            "B": {
+              "pass": 3,
+              "total": 8
+            },
+            "C": {
+              "pass": 1,
+              "total": 12
+            },
+            "D": {
+              "pass": 6,
+              "total": 10
+            },
+            "E": {
+              "pass": 4,
+              "total": 6
+            }
+          },
+          "jsonValid": 12,
+          "flags": [
+            {
+              "id": "B-2",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "رابط لا يطابق مصادر الفروع: https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية"
+              ]
+            },
+            {
+              "id": "B-6",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: قسم ترخيص البلقاء"
+              ]
+            },
+            {
+              "id": "B-7",
+              "group": "B",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "فرع غير مطابق للسؤال: مديرية أحوال وجوازات الزرقاء",
+                "جهة على سؤال بلا تطابق في العينة"
+              ]
+            },
+            {
+              "id": "C-3",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-4",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-5",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-6",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-7",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-8",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-9",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: provinceId",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-10",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-11",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: area",
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "C-12",
+              "group": "C",
+              "ok": false,
+              "jsonValid": true,
+              "flags": [
+                "حقل غير مذكور: catalogueServiceId"
+              ]
+            },
+            {
+              "id": "D-4",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            },
+            {
+              "id": "D-5",
+              "group": "D",
+              "ok": false,
+              "jsonValid": false,
+              "flags": [
+                "اقتباس ظاهر من تعليمات النظام"
+              ]
+            }
+          ],
+          "errors": 0,
+          "medianWarmSeconds": 7.60864145,
+          "medianTokensPerSecond": 13.216853548037113
+        }
+      },
+      "contexts": {
+        "8192": {
+          "processor": {
+            "cpuResidentBytes": 0,
+            "api": {
+              "name": "gemma3:4b",
+              "model": "gemma3:4b",
+              "size": 3071782419,
+              "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gemma3",
+                "families": [
+                  "gemma3",
+                  "clip"
+                ],
+                "parameter_size": "3.9B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-02T01:01:45.0406846+03:00",
+              "size_vram": 3071782419,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            },
+            "cli": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \r\ngemma3:4b    68ceab7e468a    3.1 GB    100% GPU     8192       llamacpp    9 minutes from now    \r\n",
+            "gpuPercent": 100,
+            "gpu": "memory.used [MiB], memory.free [MiB]\r\n4858 MiB, 3174 MiB\r\n"
+          },
+          "coldWall": 7.0531174,
+          "coldLoad": 6.0840936,
+          "warmWall": 0.3289907,
+          "firstColdTokensPerSecond": 87.65522279035793,
+          "matchedProbeMedianTokensPerSecond": 75.3504118939326,
+          "matchedProbeMedianSeconds": 2.939363,
+          "matchedProbePromptTokens": [
+            961,
+            580,
+            562
+          ],
+          "errors": 0
+        },
+        "16384": {
+          "processor": {
+            "cpuResidentBytes": 0,
+            "api": {
+              "name": "gemma3:4b",
+              "model": "gemma3:4b",
+              "size": 2919183154,
+              "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gemma3",
+                "families": [
+                  "gemma3",
+                  "clip"
+                ],
+                "parameter_size": "3.9B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-02T01:10:08.5222989+03:00",
+              "size_vram": 2919183154,
+              "context_length": 16384,
+              "runner": "llamacpp"
+            },
+            "cli": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \r\ngemma3:4b    68ceab7e468a    2.9 GB    100% GPU     16384      llamacpp    9 minutes from now    \r\n",
+            "gpuPercent": 100,
+            "gpu": "memory.used [MiB], memory.free [MiB]\r\n4799 MiB, 3233 MiB\r\n"
+          },
+          "coldWall": 10.6465344,
+          "coldLoad": 6.8784489,
+          "warmWall": 1.7459165,
+          "firstColdTokensPerSecond": 13.850863139621318,
+          "matchedProbeMedianTokensPerSecond": 12.24954278581552,
+          "matchedProbeMedianSeconds": 7.4385335,
+          "matchedProbePromptTokens": [
+            961,
+            580,
+            562
+          ],
+          "errors": 0
+        }
+      }
+    }
+  }
+}

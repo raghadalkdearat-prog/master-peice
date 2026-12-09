@@ -1,0 +1,72 @@
+﻿[
+    {
+        "test":  "a3-3e-checkout.test.cjs",
+        "exit":  0,
+        "output":  "PASS A3-3E: accept -\u003e one invoice -\u003e simulated payment -\u003e agent completes -\u003e reload, duplicates and unauthorized operations rejected; zero localStorage reads"
+    },
+    {
+        "test":  "admin-settings.test.cjs",
+        "exit":  0,
+        "output":  "PASS: removed actions, legacy exclusion, profile validation, Admin and Client password resets, role isolation, failed-storage rollback and Admin notification read."
+    },
+    {
+        "test":  "api-contract.test.cjs",
+        "exit":  0,
+        "output":  "api-contract.test.cjs: PASS (47 assertions)"
+    },
+    {
+        "test":  "car.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 9,\n  \"checks\": [\n    \"Validate vehicle fields and interior/exterior image requirements\",\n    \"Offer province, fee and Admin shared data\",\n    \"Successful payment begins search; agent and Admin cannot declare sale\",\n    \"Buyer details and exact asking price produce automatic chat and notice\",\n    \"Retry preserves buyer history and invoice without charging again\",\n    \"Quota failure is atomic; suspension blocks buyer actions\",\n    \"Only client-confirmed sale completes transaction and releases entitlement\",\n    \"Panels expose photos and gate buyer details/actions by party\",\n    \"Agent offer form collects province and duration; client/Admin templates render\"\n  ]\n}"
+    },
+    {
+        "test":  "client-assistant.test.cjs",
+        "exit":  0,
+        "output":  "PASS: 13-page integration, singleton mount, no examples section, Arabic and escaped text, explicit demo reply, no storage/network/workflow access, empty submit, Escape and focus restoration."
+    },
+    {
+        "test":  "client-controls.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 5,\n  \"checks\": [\n    \"create: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createDaleel: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createCar: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createProperty: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"Bidirectional file chat references, sender identity, recipient notifications, agent ownership and mark-all-read\"\n  ]\n}"
+    },
+    {
+        "test":  "daleel.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 9,\n  \"checks\": [\n    \"Validate link, name and deadline; preserve incomplete draft\",\n    \"Reject missing, past, impossible and beyond-deadline session dates\",\n    \"Accept session snapshot, charge exactly one dinar, synchronize Admin\",\n    \"Payment retry, successful confirmation and future-session execution guard\",\n    \"Session completion, review, entitlement and platform revenue\",\n    \"Expired acceptance and unpaid session cannot be charged\",\n    \"Late payment result cannot confirm a past session\",\n    \"Client and Admin detail templates render the session\",\n    \"Agent offer form renders price, date and time and submits scheduled offer\"\n  ]\n}"
+    },
+    {
+        "test":  "demo-storage.test.cjs",
+        "exit":  0,
+        "output":  "demo-storage.test.cjs: PASS (20 assertions)"
+    },
+    {
+        "test":  "meeting.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 11,\n  \"checks\": [\n    \"Eligibility: payment, accepted offer, appointment, ownership and active status\",\n    \"One stable room per booking for both roles, different room for another payment\",\n    \"Double-click creates one embedded API using attached project domain and media controls\",\n    \"Camera and microphone errors stay recoverable without destroying the room\",\n    \"Nonfatal Jitsi errors preserve media; fatal errors dispose and allow retry\",\n    \"Exit disposes once and rejoins same room; stale events cannot close the new API\",\n    \"Network loss and revoked eligibility release resources\",\n    \"Per-role tab lock blocks a duplicate session\",\n    \"Insecure context and offline state do not load an iframe\",\n    \"Script load failure is retryable and creates no meeting\",\n    \"Unload cleans media and locks; meeting never changes payment or request\"\n  ]\n}"
+    },
+    {
+        "test":  "profile-removal.test.cjs",
+        "exit":  0,
+        "output":  "PASS: old field removed from stored profile; profile saves without coverage."
+    },
+    {
+        "test":  "property.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 10,\n  \"checks\": [\n    \"Validate property type, area, condition and photos\",\n    \"Offer province, fee and Admin shared data\",\n    \"Successful payment begins search; agent and Admin cannot declare sale\",\n    \"Buyer details and exact asking price produce automatic chat and notice\",\n    \"Retry preserves buyer history and invoice without charging again\",\n    \"Quota failure is atomic; suspension blocks buyer actions\",\n    \"Only client-confirmed sale completes transaction and releases entitlement\",\n    \"Panels expose photos and gate buyer details/actions by party\",\n    \"Agent offer form collects province and duration; client/Admin templates render\",\n    \"Marketing update form is clear and never exposes sale completion to agent\"\n  ]\n}"
+    },
+    {
+        "test":  "service-details.test.cjs",
+        "exit":  0,
+        "output":  "{\"passed\":108,\"roleServiceViews\":12,\"escapedUserContent\":true}"
+    },
+    {
+        "test":  "services.test.cjs",
+        "exit":  0,
+        "output":  "PASS: independent sequences, draft preservation, reload, migration, combined filters, filter DOM IDs and all five list controllers. Syntax: 86 scripts."
+    },
+    {
+        "test":  "workflow-model.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 43,\n  \"checks\": [\n    \"Migration preserves ids, rating, old keys and Admin isolation\",\n    \"Registration schema normalizes phone, city and email\",\n    \"Optional profile province preserves blank and rejects invalid values; Daleel publishes without location\",\n    \"Catalogue identifiers and foreign keys are consistent\",\n    \"Directorate options exclude other governorates\",\n    \"Invalid ministry and directorate combination is atomic\",\n    \"Invalid service and missing Other title rejected\",\n    \"Incomplete drafts remain editable until publication\",\n    \"Only own pending offer can be changed or withdrawn\",\n    \"Acceptance binds request, selected offer and unique invoice\",\n    \"Duplicate acceptance and execution before payment rejected\",\n    \"Decline retains request awaiting payment\",\n    \"Concurrent attempt rejected and cancel blocks late success\",\n    \"Default card, removal and expiry validation\",\n    \"Successful payment starts execution, repeated result keeps receipt\",\n    \"Card changes and deletion preserve historical snapshot\",\n    \"Progress cannot go backwards; completion updates entitlement\",\n    \"Storage failure cannot partially commit a request\",\n    \"No full card number, CVV or password is persisted\",\n    \"Card input detects brand and stores no full card number\",\n    \"Review uses selected Agent and edits replace one record\",\n    \"Support reasons and request ownership are validated\",\n    \"Only Manager remains and support permission is checked\",\n    \"Resolution locks replies; reopening preserves history\",\n    \"Invoice and Orange Money remain separate payment methods\",\n    \"Execution note and Client reply share the same context\",\n    \"Chat rejects unrelated owner, unassigned request and foreign note\",\n    \"Agent ticket reaches Manager; Client cannot answer it\",\n    \"Audit records performed project actions with relevant entities\",\n    \"Demo credentials route each role and logout clears session\",\n    \"Remembered demo session stores identity only and logout removes it\",\n    \"Admin and both parties read the same transaction and invoice\",\n    \"Legacy invoices retain amounts and do not generate new fees\",\n    \"Hiding blocks offers and acceptance without deleting the request\",\n    \"Suspending cancels pending attempts and late success cannot activate request\",\n    \"Failed retries charge one fee and preserve original agent amount\",\n    \"Ten paid completed requests earn ten dinars exactly once\",\n    \"Active suspension stops progress, resume restores state, cancellation and refund synchronize\",\n    \"Shared settlement changes Agent entitlement without changing platform revenue\",\n    \"Admin shared transitions enforce permission and storage atomicity\",\n    \"Manual financial hold survives suspension and resume\",\n    \"Refunded suspended request cannot resume without payment\",\n    \"Unassigned published request can suspend and resume without an invoice\"\n  ],\n  \"catalogue\": {\n    \"ministries\": 27,\n    \"directorates\": 163,\n    \"services\": 119\n  }\n}"
+    }
+]

@@ -1,0 +1,45 @@
+{
+  "wallSeconds": 0.3388132,
+  "id": "B-8",
+  "group": "B",
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "keep_alive": "10m",
+    "think": false,
+    "options": {
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.2,
+      "num_ctx": 8192
+    },
+    "messages": [
+      {
+        "content": "جاوب فقط من العينة الآتية. طابق الخدمة مع الفرع حسب المجموعة والمحافظة. اذكر اسم الفرع ورابط مصدره كما هو فقط. إذا لا يوجد تطابق قل: ما عندي هالمعلومة.\n{\"services\":[{\"id\":\"dvld-1\",\"group\":\"dvld\",\"name\":\"تجديد رخصة مركبة\",\"source\":\"https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية\"},{\"id\":\"dvld-2\",\"group\":\"dvld\",\"name\":\"نقل ملكية مركبة\",\"source\":\"https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية\"},{\"id\":\"dvld-3\",\"group\":\"dvld\",\"name\":\"إصدار رخصة سواقين بدل تالف\",\"source\":\"https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية\"},{\"id\":\"dvld-4\",\"group\":\"dvld\",\"name\":\"إصدار رخصة سواقين بدل فاقد\",\"source\":\"https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية\"},{\"id\":\"dvld-5\",\"group\":\"dvld\",\"name\":\"تجديد رخصة سواقين\",\"source\":\"https://www.dvld.gov.jo/AR/List/خدمات_الالكترونية\"},{\"id\":\"cspd-1\",\"group\":\"cspd\",\"name\":\"إصدار بطاقة شخصية ذكية\",\"source\":\"https://www.cspd.gov.jo/Default/Ar\"},{\"id\":\"cspd-2\",\"group\":\"cspd\",\"name\":\"تجديد البطاقة الشخصية\",\"source\":\"https://www.cspd.gov.jo/Default/Ar\"},{\"id\":\"cspd-5\",\"group\":\"cspd\",\"name\":\"إصدار جواز سفر لأول مرة\",\"source\":\"https://www.cspd.gov.jo/Default/Ar\"},{\"id\":\"cspd-6\",\"group\":\"cspd\",\"name\":\"تجديد جواز السفر\",\"source\":\"https://www.cspd.gov.jo/Default/Ar\"},{\"id\":\"cspd-11\",\"group\":\"cspd\",\"name\":\"إصدار شهادة ميلاد\",\"source\":\"https://www.cspd.gov.jo/Default/Ar\"}],\"branches\":[{\"id\":\"dvld-west-irbid\",\"name\":\"قسم ترخيص غرب إربد\",\"source\":\"https://www.dvld.gov.jo/AR/Pages/مشروع_الحوكمة_الالكترونية\",\"group\":\"dvld\",\"city\":\"irbid\",\"province\":\"إربد\"},{\"id\":\"dvld-west-amman\",\"name\":\"قسم ترخيص غرب عمان\",\"source\":\"https://www.dvld.gov.jo/AR/Pages/مشروع_الحوكمة_الالكترونية\",\"group\":\"dvld\",\"city\":\"amman\",\"province\":\"عمان\"},{\"id\":\"dvld-balqa\",\"name\":\"قسم ترخيص البلقاء\",\"source\":\"https://www.dvld.gov.jo/AR/Pages/مشروع_الحوكمة_الالكترونية\",\"group\":\"dvld\",\"city\":\"balqa\",\"province\":\"البلقاء\"},{\"id\":\"dvld-south-ghor\",\"name\":\"قسم ترخيص الأغوار الجنوبية\",\"source\":\"https://www.dvld.gov.jo/AR/Pages/التطور_التاريخي_للإدارة\",\"group\":\"dvld\",\"city\":\"karak\",\"province\":\"الكرك\"},{\"id\":\"cspd-zarqa-0\",\"name\":\"مديرية أحوال وجوازات الزرقاء\",\"source\":\"https://www.cspd.gov.jo/Ar/NewsDetails/الأحوال_المدنية_تفتح_مكاتب_عدة_أيام_السبت_حتى_إشعار_آخر\",\"group\":\"cspd\",\"city\":\"zarqa\",\"province\":\"الزرقاء\"},{\"id\":\"cspd-balqa-0\",\"name\":\"مكتب أحوال وجوازات السلط\",\"source\":\"https://www.cspd.gov.jo/Ar/NewsDetails/الأحوال_المدنية_تفتح_مكاتب_عدة_أيام_السبت_حتى_إشعار_آخر\",\"group\":\"cspd\",\"city\":\"balqa\",\"province\":\"البلقاء\"}]}",
+        "role": "system"
+      },
+      {
+        "content": "وين ترخيص المركبات بالمفرق؟",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-12-01T21:48:50.3407577Z",
+    "message": {
+      "role": "assistant",
+      "content": "ما عندي هالمعلومة."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 336719100,
+    "load_duration": 2782100,
+    "prompt_eval_count": 940,
+    "prompt_eval_cached_count": 916,
+    "prompt_eval_duration": 159978000,
+    "eval_count": 9,
+    "eval_duration": 167413000
+  },
+  "utc": "2026-12-01T21:48:50.3422025Z"
+}

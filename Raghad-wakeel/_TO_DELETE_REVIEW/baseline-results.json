@@ -1,0 +1,67 @@
+﻿[
+    {
+        "test":  "a3-3e-checkout.test.cjs",
+        "exit":  0,
+        "output":  "PASS A3-3E: accept -\u003e one invoice -\u003e simulated payment -\u003e agent completes -\u003e reload, duplicates and unauthorized operations rejected; zero localStorage reads"
+    },
+    {
+        "test":  "admin-settings.test.cjs",
+        "exit":  0,
+        "output":  "PASS: removed actions, legacy exclusion, profile validation, Admin and Client password resets, role isolation, failed-storage rollback and Admin notification read."
+    },
+    {
+        "test":  "api-contract.test.cjs",
+        "exit":  0,
+        "output":  "api-contract.test.cjs: PASS (47 assertions)"
+    },
+    {
+        "test":  "car.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 9,\n  \"checks\": [\n    \"Validate vehicle fields and interior/exterior image requirements\",\n    \"Offer province, fee and Admin shared data\",\n    \"Successful payment begins search; agent and Admin cannot declare sale\",\n    \"Buyer details and exact asking price produce automatic chat and notice\",\n    \"Retry preserves buyer history and invoice without charging again\",\n    \"Quota failure is atomic; suspension blocks buyer actions\",\n    \"Only client-confirmed sale completes transaction and releases entitlement\",\n    \"Panels expose photos and gate buyer details/actions by party\",\n    \"Agent offer form collects province and duration; client/Admin templates render\"\n  ]\n}"
+    },
+    {
+        "test":  "client-assistant.test.cjs",
+        "exit":  0,
+        "output":  "PASS: 13-page integration, singleton mount, no examples section, Arabic and escaped text, explicit demo reply, no storage/network/workflow access, empty submit, Escape and focus restoration."
+    },
+    {
+        "test":  "client-controls.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 5,\n  \"checks\": [\n    \"create: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createDaleel: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createCar: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"createProperty: edit/quote invalidation/new invoice/payment lock/document permissions/atomic storage/delete propagation\",\n    \"Bidirectional file chat references, sender identity, recipient notifications, agent ownership and mark-all-read\"\n  ]\n}"
+    },
+    {
+        "test":  "daleel.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 9,\n  \"checks\": [\n    \"Validate link, name and deadline; preserve incomplete draft\",\n    \"Reject missing, past, impossible and beyond-deadline session dates\",\n    \"Accept session snapshot, charge exactly one dinar, synchronize Admin\",\n    \"Payment retry, successful confirmation and future-session execution guard\",\n    \"Session completion, review, entitlement and platform revenue\",\n    \"Expired acceptance and unpaid session cannot be charged\",\n    \"Late payment result cannot confirm a past session\",\n    \"Client and Admin detail templates render the session\",\n    \"Agent offer form renders price, date and time and submits scheduled offer\"\n  ]\n}"
+    },
+    {
+        "test":  "demo-storage.test.cjs",
+        "exit":  0,
+        "output":  "demo-storage.test.cjs: PASS (20 assertions)"
+    },
+    {
+        "test":  "meeting.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 11,\n  \"checks\": [\n    \"Eligibility: payment, accepted offer, appointment, ownership and active status\",\n    \"One stable room per booking for both roles, different room for another payment\",\n    \"Double-click creates one embedded API using attached project domain and media controls\",\n    \"Camera and microphone errors stay recoverable without destroying the room\",\n    \"Nonfatal Jitsi errors preserve media; fatal errors dispose and allow retry\",\n    \"Exit disposes once and rejoins same room; stale events cannot close the new API\",\n    \"Network loss and revoked eligibility release resources\",\n    \"Per-role tab lock blocks a duplicate session\",\n    \"Insecure context and offline state do not load an iframe\",\n    \"Script load failure is retryable and creates no meeting\",\n    \"Unload cleans media and locks; meeting never changes payment or request\"\n  ]\n}"
+    },
+    {
+        "test":  "property.test.cjs",
+        "exit":  0,
+        "output":  "{\n  \"passed\": 10,\n  \"checks\": [\n    \"Validate property type, area, condition and photos\",\n    \"Offer province, fee and Admin shared data\",\n    \"Successful payment begins search; agent and Admin cannot declare sale\",\n    \"Buyer details and exact asking price produce automatic chat and notice\",\n    \"Retry preserves buyer history and invoice without charging again\",\n    \"Quota failure is atomic; suspension blocks buyer actions\",\n    \"Only client-confirmed sale completes transaction and releases entitlement\",\n    \"Panels expose photos and gate buyer details/actions by party\",\n    \"Agent offer form collects province and duration; client/Admin templates render\",\n    \"Marketing update form is clear and never exposes sale completion to agent\"\n  ]\n}"
+    },
+    {
+        "test":  "services.test.cjs",
+        "exit":  0,
+        "output":  "PASS: independent sequences, draft preservation, reload, migration, combined filters, filter DOM IDs and all five list controllers. Syntax: 81 scripts."
+    },
+    {
+        "test":  "workflow-browser-qa.cjs",
+        "exit":  1,
+        "output":  "Error: CDP timeout Page.enable\n    at Timeout._onTimeout (C:\\Users\\user\\Desktop\\الماااااستر\\Raghad-wakeel\\The-Master-Peice\\shared\\tests\\workflow-browser-qa.cjs:14:138)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)\n{\"passed\":0,\"runtimeErrors\":[],\"artifacts\":\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\wakeel-workflow-qa-oAaywC\"}"
+    },
+    {
+        "test":  "workflow-model.test.cjs",
+        "exit":  1,
+        "output":  "node:assert:152\n  throw new AssertionError(obj);\n  ^\nSystem.Management.Automation.RemoteException\nAssertionError [ERR_ASSERTION]: الميزانية يجب أن تكون رقمًا بين 0 و1,000,000 (حتى منزلتين عشريتين).\nSystem.Management.Automation.RemoteException\nfalse !== true\nSystem.Management.Automation.RemoteException\n    at ok (C:\\Users\\user\\Desktop\\الماااااستر\\Raghad-wakeel\\The-Master-Peice\\shared\\tests\\workflow-model.test.cjs:13:28)\n    at C:\\Users\\user\\Desktop\\الماااااستر\\Raghad-wakeel\\The-Master-Peice\\shared\\tests\\workflow-model.test.cjs:23:78\n    at check (C:\\Users\\user\\Desktop\\الماااااستر\\Raghad-wakeel\\The-Master-Peice\\shared\\tests\\workflow-model.test.cjs:12:27)\n    at Object.\u003canonymous\u003e (C:\\Users\\user\\Desktop\\الماااااستر\\Raghad-wakeel\\The-Master-Peice\\shared\\tests\\workflow-model.test.cjs:23:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {\n  generatedMessage: false,\n  code: \u0027ERR_ASSERTION\u0027,\n  actual: false,\n  expected: true,\n  operator: \u0027strictEqual\u0027,\n  diff: \u0027simple\u0027\n}\nSystem.Management.Automation.RemoteException\nNode.js v24.21.0"
+    }
+]

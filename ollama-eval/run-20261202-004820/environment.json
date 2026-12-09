@@ -1,0 +1,18 @@
+{
+  "version": "0.40.19",
+  "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "installed": [
+    {
+      "name": "qwen3:8b",
+      "size": 5225388164,
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    {
+      "name": "gemma3:4b",
+      "size": 3350272403,
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+    }
+  ],
+  "gpu": "name, memory.total [MiB], memory.free [MiB]\r\nNVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, 7262 MiB\r\n",
+  "power": "Online"
+}

@@ -1,0 +1,7 @@
+/* تفاصيل المعاملة: shared client visual language lives in agent-shell.css. */
+.agent-app .car-request-identity{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px 14px;align-items:center;padding-top:4px}
+.agent-app .car-client-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e9f5f0;color:#248469;font-size:20px;font-weight:700}
+.agent-app .car-client-name{display:grid;gap:5px}.agent-app .car-request-identity span{font-size:12px;color:#75849a}.agent-app .car-client-name strong{color:#163a5f;font-size:17px}
+.agent-app .car-request-number{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #edf1f6;padding-top:16px;margin-top:4px}
+.agent-app .car-request-number bdi{font-family:var(--font-arabic);font-size:12px;line-height:1.8;color:#49617b;overflow-wrap:anywhere;min-width:0}
+.agent-app .detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.agent-app .detail-meta dd{margin:4px 0 0;font-weight:600}.agent-app .detail-meta dt{color:var(--sub);font-size:12px}@media(max-width:540px){.agent-app .detail-meta{grid-template-columns:1fr}}

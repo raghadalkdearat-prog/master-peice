@@ -1,0 +1,10 @@
+{
+  "note": "مرشحات فقط من بحث أسماء الملفات؛ قد تُحمّل ديناميكيًا. لم يُحذف أي ملف.",
+  "candidates": [
+    "Master-Client-Cycle\\master-posted-requests\\posted-requests.css",
+    "master-landing-page\\assets\\ai-assistant.svg",
+    "master-landing-page\\assets\\hero-video.mp4",
+    "master-login\\animation-login.webm"
+  ],
+  "removedFiles": []
+}

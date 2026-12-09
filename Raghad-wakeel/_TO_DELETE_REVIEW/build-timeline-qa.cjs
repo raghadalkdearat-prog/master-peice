@@ -1,0 +1,25 @@
+const fs=require('fs'),f='The-Master-Peice/shared/tests/workflow-browser-qa.cjs',source=fs.readFileSync(f,'utf8');
+const pre=source.slice(0,source.indexOf('await go(client+"master-client-dash/client-dash.html");'));
+const tail=`
+await go(client+'master-client-dash/client-dash.html');
+const id=await evaluate(\`(()=>{const D=WakeelData,ok=x=>{if(!x.ok)throw Error(x.error);return x.value;};const r=ok(D.create({ministryId:'interior',city:'irbid',departmentId:'dvld',serviceId:'dvld-1',description:'طلب للتحقق من التتبع العمودي والملاحظات.',budget:35,targetDays:7}));const o=ok(D.submitOffer(r.id,{price:20,days:3,notes:'متابعة المعاملة ضمن المدة المحددة.'}));const p=ok(D.acceptOffer(r.id,o.id));const a=ok(D.beginPayment(r.id,'bill'));ok(D.finishPayment(p.id,a.attempt.id,'success'));return r.id;})()\`);
+await go(agent+'master-agent-request-details/request-details.html?id='+id);
+await evaluate('document.getElementById("stage").value="1";document.getElementById("progressNote").value="";document.getElementById("progressForm").requestSubmit()');
+assert(await evaluate('WakeelData.request('+JSON.stringify(id)+').updates.length===0'),'Stage saves without note or empty message');
+await evaluate('document.getElementById("progressNote").value="يرجى مراجعة المستندات قبل متابعة الإجراءات.";document.getElementById("progressForm").requestSubmit()');
+await evaluate('document.getElementById("stage").value="2";document.getElementById("progressNote").value="تمت مراجعة المستندات ونحتاج إلى موعد مناسب للتسليم.";document.getElementById("progressForm").requestSubmit()');
+await go(client+'master-request-details/request-details.html?id='+id);
+assert(await evaluate('document.querySelectorAll(".stage-alert").length===2'),'Two stages retain unread alerts');
+await evaluate('document.getElementById("tracking").scrollIntoView({block:"start",behavior:"instant"})');await screenshot('timeline-desktop-unread');
+await evaluate('document.querySelector("[data-stage=start] [data-stage-note]").click()');
+await sleep(300);
+assert(await evaluate('!!WakeelData.request('+JSON.stringify(id)+').updates[0].readBy.client'),'Target note marked read after opening');
+await evaluate('document.getElementById("wfDialog").close()');
+await screenshot('timeline-desktop-read');
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+await evaluate('document.getElementById("tracking").scrollIntoView({block:"start",behavior:"instant"})');await screenshot('timeline-mobile');
+assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'Timeline fits mobile');
+assert(errors.length===0,'No JavaScript errors');console.log(JSON.stringify({passed:checks.length,artifacts:output,errors},null,2));
+})().catch(e=>{console.error(e.stack);process.exitCode=1;}).finally(()=>{ws?.close();server?.close();browser?.kill();setTimeout(()=>process.exit(process.exitCode||0),500);});
+`;
+fs.writeFileSync('The-Master-Peice/shared/tests/timeline-browser-qa.cjs',pre+tail);

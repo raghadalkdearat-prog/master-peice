@@ -1,0 +1,19 @@
+/* Posted requests share the existing My Requests visual identity. */
+
+.filters-bar{flex-wrap:wrap}.filters-bar #categoryFilter,.filters-bar #serviceFilter{order:-3}.filters-bar #provinceFilter{order:-2}.filters-bar .search-box{order:-1;min-width:180px}.filters-bar select{max-width:100%}
+
+
+/* C2 · Posted requests distinct listing surface; preserving postedList DOM and filtering selectors */
+.main-content .requests-panel{position:relative}
+.main-content .requests-panel>.panel-heading{background:#fff}
+.main-content .requests-panel>.panel-heading h2{font-size:20px}
+.main-content .requests-panel>.filters-bar{display:flex;flex-wrap:wrap;gap:12px;background:#F7FAFD}
+.main-content .requests-panel>.filters-bar .search-box{flex:2 1 280px;order:0;min-width:min(100%,220px)}
+.main-content .requests-panel>.filters-bar #serviceFilter,.main-content .requests-panel>.filters-bar #provinceFilter,.main-content .requests-panel>.filters-bar #postedStatus{flex:1 1 150px;order:0;max-width:100%;min-height:44px}
+#postedList{display:grid;gap:15px;padding:22px!important;min-width:0}
+#postedList article{min-width:0;background:linear-gradient(145deg,#fff,#FAFCFF);border:1px solid #E0EAF4;border-radius:17px;box-shadow:0 7px 20px rgba(22,58,95,.045);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+#postedList article:hover{border-color:#B9D8F4;box-shadow:0 13px 28px rgba(22,58,95,.09);transform:translateY(-2px)}
+#postedList article a:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:3px}
+#postedList article .wf-pill{border-radius:999px;font-weight:700}
+@media(max-width:600px){#postedList{gap:11px;padding:13px!important}#postedList article{border-radius:14px}.main-content .requests-panel>.filters-bar .search-box{flex-basis:100%}.main-content .requests-panel>.filters-bar #serviceFilter,.main-content .requests-panel>.filters-bar #provinceFilter,.main-content .requests-panel>.filters-bar #postedStatus{flex-basis:calc(50% - 8px);min-width:0}}
+@media(prefers-reduced-motion:reduce){#postedList article{transition:none!important;transform:none!important}}

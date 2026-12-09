@@ -1,0 +1,13 @@
+[
+  {
+    "id": "unavailable",
+    "q": "شو هي خدمة دليلك؟",
+    "intent": "unavailable",
+    "answer": "المساعد غير متاح حالياً، حاول بعد قليل",
+    "draft": null,
+    "durationMs": 2186,
+    "http": 503,
+    "charge": 0,
+    "freeUses": 0
+  }
+]

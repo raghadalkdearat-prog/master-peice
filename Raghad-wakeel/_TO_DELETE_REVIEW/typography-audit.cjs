@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path');const root=path.resolve('The-Master-Peice'),phase=process.argv[2]||'before';
+function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);}
+const files=walk(root).filter(p=>/\.(css|html|js)$/.test(p)),declarations=[],loads=[],faces=[];
+const rx=/(font-family|font-size|font-weight|line-height|letter-spacing|font-style|text-transform|font)\s*:\s*([^;{}<>\r\n]+)/g;
+for(const file of files){const s=fs.readFileSync(file,'utf8'),rel=path.relative(root,file).replaceAll('\\','/');let m;while((m=rx.exec(s)))declarations.push({file:rel,line:s.slice(0,m.index).split('\n').length,property:m[1],value:m[2].trim()});for(const m of s.matchAll(/(?:https?:)?\/\/fonts\.(?:googleapis|gstatic)\.com[^\s'"<>)]*/g))loads.push({file:rel,line:s.slice(0,m.index).split('\n').length,url:m[0]});for(const m of s.matchAll(/@font-face\s*\{[^}]*\}/g))faces.push({file:rel,line:s.slice(0,m.index).split('\n').length,rule:m[0]});}
+const groups={};for(const d of declarations){const k=d.property+' | '+d.value;(groups[k]??={property:d.property,value:d.value,count:0,locations:[]}).count++;groups[k].locations.push(d.file+':'+d.line);}
+const result={phase,files:files.length,declarations,groups:Object.values(groups),loads,faces};fs.mkdirSync(path.join(root,'docs'),{recursive:true});fs.writeFileSync(path.join(root,'docs','typography-'+phase+'.json'),JSON.stringify(result,null,2));
+const sizes=result.groups.filter(x=>x.property==='font-size'),small=declarations.filter(d=>d.property==='font-size'&&/^\d+(\.\d+)?px$/.test(d.value)&&parseFloat(d.value)<12);
+let md=`## الجرد ${phase==='before'?'قبل التعديل':'بعد التعديل'}\n\nفُحص ${files.length} ملف CSS/HTML/JS، منها الأنماط داخل سلاسل JavaScript. عدد التصريحات: ${declarations.length}؛ قيم font-size المختلفة: ${sizes.length}؛ تصريحات أقل من 12px: ${small.length}. مراجع Google Fonts (بما فيها preconnect): ${loads.length}؛ قواعد font-face: ${faces.length}.\n\n| الخاصية | القيمة | التكرار | أمثلة الملف والسطر |\n|---|---|---:|---|\n`;
+for(const g of result.groups.sort((a,b)=>a.property.localeCompare(b.property)||b.count-a.count))md+=`| ${g.property} | \`${g.value.replaceAll('|',' / ')}\` | ${g.count} | ${g.locations.slice(0,3).join('، ')} |\n`;
+md+='\n### تحميل الخطوط\n\n'+loads.map(x=>'- '+x.file+':'+x.line+' — `'+x.url+'`').join('\n')+'\n';
+fs.writeFileSync(path.join(root,'docs','typography-'+phase+'.md'),md);if(phase==='before')fs.writeFileSync(path.join(root,'docs','typography-audit.md'),'# تدقيق Typography — وكيل\n\n'+md);
+console.log(JSON.stringify({files:files.length,declarations:declarations.length,sizeValues:sizes.length,below12:small.length,fontReferences:loads.length,fontFaces:faces.length}));

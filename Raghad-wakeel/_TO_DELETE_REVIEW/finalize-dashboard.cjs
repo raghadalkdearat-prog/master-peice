@@ -1,0 +1,7 @@
+const fs=require('fs');function edit(p,fn){p='The-Master-Peice/'+p;fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8')));}
+edit('shared/design-tokens.css',s=>s.replaceAll('.tabs .tab','.request-tabs .tab'));
+edit('shared/flow-ui.js',s=>s.replace('return "جلسة مؤكدة"','return r.meeting?.startedAt?"الجلسة جارية":"جلسة مؤكدة"'));
+edit('Master-Client-Cycle/master-request-details/request-details.js',s=>s.replace('U.$("statusHint").textContent="تم الدفع وتأكيد الجلسة في الموعد المتفق عليه."','U.$("statusHint").textContent=r.meeting?.startedAt?"الجلسة جارية؛ يتحدث التتبع تلقائيًا عند انتهاء اللقاء.":"تم الدفع وتأكيد الجلسة في الموعد المتفق عليه."'));
+edit('Master-Admin-Cycle/master-admin-request-details/request-details.js',s=>s.replace('window.WakeelDocuments?.render();','const tracking=document.querySelector(".panel:has(.service-timeline)");if(tracking)document.querySelector(".agent-columns")?.append?.(tracking);window.WakeelDocuments?.render();'));
+edit('shared/meeting-jitsi.js',s=>s.replace('window.addEventListener("pagehide",stop)','window.addEventListener("pagehide",()=>{finish(current);stop();})'));
+edit('shared/communication-ui.js',s=>s.replace('holder.innerHTML=r.messages.length?r.messages.map(m=>','const messages=[...(r.documents||[]).filter(f=>f.id&&!r.messages.some(m=>m.document===f.id)).map(f=>({id:"file-"+f.id,kind:"attachment",document:f.id,role:f.role||"client",by:f.by||r.owner,name:D.person(f.by||r.owner).fullName,text:"ملف مرفق: "+f.name,date:f.date||r.date})),...r.messages];holder.innerHTML=messages.length?messages.map(m=>'));

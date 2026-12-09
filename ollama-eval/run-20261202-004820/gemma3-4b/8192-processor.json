@@ -1,0 +1,27 @@
+{
+  "cpuResidentBytes": 0,
+  "api": {
+    "name": "gemma3:4b",
+    "model": "gemma3:4b",
+    "size": 3071782419,
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3",
+        "clip"
+      ],
+      "parameter_size": "3.9B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-02T01:01:45.0406846+03:00",
+    "size_vram": 3071782419,
+    "context_length": 8192,
+    "runner": "llamacpp"
+  },
+  "cli": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \r\ngemma3:4b    68ceab7e468a    3.1 GB    100% GPU     8192       llamacpp    9 minutes from now    \r\n",
+  "gpuPercent": 100,
+  "gpu": "memory.used [MiB], memory.free [MiB]\r\n4858 MiB, 3174 MiB\r\n"
+}

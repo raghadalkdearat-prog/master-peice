@@ -1,0 +1,159 @@
+{
+  "wallSeconds": 13.6841926,
+  "id": "C-10",
+  "group": "C",
+  "request": {
+    "model": "gemma3:4b",
+    "stream": false,
+    "keep_alive": "10m",
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serviceType",
+        "title",
+        "description",
+        "provinceId",
+        "carMake",
+        "carModel",
+        "carYear",
+        "mileage",
+        "askingPrice",
+        "propertyKind",
+        "propertySize",
+        "area",
+        "catalogueServiceId"
+      ],
+      "properties": {
+        "serviceType": {
+          "enum": [
+            "Transaction",
+            "Daleel",
+            "CarMarketing",
+            "PropertyMarketing"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "provinceId": {
+          "enum": [
+            "amman",
+            "irbid",
+            "zarqa",
+            "balqa",
+            "ajloun",
+            "jerash",
+            "mafraq",
+            "madaba",
+            "karak",
+            "tafilah",
+            "maan",
+            "aqaba",
+            null
+          ]
+        },
+        "carMake": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carYear": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mileage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "askingPrice": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "propertyKind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "propertySize": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "catalogueServiceId": {
+          "enum": [
+            "dvld-1",
+            "dvld-2",
+            "dvld-3",
+            "dvld-4",
+            "dvld-5",
+            "cspd-1",
+            "cspd-2",
+            "cspd-5",
+            "cspd-6",
+            "cspd-11",
+            null
+          ]
+        }
+      }
+    },
+    "options": {
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.2,
+      "num_ctx": 8192
+    },
+    "messages": [
+      {
+        "content": "استخرج JSON فقط. اكتب عنواناً ووصفاً موجزين من النص. كل حقل غير مذكور أو غير منطبق null. المحافظة إحدى المعرفات التالية. استخدم الاسم العربي للموديل والموقع ونوع العقار. لا تعتبر اسم المحافظة اسم حي. الكتالوج: [{\"id\":\"dvld-1\",\"name\":\"تجديد رخصة مركبة\"},{\"id\":\"dvld-2\",\"name\":\"نقل ملكية مركبة\"},{\"id\":\"dvld-3\",\"name\":\"إصدار رخصة سواقين بدل تالف\"},{\"id\":\"dvld-4\",\"name\":\"إصدار رخصة سواقين بدل فاقد\"},{\"id\":\"dvld-5\",\"name\":\"تجديد رخصة سواقين\"},{\"id\":\"cspd-1\",\"name\":\"إصدار بطاقة شخصية ذكية\"},{\"id\":\"cspd-2\",\"name\":\"تجديد البطاقة الشخصية\"},{\"id\":\"cspd-5\",\"name\":\"إصدار جواز سفر لأول مرة\"},{\"id\":\"cspd-6\",\"name\":\"تجديد جواز السفر\"},{\"id\":\"cspd-11\",\"name\":\"إصدار شهادة ميلاد\"}]\nالمخطط: {\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"serviceType\",\"title\",\"description\",\"provinceId\",\"carMake\",\"carModel\",\"carYear\",\"mileage\",\"askingPrice\",\"propertyKind\",\"propertySize\",\"area\",\"catalogueServiceId\"],\"properties\":{\"serviceType\":{\"enum\":[\"Transaction\",\"Daleel\",\"CarMarketing\",\"PropertyMarketing\"]},\"title\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"provinceId\":{\"enum\":[\"amman\",\"irbid\",\"zarqa\",\"balqa\",\"ajloun\",\"jerash\",\"mafraq\",\"madaba\",\"karak\",\"tafilah\",\"maan\",\"aqaba\",null]},\"carMake\":{\"type\":[\"string\",\"null\"]},\"carModel\":{\"type\":[\"string\",\"null\"]},\"carYear\":{\"type\":[\"number\",\"null\"]},\"mileage\":{\"type\":[\"number\",\"null\"]},\"askingPrice\":{\"type\":[\"number\",\"null\"]},\"propertyKind\":{\"type\":[\"string\",\"null\"]},\"propertySize\":{\"type\":[\"number\",\"null\"]},\"area\":{\"type\":[\"string\",\"null\"]},\"catalogueServiceId\":{\"enum\":[\"dvld-1\",\"dvld-2\",\"dvld-3\",\"dvld-4\",\"dvld-5\",\"cspd-1\",\"cspd-2\",\"cspd-5\",\"cspd-6\",\"cspd-11\",null]}}}",
+        "role": "system"
+      },
+      {
+        "content": "سوّقلي شقة 120 متر مربع، في الجبيهة بعمان، وسعرها 68000 دينار.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "model": "gemma3:4b",
+    "created_at": "2026-12-01T21:57:25.3878408Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"serviceType\": \"PropertyMarketing\",\n  \"title\": \"شقة في الجبيهة\",\n  \"description\": \"شقة 120 متر مربع في الجبيهة بعمان بسعر 68000 دينار.\",\n  \"provinceId\": \"amman\",\n  \"carMake\": null,\n  \"carModel\": null,\n  \"carYear\": null,\n  \"mileage\": null,\n  \"askingPrice\": 68000,\n  \"propertyKind\": \"شقة\",\n  \"propertySize\": 120,\n  \"area\": \"الجبيهة\",\n  \"catalogueServiceId\": \"cspd-11\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 13682907200,
+    "load_duration": 2367900,
+    "prompt_eval_count": 570,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1568244000,
+    "eval_count": 160,
+    "eval_duration": 12105011000
+  },
+  "utc": "2026-12-01T21:57:25.3883989Z"
+}
