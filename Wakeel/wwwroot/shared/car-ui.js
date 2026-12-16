@@ -1,6 +1,35 @@
 (() => {"use strict";
 const D=WakeelData,A=WakeelAccount,esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const label=r=>r.status==="completed"?"تم البيع":r.status==="active"?(r.saleStage==="buyer-found"?"تم العثور على مشترٍ":"قيد البحث عن مشترٍ"):null;
+function agentCarCard(request) {
+    const car = request.car;
+    const number = value => Number(value).toLocaleString("en-JO");
+    const title = [car.make, car.model].filter(Boolean).join(" ") || "السيارة";
+    const location = [A.cityName(request.city), car.area].filter(Boolean).join(" · ");
+    const photos = (car.photos || []).filter(photo => /^\/files\/\d+$/.test(photo.data));
+    const specs = [
+        ["سنة الصنع", car.year],
+        ["المسافة المقطوعة", car.mileage == null || car.mileage === "" ? null : number(car.mileage) + " كم"],
+        ["نوع الوقود", car.fuel],
+        ["حالة السيارة", car.condition]
+    ].filter(([, value]) => value != null && String(value).trim());
+    const price = car.askingPrice == null || car.askingPrice === "" ? "" :
+        '<div class="agent-car-price"><span>السعر المطلوب</span><strong><bdi>' + esc(number(car.askingPrice)) + '</bdi> <small>د.أ</small></strong><small>يُسدّد خارج المنصة</small></div>';
+    const deadline = request.targetDays > 0 && request.status !== "completed" ?
+        '<p class="car-location">مهلة البحث المطلوبة · <bdi>' + esc(request.targetDays) + '</bdi> أيام</p>' : "";
+    const gallery = photos.length ? '<div class="agent-car-gallery">' + photos.map((photo, i) =>
+        '<figure><img loading="' + (i ? 'lazy' : 'eager') + '" src="' + esc(photo.data) + '" alt="' + esc(title + '، صورة ' + (i + 1)) + '"></figure>'
+    ).join("") + '</div>' : "";
+    const specificationList = specs.length ? '<dl class="agent-car-specs">' + specs.map(([key, value]) =>
+        '<div><dt>' + esc(key) + '</dt><dd>' + esc(value) + '</dd></div>'
+    ).join("") + '</dl>' : "";
+    const notes = request.description?.trim() ?
+        '<div class="car-listing-description"><h4>ملاحظات العميل</h4><p>' + esc(request.description) + '</p></div>' : "";
+
+    return '<section class="car-panel car-agent-listing agent-car-card"><header class="agent-car-header"><div><h3>' + esc(title) + '</h3>'
+        + (location ? '<p class="car-location">' + esc(location) + '</p>' : '') + deadline + '</div>' + price
+        + '</header>' + gallery + specificationList + notes;
+}
 function agentCard(r){
 const c=r.type==='property-marketing'?r.property:r.car,number=n=>Number(n||0).toLocaleString("en-JO"),photos=(c.photos||[]).filter(p=>/^\/files\/\d+$/.test(p.data));
 const title=r.type==="property-marketing"?c.kind:c.make+" "+c.model,asset=r.type==="property-marketing"?"العقار":"السيارة";
@@ -13,8 +42,10 @@ return '<section class="car-panel car-agent-listing'+(r.type==="property-marketi
 function panel(r,role){if(!["car-marketing","property-marketing"].includes(r?.type))return "";const c=r.type==='property-marketing'?r.property:r.car,o=D.offer(r.selected),assigned=role==="client"?r.owner===window.WakeelData.uid:role==="agent"&&o?.agent===window.WakeelData.uid,active=assigned&&r.status==="active"&&D.paymentForRequest(r.id)?.status==="paid";
 const specs=[["نوع السيارة",c.make],["الموديل",c.model],["السنة",c.year],["المسافة",c.mileage+" كم"],["الوقود",c.fuel],["الحالة",c.condition],["السعر المطلوب",c.askingPrice+" د.أ"],["الموقع",A.cityName(r.city)+" — "+c.area],["المهلة المطلوبة",r.targetDays+" أيام"]];
 let body='<section class="car-panel"><h3>سوّق سيارتك'+(label(r)?' · '+esc(label(r)):"")+'</h3><dl class="car-specs">'+specs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl><div class="car-gallery">'+c.photos.filter(p=>/^\/files\/\d+$/.test(p.data)).map((p,i)=>'<figure><img loading="lazy" src="'+esc(p.data)+'" alt="صورة السيارة '+(i+1)+'"><figcaption>صورة '+(i+1)+'</figcaption></figure>').join("")+'</div><p>قيمة السيارة تُتفق وتُسدّد خارج المنصة. أتعاب الوكيل ورسوم المنصة تخص خدمة التسويق فقط.</p>';
-if(role==="agent"||r.type==="property-marketing")body=agentCard(r);
-if(o)body+='<p>محافظات العمل: '+esc(D.offerProvinceNames(o))+' · مدة البحث المقترحة: '+esc(o.days)+' أيام · أتعاب التسويق: '+esc(o.price)+' د.أ</p>';
+const agentCar=role==="agent"&&r.type==="car-marketing";
+if(agentCar)body=agentCarCard(r);
+else if(r.type==="property-marketing")body=agentCard(r);
+if(o&&(!agentCar||!assigned))body+='<p>محافظات العمل: '+esc(D.offerProvinceNames(o))+' · مدة البحث المقترحة: '+esc(o.days)+' أيام · أتعاب التسويق: '+esc(o.price)+' د.أ</p>';
 if(assigned||role==="admin")body+=(r.buyers||[]).map(b=>'<article class="car-buyer"><strong>'+esc(b.name)+'</strong><p>'+esc(b.area)+' · <span dir="ltr">'+esc(b.phone)+'</span></p><p>السعر: '+esc(b.price)+' د.أ · '+({pending:"بانتظار قرار العميل",declined:"لم يتم الاتفاق",sold:"تم البيع"})[b.status]+'</p></article>').join("");
 if(active&&role==="agent"&&r.saleStage==="searching")body+='<form id="carBuyerForm"><h3>تم العثور على مشترٍ</h3><label>اسم المشتري<input id="buyerName" required minlength="2" maxlength="90"></label><label>منطقة المشتري<input id="buyerArea" required minlength="2" maxlength="100"></label><label>رقم الهاتف<input id="buyerPhone" type="tel" dir="ltr" required placeholder="07XXXXXXXX"></label><label class="car-check"><input id="buyerPrice" type="checkbox" required> المشتري موافق على السعر المطلوب: '+esc(c.askingPrice)+' د.أ</label><button class="wf-button primary" type="submit">إرسال بيانات المشتري للعميل</button></form>';
 if(active&&role==="client"&&r.saleStage==="buyer-found")body+='<div class="car-actions"><button type="button" class="wf-button primary" id="carSold">تأكيد البيع</button><button type="button" class="wf-button" id="carRetry">طلب البحث عن مشترٍ آخر</button></div>';

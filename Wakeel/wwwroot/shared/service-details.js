@@ -23,7 +23,8 @@
     return shell('daleel','دليلك · المساعدة في تقديم الطلب',identity(r,role)+description(r)+WakeelDaleel.panel(r,role),role);
   }
   function renderCarDetails(r,role){
-    return shell('car-marketing','سوّق سيارتك',identity(r,role)+(r.car?WakeelCar.panel(r,role):'<p>لم تُستكمل بيانات السيارة.</p>')+description(r),role);
+    const car = r.car ? WakeelCar.panel(r,role) : '<p>لم تُستكمل بيانات السيارة.</p>';
+    return shell('car-marketing','سوّق سيارتك',identity(r,role)+car+(role==='agent'&&r.car?'':description(r)),role);
   }
   function renderPropertyDetails(r,role){
     return shell('property-marketing','سوّق عقارك',identity(r,role)+(r.property?WakeelCar.panel(r,role):'<p>لم تُستكمل بيانات العقار.</p>'),role);
