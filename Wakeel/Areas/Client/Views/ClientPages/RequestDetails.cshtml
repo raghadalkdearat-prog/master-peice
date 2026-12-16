@@ -1,3 +1,4 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{ Layout = null; }
 <!DOCTYPE html>
 
@@ -12,33 +13,33 @@
 
 
 
-<link href="request-details.css" rel="stylesheet"/>
+<link href="~/Master-Client-Cycle/master-request-details/request-details.css" asp-append-version="true" rel="stylesheet"/>
 
 
 <link rel="stylesheet" href="../shared/shared.css">
-<link rel="stylesheet" href="../../shared/flow.css">
+<link rel="stylesheet" href="~/shared/flow.css" asp-append-version="true">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
-<script src="../../shared/wakeel-data.js" defer></script>
-<script src="../../shared/meeting-booking.js" defer></script>
-<script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/meeting-jitsi.js" defer></script>
+<script src="~/shared/wakeel-data.js" asp-append-version="true" defer></script>
+<script src="~/shared/meeting-booking.js" asp-append-version="true" defer></script>
+<script src="~/shared/daleel-ui.js" asp-append-version="true" defer></script>
+<script src="~/shared/meeting-jitsi.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="../../shared/meeting.css">
 <script src="../../shared/car-ui.js" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../../shared/payment-provider.js?v=bank-flow-1" defer></script>
+<script src="~/shared/payment-provider.js" asp-append-version="true" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../../shared/communication-ui.js" defer></script>
-<script src="../../shared/payment-ui.js?v=bank-flow-1" defer></script>
+<script src="~/shared/communication-ui.js" asp-append-version="true" defer></script>
+<script src="~/shared/payment-ui.js" asp-append-version="true" defer></script>
 <script src="../../shared/review-ui.js" defer></script>
-<link rel="stylesheet" href="../../shared/client-update.css?v=bank-flow-1">
-<link rel="stylesheet" href="../../shared/documents.css">
+<link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true">
+<link rel="stylesheet" href="~/shared/documents.css" asp-append-version="true">
 <link rel="stylesheet" href="../../shared/client-refresh.css">
-<link rel="stylesheet" href="../../shared/client-assistant.css">
-<script src="../../shared/client-assistant.js" defer></script>
+<link rel="stylesheet" href="../../shared/client-assistant.css?v=paypal-wallet-1">
+<script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
 <script defer src="../../shared/sidebar.js"></script>
@@ -115,11 +116,11 @@
 </main>
 </div>
 </div>
-<script defer src="request-details.js"></script>
+<script defer src="~/Master-Client-Cycle/master-request-details/request-details.js" asp-append-version="true"></script>
 <script defer="True" src="../wakeel-client-links.js"></script>
 <div id="shared-footer" class="landing-chrome"></div>
   <script src="../shared/shared.js" defer></script>
-<script src="../../shared/documents-ui.js" defer></script>
+<script src="~/shared/documents-ui.js" asp-append-version="true" defer></script>
 
 </body>
 </html>

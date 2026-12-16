@@ -7,21 +7,21 @@ internal static class DeliveryWorkflow
     internal static IQueryable<Request> Locked(ApplicationDbContext db,long id) =>
         db.Requests.FromSqlInterpolated($"SELECT * FROM dbo.Requests WITH (UPDLOCK,ROWLOCK) WHERE Id={id}");
 
-    internal static void Notice(ApplicationDbContext db,Request request,string recipient,string title) =>
-        db.Notifications.Add(new Notification{Type="Request",RequestId=request.Id,RecipientUserId=recipient,Title=title,Body=request.Title});
+    internal static void Notice(ApplicationDbContext db,Request request,string recipient,string title,string? body=null) =>
+        db.Notifications.Add(new Notification{Type="Request",RequestId=request.Id,RecipientUserId=recipient,Title=title,Body=body??request.Title});
 
-    internal static async Task NotifyParties(ApplicationDbContext db,Request request,string title)
+    internal static async Task NotifyParties(ApplicationDbContext db,Request request,string title,string? body=null)
     {
-        Notice(db,request,request.ClientUserId,title);
+        Notice(db,request,request.ClientUserId,title,body);
         var agent=await db.Offers.Where(o=>o.RequestId==request.Id && o.Status=="Accepted").Select(o=>o.AgentUserId).SingleOrDefaultAsync();
-        if(agent!=null && agent!=request.ClientUserId)Notice(db,request,agent,title);
+        if(agent!=null && agent!=request.ClientUserId)Notice(db,request,agent,title,body);
     }
 
     internal static bool Delivered(Request r)=>r.ServiceType=="Transaction" && r.ExecutionStage==3 && r.DeliveredAt.HasValue;
 
-    internal static async Task Complete(ApplicationDbContext db,Request r,string title){
+    internal static async Task Complete(ApplicationDbContext db,Request r,string title,string? body=null){
         r.Status="Completed";r.CompletedAt=r.UpdatedAt=DateTime.UtcNow;r.DeliveryObjection=null;
-        await NotifyParties(db,r,title);
+        await NotifyParties(db,r,title,body);
     }
 
     internal static IQueryable<Request> Eligible(ApplicationDbContext db,long id)=>Locked(db,id)

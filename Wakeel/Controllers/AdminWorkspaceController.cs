@@ -9,9 +9,14 @@ using Wakeel.Models;
 namespace Wakeel.Controllers;
 
 [Authorize(Roles="Admin"),AutoValidateAntiforgeryToken,Route("workflow/admin")]
-public partial class AdminWorkspaceController(ApplicationDbContext db,UserManager<ApplicationUser> users) : Controller
+public partial class AdminWorkspaceController(ApplicationDbContext db,UserManager<ApplicationUser> users,
+    Wakeel.Services.Payments.PayPalGateway paypal,Wakeel.Services.Payments.PayPalOptions paypalOptions) : Controller
 {
     public sealed class Command{
+        public DateTimeOffset? Appointment { get; set; }
+        public string? TransferMethod { get; set; }
+        public DateOnly? TransferDate { get; set; }
+        public string? TransferReference { get; set; }
         public string? Id{get;set;} public string? Reason{get;set;} public string? Name{get;set;} public string? Email{get;set;}
         public string? Phone{get;set;} public string? City{get;set;} public string? Status{get;set;} public string? Visibility{get;set;}
         public string? Text{get;set;} public string? Priority{get;set;} public string? Recipient{get;set;} public string? Title{get;set;}
@@ -20,6 +25,15 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
     IActionResult Fail(string error)=>BadRequest(new{ok=false,error});
     [HttpPost("{actionName}")]
     public async Task<IActionResult> Apply(string actionName,[FromBody] Command? p){
+        var requestedStatus=p?.Status;
+        var result=await ApplyCommand(actionName,p);
+        if(result is not RefundPrepared)return result;
+        if(p!=null)p.Status=requestedStatus;
+        db.ChangeTracker.Clear();
+        return await ApplyCommand(actionName,p);
+    }
+
+    private async Task<IActionResult> ApplyCommand(string actionName,Command? p){
         if(p==null || !ModelState.IsValid || p.Reason?.Length>500)return Fail("تحقق من بيانات الإجراء.");
         var uid=User.FindFirstValue(ClaimTypes.NameIdentifier)!;var now=DateTime.UtcNow;
         long.TryParse(p.Id,out var id);var target=p.Id??uid;var entity=actionName.Split('.')[0];
@@ -62,6 +76,90 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                 var n=new Notification{RecipientUserId=p.Recipient!,CreatedByUserId=uid,Type="Admin",Title=p.Title.Trim(),Body=p.Body.Trim()};
                 if(!string.IsNullOrEmpty(p.Request)){if(!long.TryParse(p.Request,out var key)||!await db.Requests.AnyAsync(r=>r.Id==key))return Fail("الطلب غير موجود.");n.RequestId=key;}
                 db.Add(n);await db.SaveChangesAsync();target=n.Id.ToString();break;}
+            case "request.daleel-decision":{
+                var reason=p.Reason?.Trim();
+                if(reason?.Length is not (>=5 and <=500) || p.Status is not ("reschedule" or "refund"))
+                    return Fail("اختر القرار واكتب سببه.");
+                var r=await DeliveryWorkflow.Locked(db,id).SingleOrDefaultAsync(r=>r.ServiceType=="Daleel" &&
+                    r.Status=="Active" && r.DeletedAt==null && r.Visibility=="Visible");
+                if(r==null || await CancellationWorkflow.Pending(db,id)!=null)return Fail("الجلسة غير متاحة للمعالجة.");
+                var payment=await db.Payments.Include(x=>x.Offer).SingleOrDefaultAsync(x=>x.RequestId==id &&
+                    x.Status=="Paid" && x.EntitlementStatus=="Held" && x.Offer.Status=="Accepted");
+                if(payment==null || DaleelWorkflow.State(r,payment.Offer.SessionAt,now) is not ("no-show" or "interrupted"))
+                    return Fail("الجلسة غير متاحة لإعادة الجدولة أو الاسترداد.");
+                if(p.Status=="reschedule"){
+                    if(await PayPalRefundIntent(payment.Id)!=null)return Fail("استرداد PayPal قيد التأكيد.");
+                    if(p.Appointment is not DateTimeOffset appointment || appointment.UtcDateTime<=now)
+                        return Fail("اختر موعداً مستقبلياً.");
+                    DaleelWorkflow.Reschedule(db,r,payment.Offer,appointment.UtcDateTime,uid,reason,now);
+                    await DaleelWorkflow.Notify(db,r,"ثبتت الإدارة موعداً بديلاً لجلسة دليلك");
+                }else{
+                    p.Status="cancel";
+                    var response=await ResolvePayment("payment.refund",payment.Id,p,uid,now,tx,disputeDecision:true,flow:"daleel");
+                    if(response!=null)return response;
+                    reason=p.Reason!.Trim();
+                    DaleelWorkflow.Record(db,r,"refunded",uid,reason,new(r.MeetingRoomId,payment.Offer.SessionAt));
+                }
+                break;}
+            case "request.cancellation-decision":{
+                var reason=p.Reason?.Trim();
+                if(reason?.Length is not (>=5 and <=500) || p.Status is not ("approve" or "reject"))
+                    return Fail("اختر قرار الإلغاء واكتب سببه.");
+                var r=await DeliveryWorkflow.Locked(db,id).SingleOrDefaultAsync(r=>r.Status=="Active" &&
+                    r.DeletedAt==null && r.DeliveredAt==null && r.DeliveryObjection==null);
+                if(r==null || await CancellationWorkflow.Pending(db,id) is not AuditLog pending)
+                    return Fail("لا يوجد طلب إلغاء مفتوح.");
+                var payment=await db.Payments.SingleOrDefaultAsync(x=>x.RequestId==id && x.Status=="Paid" &&
+                    x.Offer.Status=="Accepted" && x.EntitlementStatus=="Held");
+                if(payment==null)return Fail("لا توجد دفعة مدفوعة ومستحق محجوز.");
+                var approved=p.Status=="approve";
+                if(approved){
+                    p.Status="cancel";
+                    var response=await ResolvePayment("payment.refund",payment.Id,p,uid,now,tx,cancellationDecision:true);
+                    if(response!=null)return response;
+                    reason=p.Reason!.Trim();
+                }else{
+                    if(await PayPalRefundIntent(payment.Id)!=null)return Fail("استرداد PayPal قيد التأكيد.");
+                    await DeliveryWorkflow.NotifyParties(db,r,"رفضت الإدارة طلب الإلغاء وتستمر المعاملة",reason);
+                }
+                r.UpdatedAt=now;
+                db.AuditLogs.Add(new AuditLog{ActorUserId=uid,Action=CancellationWorkflow.Decided,EntityName="request",
+                    RecordId=id.ToString(),Reason=reason,
+                    BeforeJson=System.Text.Json.JsonSerializer.Serialize(new {requestReason=pending.Reason}),
+                    AfterJson=System.Text.Json.JsonSerializer.Serialize(new {approved})});
+                break;}
+            case "request.delivery-decision":{
+                var reason=p.Reason?.Trim();
+                if(reason?.Length is not (>=5 and <=500) || p.Status is not ("accept" or "rework" or "refund"))
+                    return Fail("اختر القرار واكتب سببه.");
+                var r=await DeliveryWorkflow.Eligible(db,id).SingleOrDefaultAsync(r=>r.Status=="Active" && r.DeliveryObjection!=null);
+                if(r==null || !DeliveryWorkflow.Delivered(r))return Fail("لا يوجد اعتراض مفتوح على هذا التسليم.");
+                var objection=r.DeliveryObjection;
+                var payment=await db.Payments.SingleAsync(x=>x.RequestId==id && x.Status=="Paid" && x.Offer.Status=="Accepted");
+                if(payment.EntitlementStatus!="Held")return Fail("مستحق هذه المعاملة غير محجوز.");
+                if(p.Status!="refund" && await PayPalRefundIntent(payment.Id)!=null)
+                    return Fail("استرداد PayPal قيد التأكيد.");
+                var title=p.Status switch {
+                    "accept"=>"اعتمدت الإدارة التسليم",
+                    "rework"=>"أعادت الإدارة المعاملة للوكيل لمعالجة النقص",
+                    _=>"قررت الإدارة استرداد كامل الدفعة وإلغاء المعاملة"
+                };
+                if(p.Status=="accept")await DeliveryWorkflow.Complete(db,r,title,reason);
+                else if(p.Status=="rework"){
+                    r.ExecutionStage=2;r.DeliveredAt=null;r.DeliveryNote=null;r.DeliveryProofId=null;
+                    await DeliveryWorkflow.NotifyParties(db,r,title,reason);
+                }else{
+                    p.Status="cancel";
+                    var response=await ResolvePayment("payment.refund",payment.Id,p,uid,now,tx,disputeDecision:true);
+                    if(response!=null)return response;
+                    reason=p.Reason!.Trim();
+                }
+                r.DeliveryObjection=null;r.UpdatedAt=now;
+                db.AuditLogs.Add(new AuditLog{ActorUserId=uid,Action="delivery.decision",EntityName="request",
+                    RecordId=id.ToString(),Reason=reason,
+                    BeforeJson=System.Text.Json.JsonSerializer.Serialize(new {objection}),
+                    AfterJson=System.Text.Json.JsonSerializer.Serialize(new {title})});
+                break;}
             case "request.visibility":case "request.note":case "request.status":{
                 var r=await DeliveryWorkflow.Locked(db,id).SingleOrDefaultAsync();if(r==null || r.DeletedAt.HasValue)return Fail("الطلب غير متاح.");
                 if(actionName=="request.visibility"){
@@ -69,6 +167,8 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                 }else if(actionName=="request.note"){
                     if(p.Text?.Trim().Length is not (>=1 and <=2000))return Fail("أدخل نص الملاحظة.");db.Add(new Message{RequestId=id,SenderUserId=uid,Kind="AdminNote",Body=p.Text.Trim()});
                 }else{
+                    if(await CancellationWorkflow.Pending(db,id)!=null)return Fail("راجع طلب الإلغاء من إجراءاته المخصصة.");
+                    if(r.DeliveryObjection!=null && p.Status!="resume")return Fail("عالج اعتراض التسليم من إجراءاته المخصصة.");
                     if(p.Status=="resume" && await db.Payments.AnyAsync(x=>x.RequestId==id && x.Status=="Paid" && db.AuditLogs.Any(l=>l.Action=="payment.review" && l.RecordId==x.Id.ToString())))return Fail("تحتاج الدفعة إلى قرار مالي قبل استئناف الطلب.");
                     if(p.Status=="resume" && r.Status=="Suspended" && r.PreviousStatus!=null){r.Status=r.PreviousStatus;r.PreviousStatus=null;await DeliveryWorkflow.NotifyParties(db,r,"استؤنفت المعاملة");}
                     else if(p.Status=="suspended" && r.Status is ("Active" or "Published" or "AwaitingPayment")){r.PreviousStatus=r.Status;r.Status="Suspended";await DeliveryWorkflow.NotifyParties(db,r,"عُلقت المعاملة");}
@@ -84,12 +184,13 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
             case "payment.hold":{
                 var payment=await db.Payments.FindAsync(id);if(payment?.Status!="Paid" || payment.EntitlementStatus=="Settled")return Fail("المستحق غير متاح.");payment.SettlementHold=p.Hold;payment.UpdatedAt=now;break;}
             case "payment.settle":case "payment.refund":{
-                var response=await ResolvePayment(actionName,id,p,uid,now);
+                var response=await ResolvePayment(actionName,id,p,uid,now,tx);
                 if(response!=null)return response;
                 break;}
             default:return Fail("الإجراء غير متاح.");
         }
-        db.Add(new AuditLog{ActorUserId=uid,Action=actionName,EntityName=entity,RecordId=target,Reason=string.IsNullOrWhiteSpace(p.Reason)?actionName:p.Reason.Trim()});
+        if(actionName is not ("request.cancellation-decision" or "request.delivery-decision"))
+            db.Add(new AuditLog{ActorUserId=uid,Action=actionName,EntityName=entity,RecordId=target,Reason=string.IsNullOrWhiteSpace(p.Reason)?actionName:p.Reason.Trim()});
         await db.SaveChangesAsync();await tx.CommitAsync();return Json(new{ok=true});
     }
 }

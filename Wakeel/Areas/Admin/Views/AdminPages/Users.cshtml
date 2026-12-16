@@ -1,10 +1,11 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <script defer src="../../shared/service-details.js"></script><meta charset="utf-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163A5F"><meta name="description" content="بيانات الحسابات وحالتها ومراجعة ملفات مقدمي الخدمة."><title>إدارة المستخدمين | مساحة الإدارة — وكيل</title>
 
-<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../../Master-Agent-Cycle/master-agent-shared/agent-shell.css"><link rel="stylesheet" href="../master-admin-shared/admin-shell.css"><link rel="stylesheet" href="users.css">
+<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../../Master-Agent-Cycle/master-agent-shared/agent-shell.css"><link rel="stylesheet" href="../master-admin-shared/admin-shell.css"><link rel="stylesheet" href="~/Master-Admin-Cycle/master-admin-users/users.css" asp-append-version="true">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
 <script src="../../shared/wakeel-data.js" defer></script>
@@ -14,7 +15,7 @@
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../master-admin-shared/admin-data.js" defer></script><script src="../master-admin-shared/admin-shell.js" defer></script><script src="users.js" defer></script><link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
+<script src="../master-admin-shared/admin-data.js" defer></script><script src="../master-admin-shared/admin-shell.js" defer></script><script src="~/Master-Admin-Cycle/master-admin-users/users.js" asp-append-version="true" defer></script><link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
 <script defer src="../../shared/sidebar.js"></script>
 

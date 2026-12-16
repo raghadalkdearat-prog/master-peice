@@ -6,3 +6,4 @@
 @media(max-width:600px){.wk-ai-launcher{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:17px}.wk-ai-dialog{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);max-width:calc(100vw - 24px);height:620px;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px));border-radius:18px}.wk-ai-header{padding:15px}.wk-ai-header h2{font-size:16px}.wk-ai-compose textarea{font-size:16px}.wk-ai-message p{font-size:12px}}
 @media(max-height:540px){.wk-ai-header{padding:10px 16px}.wk-ai-dialog{max-height:calc(100dvh - 20px);bottom:10px}.wk-ai-form{padding:8px 14px}.wk-ai-disclaimer{padding:5px 14px}}
 @media(prefers-reduced-motion:reduce){.wk-ai-dialog,.wk-ai-launcher{transition:none}.wk-ai-launcher:hover{transform:none}}
+.wallet-paypal-review [hidden]{display:none!important}

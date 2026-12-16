@@ -1,1 +1,12 @@
 /* المدفوعات والمستحقات: extends the existing Client and Agent visual identity. */
+
+#metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.finance-review{gap:14px}
+.finance-review .panel-body .finance-transfer-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.finance-transfer-details>div{padding:10px 12px;border:1px solid var(--edge);border-radius:10px;overflow-wrap:anywhere}
+.finance-transfer-details dt{color:var(--sub);margin-bottom:4px}
+.finance-transfer-details dd{margin:0;font-weight:600}
+.finance-amount{display:flex;justify-content:space-between;gap:12px;margin-block:14px 0}
+.finance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:14px}
+.finance-footer{margin-block-start:0}
+@media(max-width:480px){.finance-review .panel-body .finance-transfer-details{grid-template-columns:minmax(0,1fr)}.finance-actions>.button{flex:1}}

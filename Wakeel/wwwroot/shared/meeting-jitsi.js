@@ -16,12 +16,19 @@ function loadLibrary(){
  });return library;
 }
 function shell(){if(dialog)return;dialog=document.createElement("dialog");dialog.id="wakeelMeeting";dialog.className="wakeel-meeting";dialog.setAttribute("aria-labelledby","meetingTitle");
- dialog.innerHTML='<header class="meeting-header"><div><span class="meeting-eyebrow">دليلك · جلسة مباشرة</span><h2 id="meetingTitle">اجتماع الفيديو</h2><p id="meetingContext"></p></div><button type="button" id="meetingClose" class="meeting-button">مغادرة وإغلاق</button></header><div class="meeting-notice"><p id="meetingStatus" role="status" aria-live="polite"></p><p id="meetingMedia" role="status" aria-live="polite"></p><button type="button" id="meetingRetry" class="meeting-button" hidden>إعادة المحاولة في نفس الغرفة</button></div><div id="meetingFrame" class="meeting-frame"></div><footer class="meeting-footer">استخدم أزرار Jitsi للكاميرا والميكروفون ومشاركة الشاشة. قد يُطلب من أول مشارك تسجيل الدخول إلى Jitsi لبدء الغرفة. بعد الانضمام، تؤدي مغادرة الجلسة إلى تسجيل انتهائها تلقائيًا.</footer>';
+ dialog.innerHTML='<header class="meeting-header"><div><span class="meeting-eyebrow">دليلك · جلسة مباشرة</span><h2 id="meetingTitle">اجتماع الفيديو</h2><p id="meetingContext"></p></div><button type="button" id="meetingClose" class="meeting-button">مغادرة وإغلاق</button></header><div class="meeting-notice"><p id="meetingStatus" role="status" aria-live="polite"></p><p id="meetingMedia" role="status" aria-live="polite"></p><button type="button" id="meetingRetry" class="meeting-button" hidden>إعادة المحاولة في نفس الغرفة</button></div><div id="meetingFrame" class="meeting-frame"></div><footer class="meeting-footer">استخدم أزرار Jitsi للكاميرا والميكروفون ومشاركة الشاشة. قد يُطلب من أول مشارك تسجيل الدخول إلى Jitsi لبدء الغرفة. العميل يؤكد انتهاء الجلسة من صفحة المعاملة.</footer>';
  document.body.append(dialog);$("meetingClose").addEventListener("click",()=>{finish(current);stop();dialog.close();});dialog.addEventListener("cancel",()=>{finish(current);stop();});dialog.addEventListener("close",stop);
  $("meetingRetry").addEventListener("click",()=>{if(!current)return;const {id,role}=current;stop();join(id,role);});
 }
-async function finish(c){if(c?.joined&&!c.ended){c.ended=true;const result=await WakeelData.meetingEvent(c.id,c.role,"ended");if(!result.ok)status(result.error);}}
-function release(c){clearTimeout(c.timer);const api=c.api;c.api=null;try{api?.dispose();}catch{}c.unlock?.();c.unlock=null;}
+async function finish(c){
+ if(!c?.joined||c.ended)return;
+ c.ended=true;
+ const joined=await c.registration;
+ if(!joined.ok)return;
+ const result=await WakeelData.meetingEvent(c.id,c.role,"ended",{room:c.key});
+ if(!result.ok)WakeelFlow.toast(result.error);
+}
+function release(c){clearTimeout(c.timer);clearInterval(c.heartbeat);const api=c.api;c.api=null;try{api?.dispose();}catch{}c.unlock?.();c.unlock=null;}
 function stop(){const c=current;current=null;if(c){c.cancelled=true;try{c.api?.executeCommand("hangup");}catch{}release(c);}if($("meetingFrame"))$("meetingFrame").replaceChildren();}
 function status(message){$("meetingStatus").textContent=message;}
 function fail(c,message){if(current!==c||c.cancelled)return;c.cancelled=true;release(c);$("meetingFrame").replaceChildren();status(message);$("meetingRetry").hidden=false;}
@@ -35,6 +42,7 @@ async function join(id,role){
  const c={id,role,cancelled:false,api:null,timer:null,unlock:null};current=c;
  const booking=B.inspect(id,role);if(!booking.ok){fail(c,booking.message);return;}
  $("meetingTitle").textContent=booking.request.title;$("meetingContext").textContent=WakeelData.requestNumber(booking.request)+" · "+WakeelDaleel.date(booking.request.sessionAt);
+ c.key=booking.key;
  if(!window.isSecureContext){fail(c,"الكاميرا والميكروفون يحتاجان HTTPS أو localhost. افتح المشروع عبر Live Server على localhost.");return;}
  if(navigator.onLine===false){fail(c,"الاتصال بالإنترنت غير متاح. أعد المحاولة بعد عودة الاتصال.");return;}
  status("جارٍ تحميل غرفة الحجز…");
@@ -49,8 +57,28 @@ async function join(id,role){
   status("تحقق من الكاميرا والميكروفون داخل Jitsi، ثم انضم. قد تنتظر بدء الاجتماع من أول مشارك.");
   c.timer=setTimeout(()=>{if(current===c&&!c.cancelled){status("لم يكتمل الانضمام بعد. تحقق من شاشة Jitsi وتسجيل الدخول أو انتظار المضيف، أو أعد المحاولة.");$("meetingRetry").hidden=false;}},90000);
   const on=(event,fn)=>api.addListener(event,value=>{if(current===c&&!c.cancelled)fn(value);});
-  on("videoConferenceJoined",()=>{c.joined=true;WakeelData.meetingEvent(c.id,c.role,"joined");clearTimeout(c.timer);status("أنت داخل جلسة دليلك. يمكنك تشغيل الكاميرا والميكروفون ومشاركة الشاشة من شريط الاجتماع.");$("meetingRetry").hidden=true;});
-  const left=()=>{finish(c);fail(c,c.joined?"انتهت جلسة دليلك وتم تحديث المعاملة تلقائيًا.":"لم تبدأ الجلسة. يمكنك إعادة المحاولة.");};
+  on("videoConferenceJoined",async ()=>{
+   if(c.joined)return;
+   c.joined=true;clearTimeout(c.timer);
+   c.registration=WakeelData.meetingEvent(c.id,c.role,"joined",{room:c.key});
+   const result=await c.registration;
+   if(current!==c||c.cancelled||c.ended)return;
+   if(!result.ok){fail(c,result.error);return;}
+   c.heartbeat=setInterval(async ()=>{
+    if(c.ended || c.pinging)return;
+    c.pinging=true;
+    try{
+     const result=await WakeelData.meetingEvent(c.id,c.role,"heartbeat",{room:c.key});
+     if(!result.ok && current===c && !c.ended)fail(c,result.error);
+    }finally{c.pinging=false;}
+   },12000);
+   status("أنت داخل جلسة دليلك. يمكنك تشغيل الكاميرا والميكروفون ومشاركة الشاشة.");
+   $("meetingRetry").hidden=true;
+  });
+  const left=()=>{
+   if(!c.joined){fail(c,"لم تبدأ الجلسة. يمكنك إعادة المحاولة.");return;}
+   finish(c);dialog.close();stop();
+  };
   on("videoConferenceLeft",left);on("readyToClose",left);
   on("cameraError",()=>{$("meetingMedia").textContent="تعذر تشغيل الكاميرا. اسمح باستخدامها من إعدادات المتصفح وتأكد من أنها ليست مستخدمة في تطبيق آخر. يمكنك متابعة الجلسة صوتيًا.";});
   on("micError",()=>{$("meetingMedia").textContent="تعذر تشغيل الميكروفون. راجع إذن الميكروفون والجهاز المختار في إعدادات Jitsi.";});
@@ -61,7 +89,7 @@ async function join(id,role){
 }
 function refresh(){
  document.querySelectorAll("[data-meeting-join]").forEach(button=>{const check=B.inspect(button.dataset.meetingJoin,button.dataset.meetingRole);button.disabled=!check.ok;button.title=check.ok?"الانضمام إلى غرفة الحجز":check.message;const hint=button.parentElement.querySelector("[data-meeting-hint]");if(hint)hint.textContent=check.ok?"الغرفة نفسها للعميل والوكيل؛ افتح الجلسة عند استعدادك.":check.message;});
- if(current&&!current.cancelled){const check=B.inspect(current.id,current.role);if(!check.ok)fail(current,check.message);}
+ if(current&&!current.cancelled){const check=B.inspect(current.id,current.role);if(!check.ok || check.key!==current.key)fail(current,check.message||"تم تحديث موعد الجلسة.");}
 }
 document.addEventListener("click",e=>{const button=e.target.closest("[data-meeting-join]");if(button&&!button.disabled)join(button.dataset.meetingJoin,button.dataset.meetingRole);});
 window.addEventListener("wakeel:change",refresh);window.addEventListener("offline",()=>{if(current)fail(current,"انقطع الاتصال بالإنترنت. أعد المحاولة عند عودته.");});window.addEventListener("pagehide",()=>{finish(current);stop();});

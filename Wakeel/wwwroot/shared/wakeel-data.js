@@ -22,13 +22,13 @@ async function refresh(){
  snapshot=next;
  window.dispatchEvent(new CustomEvent("wakeel:change"));
 }
-async function change(path,body){
+async function change(path,body,update=true){
  try{
   const token=await (await fetch("/account/token",{cache:"no-store"})).json();
   const response=await fetch("/workflow/"+path,{method:"POST",headers:{"Content-Type":"application/json",RequestVerificationToken:token.token},body:JSON.stringify(body??{})});
   if(response.status===403)return {ok:false,error:"الحساب غير مخول لهذا الإجراء."};
   const result=await response.json();
-  if(result.ok)await refresh();
+  if(result.ok && update)await refresh();
   return result;
  }catch{return {ok:false,error:"تعذر تأكيد العملية. حدّث الصفحة للتحقق من حالتها."};}
 }
@@ -37,6 +37,27 @@ function save(type){return (input,status="published",draft=null)=>{
  for(const field of ["targetDays","year","mileage","askingPrice","budget","size"])if(data[field]==="")data[field]=null;
  return change("requests/"+type+"/"+status+(draft?"?draft="+encodeURIComponent(draft):""),data);
 };}
+function decisionData(decision){
+ const raw=decision.afterJson??decision.AfterJson;
+ if(!raw)return null;
+ try{return JSON.parse(raw);}catch{return null;}
+}
+function cancellationDetails(r,escape){
+ if(r.cancellationPending)return '<p><strong>طلب الإلغاء قيد المراجعة</strong></p><p class="long-text">'+escape(r.cancellationReason)+'</p>';
+ if(r.cancellationDecision){
+  const decision=r.cancellationDecision,approved=decisionData(decision)?.approved;
+  const title=approved===true?"تم الإلغاء وتسجيل الاسترداد الكامل":approved===false?"رُفض طلب الإلغاء":"تم تسجيل قرار الإلغاء";
+  return '<p><strong>'+title+'</strong></p><p class="long-text">'+escape(decision.reason??decision.Reason)+'</p>';
+ }
+ return r.cancelledBeforePayment?'<p>أُلغيت المعاملة قبل الدفع.</p>':"";
+}
+function disputeDetails(r,escape){
+ const decision=r.deliveryDecision;
+ const title=decision?(decisionData(decision)?.title||"تم تسجيل قرار الاعتراض"):"";
+ return (r.deliveryObjection?'<p><strong>الاعتراض قيد المراجعة</strong></p><p class="long-text">'+escape(r.deliveryObjection)+'</p>':'')+
+  (r.deliveryReply?'<p><strong>ردّ الوكيل</strong></p><p class="long-text">'+escape(r.deliveryReply)+'</p>':'')+
+  (decision?'<p><strong>'+escape(title)+'</strong></p><p class="long-text">'+escape(decision.reason??decision.Reason)+'</p>':'');
+}
 const unavailable=()=>({ok:false,error:"هذه العملية غير متاحة حالياً."});
 const api={get uid(){return snapshot.uid;},get state(){return snapshot;},get storageAvailable(){return true;},refresh,change,
  serviceTypes,serviceType,serviceName,requestNumber,matchesRequest,issueTypes,agentRating,offerProvinces,offerProvinceNames,today,
@@ -50,7 +71,10 @@ const api={get uid(){return snapshot.uid;},get state(){return snapshot;},get sto
  platformRevenue:()=>snapshot.payments.filter(p=>p.status==="paid"&&lookup(snapshot,"requests",p.request)?.status==="completed").reduce((sum,p)=>sum+p.serviceFee,0)};
 for(const name of "sessionDue meetingEvent deleteRequest addDocuments carAction importAdminData adminAction ticketCreate ticketReply ticketClose sendMessage readMessages recordSession createTicket clientTicketReply clientTicketClose supportAction cardInfo rate saveProfile savePreferences progress addMethod defaultMethod removeMethod beginPayment finishPayment updateNotices updateAgentTickets notice".split(" "))api[name]=unavailable;
 Object.assign(api,{
- meetingEvent:(id,role,operation)=>change('requests/'+id+'/meeting/'+operation),
+ cancellationDetails,requestCancellation:(id,reason)=>change("requests/"+id+"/cancellation",{reason}),
+ disputeDetails,deliveryReply:(id,reason)=>change('requests/'+id+'/delivery/reply',{reason}),
+ meetingEvent:(id,role,operation,data={})=>change('requests/'+id+'/meeting/'+operation,{room:api.request(id)?.roomId,...data},operation!=="heartbeat"),
+ editSession:(id,room,sessionAt)=>change('requests/'+id+'/offer/session',{room,sessionAt}),
  deleteRequest:id=>change("requests/"+id+"/delete"),receipt:(id,operation,reason)=>change("requests/"+id+"/delivery/"+operation,{reason}),progress:(id,stage,text)=>change("requests/"+id+"/progress",{stage,text}),
  carAction:(id,role,operation,input)=>change("requests/"+id+"/buyer/"+operation,input),addDocuments:(id,files)=>change("requests/"+id+"/documents",files),
  saveProfile:(_,input)=>change("profile",input),savePreferences:(_,input)=>change("preferences",input),

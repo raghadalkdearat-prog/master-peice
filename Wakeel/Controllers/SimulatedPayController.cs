@@ -49,8 +49,13 @@ public class SimulatedPayController(ApplicationDbContext db,IPaymentProvider pro
     public record AmountInput(decimal Amount);
     public class CreatedTopUp {public int Id{get;set;}public string MerchantReference{get;set;}="";public decimal Amount{get;set;}public string Status{get;set;}="";public DateTime ExpiresAt{get;set;}}
     [HttpPost("/wallet/topups")]
-    public async Task<IActionResult> Create([FromBody]AmountInput input){
-        if(!ModelState.IsValid || input.Amount is <1 or >50 || decimal.Round(input.Amount,3)!=input.Amount)return BadRequest(new {error="اختر مبلغاً بين 1 و50 ديناراً."});
+    public async Task<IActionResult> Create([FromBody]AmountInput? input,[FromServices] PayPalOptions paypal,
+        [FromServices] PayPalWalletService paypalWallet){
+        if(!ModelState.IsValid || input==null || input.Amount is <1 or >50 || decimal.Round(input.Amount,3)!=input.Amount)return BadRequest(new {error="اختر مبلغاً بين 1 و50 ديناراً."});
+        if(paypal.Enabled){
+            try{return Json(await paypalWallet.Begin(Uid,input.Amount,30));}
+            catch(CheckoutException e){return Conflict(new {error=e.Message});}
+        }
         // Keep the durable TOP reference before an external initiation whose response may be lost.
         await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         if(provider.Name=="CliQ"){

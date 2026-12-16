@@ -23,9 +23,12 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
     private static string Normalize(string value)=>Regex.Replace(value,"[\u064B-\u065F\u0670ـ]","").Replace('أ','ا').Replace('إ','ا').Replace('آ','ا').Replace('ى','ي');
     string Uid=>User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     [HttpPost("quota")]
-    public async Task<IActionResult> Balance([FromServices] Wakeel.Services.Payments.IPaymentProvider provider){
+    public async Task<IActionResult> Balance([FromServices] Wakeel.Services.Payments.IPaymentProvider provider,
+        [FromServices] Wakeel.Services.Payments.PayPalOptions paypal,
+        [FromServices] Wakeel.Services.Payments.PayPalWalletService paypalWallet){
         var q=await wallet.Read(Uid);
-        return Json(new {q.Balance,q.FreeRemaining,simulated=provider.Name=="Simulated"});
+        var topUp=paypal.Enabled?await paypalWallet.Pending(Uid):null;
+        return Json(new {q.Balance,q.FreeRemaining,simulated=!paypal.Enabled && provider.Name=="Simulated",topUp});
     }
     [HttpPost]
     public async Task<IActionResult> Ask([FromBody] Input? input,CancellationToken ct){
@@ -157,8 +160,16 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
                 if(row==null || !q.Contains(row.branch) && !q.Contains(row.departmentId) || !q.Contains(row.service) && !q.Contains(row.serviceId) || province==null||province.Id!=d?.Province||d.Description?.Trim().Length is not (>=20 and <=1000)
                    || !q.Contains(d.Description.Trim(),StringComparison.OrdinalIgnoreCase) || supplied.Any(m=>m.Groups[1].Value!=row.serviceId))
                     return Result("clarify","حدّد اسم المعاملة والمحافظة والفرع، واكتب وصفاً للطلب من 20 حرفاً على الأقل.");
-                draft=new {row.serviceId,row.departmentId,ministryId=row.MinistryId,province=province.Id,description=d.Description.Trim(),title=row.service};
+                var preferences=AssistantDraftPreferences.Read(q);
+                draft=new {row.serviceId,row.departmentId,ministryId=row.MinistryId,province=province.Id,
+                    description=d.Description.Trim(),title=row.service,targetDays=preferences.TargetDays,
+                    priority=preferences.Priority??"normal",budget=preferences.Budget};
                 answer="هذه مسودة للمراجعة. افتح النموذج وتحقق من البيانات قبل طرح الطلب.";
+                var missing=new List<string>();
+                if(preferences.TargetDays==null)missing.Add("المدة المطلوبة");
+                if(preferences.Budget==null)missing.Add("الميزانية المقترحة");
+                if(missing.Count>0)answer+=" تقدر تحدّد "+string.Join(" و",missing)+" في النموذج.";
+                if(preferences.Priority==null)answer+=" الأولوية «عادي» ويمكنك تعديلها.";
             }else if(prediction.Intent=="clarify")return Result("clarify",replies["clarify"]);
             else{
                 var evidence=prediction.Evidence??[];

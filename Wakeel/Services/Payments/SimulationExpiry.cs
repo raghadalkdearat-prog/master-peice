@@ -9,7 +9,7 @@ public sealed class SimulationExpiry(IServiceScopeFactory scopes,PaymentSettings
             try{
                 using var scope=scopes.CreateScope();
                 var db=scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-                if(await db.WalletTopUps.AnyAsync(t=>t.Status=="Processing" && t.ExpiresAt<=DateTime.UtcNow,stop))
+                if(await db.WalletTopUps.AnyAsync(t=>t.Status=="Processing" && t.ExpiresAt<=DateTime.UtcNow && t.CaptureStartedAt==null,stop))
                     await db.Database.ExecuteSqlRawAsync("EXEC dbo.ExpireWalletTopUps",stop);
                 var cutoff=DateTime.UtcNow.AddMinutes(-settings.Timeout);
                 var refs=await db.PaymentAttempts.Where(a=>a.Status=="Processing"&&a.ProviderName=="Simulated"&&a.CreatedAt<=cutoff&&a.ProviderReference!=null)

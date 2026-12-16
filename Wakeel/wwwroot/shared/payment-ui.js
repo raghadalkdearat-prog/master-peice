@@ -18,6 +18,10 @@ function checkout(id){
   const labels={processing:"قيد المعالجة",paid:"مدفوعة",failed:"فشلت",cancelled:"ملغاة",pending:"بانتظار الدفع"};
   const history=(p.attempts||[]).map(a=>"<li>"+e(U.date(a.date))+" · "+e(labels[a.status]||a.status)+"</li>").join("");
   const canPay=["pending","processing"].includes(p.status)&&D.request(id)?.status==="awaiting-payment";
+  if((p.checkoutProvider==="PayPal" && canPay) || p.methodLabel==="PayPal"){
+    window.location.assign("/payments/paypal/"+encodeURIComponent(p.id));
+    return;
+  }
   if(["Simulated","CliQ"].includes(p.checkoutProvider)){
     modal("مراجعة الدفع",'<div id="cliqInline"></div>');
     const heading=$("wfDialogTitle");heading.tabIndex=-1;heading.focus({preventScroll:true});

@@ -3,15 +3,17 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Wakeel.Data;
 using Wakeel.Models;
+using Wakeel.Services.Accounts;
 
 namespace Wakeel.Controllers;
 
 [Route("account")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-    ApplicationDbContext db, IAntiforgery antiforgery) : Controller
+    ApplicationDbContext db, IAntiforgery antiforgery,PasswordRecoveryMail mail) : Controller
 {
     private static readonly Dictionary<string, string> Dashboards = new()
     {
@@ -36,7 +38,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
         return Json(new { ok = true, session = new { role = user.AccountType.ToLowerInvariant() }, url });
     }
 
-    [HttpPost("register"), ValidateAntiForgeryToken]
+    [HttpPost("register"), ValidateAntiForgeryToken, EnableRateLimiting("password-recovery")]
     public async Task<IActionResult> Register(string accountType, string fullName, string email, string phone,
         string password, string confirmPassword, string terms)
     {
@@ -61,7 +63,10 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
         var assigned = await users.AddToRoleAsync(user, role);
         if (!assigned.Succeeded) return Failure("تعذّر إسناد دور الحساب.");
         await transaction.CommitAsync();
-        return Json(new { ok = true, url = "/master-login/login.html" });
+        TempData[PasswordRecoveryMail.PendingConfirmationKey]=user.Id;
+        TempData[PasswordRecoveryMail.ConfirmationDeliveryErrorKey]=
+            !await mail.SendAccountLinkAsync(HttpContext,user,confirmation:true,HttpContext.RequestAborted);
+        return Json(new { ok = true, url = "/account/email-confirmation-requested" });
     }
 
     [Authorize, HttpPost("password"), ValidateAntiForgeryToken]

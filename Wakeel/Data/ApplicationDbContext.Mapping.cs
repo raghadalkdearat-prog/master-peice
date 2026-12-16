@@ -254,7 +254,7 @@ public partial class ApplicationDbContext
             t.HasCheckConstraint("CK_Payments_Currency", "([Currency]='JOD')");
             t.HasCheckConstraint("CK_Payments_Entitlement", "([EntitlementStatus]='Cancelled' OR [EntitlementStatus]='Settled' OR [EntitlementStatus]='Pending' OR [EntitlementStatus]='Held' OR [EntitlementStatus]='AwaitingPayment')");
             t.HasCheckConstraint("CK_Payments_LastFour", "([MethodLastFour] IS NULL OR NOT [MethodLastFour] like '%[^0-9]%')");
-            t.HasCheckConstraint("CK_Payments_Method", "([MethodType] IS NULL OR ([MethodType]='Legacy' OR [MethodType]='CliQ' OR [MethodType]='Efawateercom' OR [MethodType]='Bill' OR [MethodType]='Card'))");
+            t.HasCheckConstraint("CK_Payments_Method", "[MethodType] IS NULL OR [MethodType] IN ('Legacy','CliQ','Efawateercom','Bill','Card','PayPal')");
             t.HasCheckConstraint("CK_Payments_Paid", "(NOT ([Status]='Refunded' OR [Status]='Paid') OR [PaidAt] IS NOT NULL AND [ReceiptNumber] IS NOT NULL)");
             t.HasCheckConstraint("CK_Payments_Refunded", "([Status]<>'Refunded' OR [EntitlementStatus]='Cancelled' AND [SettledAt] IS NULL AND [RefundedAt] IS NOT NULL AND [RefundedByUserId] IS NOT NULL AND [RefundReason] IS NOT NULL)");
             t.HasCheckConstraint("CK_Payments_Settled", "([EntitlementStatus]<>'Settled' OR [Status]='Paid' AND [SettlementHold]=(0) AND [SettledAt] IS NOT NULL AND [SettledByUserId] IS NOT NULL)");
@@ -274,8 +274,8 @@ public partial class ApplicationDbContext
         {
             t.HasCheckConstraint("CK_PaymentAttempts_Amounts", "([AgentAmount]>=(0) AND [ServiceFee]>=(0))");
             t.HasCheckConstraint("CK_PaymentAttempts_Finished", "([Status]='Processing' AND [FinishedAt] IS NULL OR [Status]<>'Processing' AND [FinishedAt] IS NOT NULL AND [FinishedAt]>=[CreatedAt])");
-            t.HasCheckConstraint("CK_PaymentAttempts_ProviderName","[ProviderName] IS NULL OR [ProviderName] IN ('Simulated','CliQ')");
-            t.HasCheckConstraint("CK_PaymentAttempts_Method", "([MethodType]='CliQ' OR [MethodType]='Efawateercom' OR [MethodType]='Bill' OR [MethodType]='Card')");
+            t.HasCheckConstraint("CK_PaymentAttempts_ProviderName","[ProviderName] IS NULL OR [ProviderName] IN ('Simulated','CliQ','PayPal')");
+            t.HasCheckConstraint("CK_PaymentAttempts_Method", "[MethodType] IN ('CliQ','Efawateercom','Bill','Card','PayPal')");
             t.HasCheckConstraint("CK_PaymentAttempts_Reference", "([ProviderReference] IS NULL OR [ProviderName] IS NOT NULL)");
             t.HasCheckConstraint("CK_PaymentAttempts_Status", "([Status]='Cancelled' OR [Status]='Failed' OR [Status]='Paid' OR [Status]='Processing')");
         });

@@ -1,32 +1,33 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <script defer src="../../shared/service-details.js"></script><meta charset="utf-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163A5F"><meta name="description" content="راجع بيانات المعاملة وتابع العرض ومراحل التنفيذ."><title>تفاصيل المعاملة | مساحة الوكيل — وكيل</title>
 
-<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../master-agent-shared/agent-shell.css"><link rel="stylesheet" href="request-details.css">
+<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="~/Master-Agent-Cycle/master-agent-shared/agent-shell.css" asp-append-version="true"><link rel="stylesheet" href="~/Master-Agent-Cycle/master-agent-request-details/request-details.css" asp-append-version="true">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
-<script src="../../shared/wakeel-data.js" defer></script>
-<script src="../../shared/meeting-booking.js" defer></script>
-<script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/meeting-jitsi.js" defer></script>
+<script src="~/shared/wakeel-data.js" asp-append-version="true" defer></script>
+<script src="~/shared/meeting-booking.js" asp-append-version="true" defer></script>
+<script src="~/shared/daleel-ui.js" asp-append-version="true" defer></script>
+<script src="~/shared/meeting-jitsi.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="../../shared/meeting.css">
 <script src="../../shared/car-ui.js" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../../shared/payment-provider.js" defer></script>
+<script src="~/shared/payment-provider.js" asp-append-version="true" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../../shared/communication-ui.js" defer></script>
-<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="request-details.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
+<script src="~/shared/communication-ui.js" asp-append-version="true" defer></script>
+<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="~/Master-Agent-Cycle/master-agent-request-details/request-details.js" asp-append-version="true" defer></script><link rel="stylesheet" href="~/shared/flow.css" asp-append-version="true">
 
 
 
 
 
-<link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/documents.css">
+<link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true"><link rel="stylesheet" href="~/shared/documents.css" asp-append-version="true">
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
 <script defer src="../../shared/sidebar.js"></script>
@@ -78,9 +79,9 @@
 <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17v.1"></path></symbol>
 </svg>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
-<div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / تفاصيل المعاملة</div><h1 id="pageTitle">تفاصيل المعاملة</h1><p>راجع بيانات المعاملة وتابع العرض ومراحل التنفيذ.</p></div></div><p class="demo-note">نسخة تجريبية · بيانات مساحة الوكيل مستقلة ومحفوظة في هذا المتصفح.</p><p id="storageError" class="error-box" role="alert" hidden></p>
+<div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / تفاصيل المعاملة</div><h1 id="pageTitle">تفاصيل المعاملة</h1><p>راجع بيانات المعاملة وتابع العرض ومراحل التنفيذ.</p></div></div><p id="storageError" class="error-box" role="alert" hidden></p>
 <div id="detailContent"></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
-<div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog><script src="../../shared/documents-ui.js" defer></script>
+<div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog><script src="~/shared/documents-ui.js" asp-append-version="true" defer></script>
 
 </body></html>
 

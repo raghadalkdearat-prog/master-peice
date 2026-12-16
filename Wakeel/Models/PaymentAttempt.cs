@@ -31,6 +31,12 @@ public partial class PaymentAttempt
 
     public string? ProviderReference { get; set; }
 
+    [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "decimal(19,2)")]
+    public decimal? ProviderAmount { get; set; }
+
+    [System.ComponentModel.DataAnnotations.MaxLength(180)]
+    public string? ProviderRefundReference { get; set; }
+
     public DateTime CreatedAt { get; set; }
 
     public DateTime? FinishedAt { get; set; }

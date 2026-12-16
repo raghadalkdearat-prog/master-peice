@@ -6,7 +6,7 @@ namespace Wakeel.Services.Payments;
 public sealed class CheckoutException(string message) : Exception(message);
 public sealed class PaymentService(ApplicationDbContext db, IPaymentProvider provider, PaymentSettings settings)
 {
-    private Task<Payment?> Lock(long id) => db.Payments.FromSqlInterpolated(
+    internal Task<Payment?> Lock(long id) => db.Payments.FromSqlInterpolated(
         $"SELECT * FROM dbo.Payments WITH (UPDLOCK, ROWLOCK) WHERE Id={id}")
         .Include(p=>p.Request).Include(p=>p.Offer).SingleOrDefaultAsync();
 
@@ -97,15 +97,22 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentProvider pro
             await db.SaveChangesAsync();await tx.CommitAsync();
             throw new CheckoutException("تعذر مطابقة بيانات الدفع.");
         }
-        if(p.Status!="Processing" || result.State is not ("Paid" or "Failed" or "Cancelled"))throw new CheckoutException("حالة غير متوافقة.");
+        await Finish(p,a,result.State);
+        await db.SaveChangesAsync();await tx.CommitAsync();
+    }
+
+    internal async Task Finish(Payment p,PaymentAttempt a,string state)
+    {
+        if(p.Status!="Processing" || a.Status!="Processing" || state is not ("Paid" or "Failed" or "Cancelled"))
+            throw new CheckoutException("حالة غير متوافقة.");
         var now=DateTime.UtcNow;
-        a.Status=result.State;a.FinishedAt=now;p.UpdatedAt=now;
-        if(result.State=="Paid")
+        a.Status=state;a.FinishedAt=now;p.UpdatedAt=now;
+        if(state=="Paid")
         {
             var eligible=await db.Users.AnyAsync(u=>u.Id==p.Offer.AgentUserId && u.AccountStatus=="Active" && u.AgentApprovalStatus=="Approved");
             var needsReview=!eligible || p.Request.Status!="AwaitingPayment" || p.Offer.Status!="Accepted";
-            p.Status="Paid";p.PaidAt=now;p.MethodType=a.MethodType;p.MethodLabel=provider.Name=="Simulated"?"دفع تجريبي":provider.Name;
-            p.ReceiptNumber=(provider.Name=="Simulated"?"SIM-":"")+"RCT-"+Guid.NewGuid().ToString("N");
+            p.Status="Paid";p.PaidAt=now;p.MethodType=a.MethodType;p.MethodLabel=a.ProviderName=="Simulated"?"الدفع الإلكتروني":a.ProviderName;
+            p.ReceiptNumber=(a.ProviderName=="Simulated"?"SIM-":"")+"RCT-"+Guid.NewGuid().ToString("N");
             p.EntitlementStatus="Held";p.Request.UpdatedAt=now;
             if(needsReview){
                 if(p.Request.Status=="AwaitingPayment"){p.Request.PreviousStatus=p.Request.Status;p.Request.Status="Suspended";}
@@ -118,15 +125,14 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentProvider pro
         }
         else{
             p.Status="Pending";
-            db.Add(new Notification{RecipientUserId=p.Request.ClientUserId,RequestId=p.RequestId,Type="Payment",Title=result.State=="Failed"?"فشلت محاولة الدفع":"انتهت محاولة الدفع",Body=p.Request.Title});
+            db.Add(new Notification{RecipientUserId=p.Request.ClientUserId,RequestId=p.RequestId,Type="Payment",Title=state=="Failed"?"فشلت محاولة الدفع":"أُلغيت محاولة الدفع",Body=p.Request.Title});
             if(p.Request.Status=="AwaitingPayment" && !await db.Users.AnyAsync(u=>u.Id==p.Offer.AgentUserId && u.AccountStatus=="Active" && u.AgentApprovalStatus=="Approved")){
                 p.Offer.Status="Blocked";p.Offer.UpdatedAt=now;p.Status=p.EntitlementStatus="Cancelled";
                 p.Request.Status="Published";p.Request.UpdatedAt=now;
                 PaymentReview.Notify(db,p,p.Request.ClientUserId,"الوكيل لم يعد متاحاً. يمكنك اختيار عرض آخر.");
             }
         }
-        db.Add(Log(p,"payment."+result.State.ToLowerInvariant(),"تأكيد نتيجة محاولة الدفع "+a.Id));
-        await db.SaveChangesAsync();await tx.CommitAsync();
+        db.Add(Log(p,"payment."+state.ToLowerInvariant(),"تأكيد نتيجة محاولة الدفع "+a.Id));
     }
     private static AuditLog Log(Payment p,string action,string reason)=>new(){Action=action,EntityName="Payment",RecordId=p.Id.ToString(),Reason=reason};
 }

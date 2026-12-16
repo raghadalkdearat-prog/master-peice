@@ -15,7 +15,11 @@ if(!draftId && location.hash==="#assistant-draft"){
         sessionStorage.removeItem("wkAssistantDraft");
         if(d){min.value=d.ministryId;province.value=d.province;departments();dept.value=d.departmentId;services();
             service.value=d.serviceId;service.dispatchEvent(new Event("change"));U.$("description").value=d.description;
-            [min,province,dept,service].forEach(U.refreshSelect);}
+            const priority=U.$("priority");
+            priority.value=d.priority||"normal";
+            U.$("budget").value=d.budget??"";
+            U.$("targetDays").value=d.targetDays??"";
+            [min,province,dept,service,priority].forEach(U.refreshSelect);}
     }catch{sessionStorage.removeItem("wkAssistantDraft");}
 }
 function input(){return{ministryId:min.value,city:province.value,departmentId:dept.value,serviceId:service.value,exactTitle:U.$("exactTitle").value.trim(),description:U.$("description").value.trim(),priority:U.$("priority").value,budget:U.$("budget").value===""?0:Number(U.$("budget").value),targetDays:U.$("targetDays").value===""?0:Number(U.$("targetDays").value),documents:[]};}

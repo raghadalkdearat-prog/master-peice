@@ -24,6 +24,9 @@ public class WalletTopUp {
     [Column(TypeName="varchar(30)")] public string ProviderName {get;set;}=null!;
     [MaxLength(100)] public string MerchantReference {get;set;}=null!;
     [MaxLength(100)] public string? ProviderMessageId {get;set;}
+    [Column(TypeName="decimal(19,2)")] public decimal? ProviderAmount {get;set;}
+    public DateTime? CaptureStartedAt {get;set;}
+    [MaxLength(100)] public string? ProviderCaptureId {get;set;}
     public DateTime CreatedAt {get;set;} public DateTime ExpiresAt {get;set;} public DateTime? CompletedAt {get;set;}
     [Timestamp] public byte[] RowVersion {get;set;}=null!;
 }

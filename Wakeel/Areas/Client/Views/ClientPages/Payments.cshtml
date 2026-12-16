@@ -1,3 +1,5 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject Wakeel.Services.Payments.PayPalOptions Paypal
 @{ Layout = null; }
 <!DOCTYPE html>
 
@@ -12,32 +14,32 @@
 
 
 
-<link href="payments.css" rel="stylesheet"/>
+<link href="~/Master-Client-Cycle/master-payments/payments.css" asp-append-version="true" rel="stylesheet"/>
 <link rel="stylesheet" href="../shared/shared.css">
-<link rel="stylesheet" href="../../shared/flow.css">
+<link rel="stylesheet" href="~/shared/flow.css" asp-append-version="true">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
-<script src="../../shared/wakeel-data.js" defer></script>
+<script src="~/shared/wakeel-data.js" asp-append-version="true" defer></script>
 <script src="../../shared/daleel-ui.js" defer></script>
 <script src="../../shared/car-ui.js" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../../shared/payment-provider.js?v=bank-flow-1" defer></script>
+<script src="~/shared/payment-provider.js" asp-append-version="true" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../../shared/payment-ui.js?v=bank-flow-1" defer></script>
+<script src="~/shared/payment-ui.js" asp-append-version="true" defer></script>
 <script src="../../shared/review-ui.js" defer></script>
-<link rel="stylesheet" href="../../shared/client-update.css?v=bank-flow-1">
+<link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true">
 <link rel="stylesheet" href="../../shared/client-refresh.css">
-<link rel="stylesheet" href="../../shared/client-assistant.css">
-<script src="../../shared/client-assistant.js" defer></script>
+<link rel="stylesheet" href="../../shared/client-assistant.css?v=paypal-wallet-1">
+<script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
 <script defer src="../../shared/sidebar.js"></script>
 
-<script src="../../shared/communication-ui.js" defer></script>
-<script src="../../shared/documents-ui.js" defer></script>
+<script src="~/shared/communication-ui.js" asp-append-version="true" defer></script>
+<script src="~/shared/documents-ui.js" asp-append-version="true" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
 </head>
 <body>
@@ -93,7 +95,7 @@
 <div class="main-column">
 <main class="dashboard payments-page" id="main-content">
 <div class="pay-crumb"><a href="../master-client-dash/client-dash.html">لوحة التحكم</a><span>‹</span><strong>المدفوعات</strong></div>
-<div class="pay-heading"><div><span class="pay-eyebrow">المركز المالي · CLIENT</span><h1>المدفوعات</h1><p>تابع المبالغ المطلوبة والمبالغ قيد الحجز وسجل العمليات المرتبطة بمعاملاتك.</p></div><a class="pay-outline-link" href="../master-my-requests/my-requests.html"><svg><use href="#i-file"></use></svg> معاملاتي</a></div>
+<div class="pay-heading"><div><span class="pay-eyebrow">معاملاتي</span><h1>المدفوعات</h1><p>راجع دفعاتك، أكمل المطالبات، واعرض إيصالاتك من مكان واحد.</p></div><a class="pay-outline-link" href="../master-my-requests/my-requests.html"><svg><use href="#i-file"></use></svg> معاملاتي</a></div>
 
 <section aria-label="ملخص المدفوعات" class="pay-stats">
 <article class="pay-stat"><span class="pay-stat-icon blue"><svg><use href="#i-wallet"></use></svg></span><small>إجمالي العمليات</small><strong id="sumTotal">—</strong><span>القيمة الإجمالية لسجل العمليات</span></article>
@@ -113,7 +115,7 @@
 
 </div><aside class="pay-aside">
 
-<section class="wk-journey"><div class="wk-journey-head"><span class="wk-overline">معك خطوة بخطوة</span><h3>كيف يتم الدفع؟</h3><p>كل مبلغ واضح قبل تأكيده.</p></div><ol><li><div><strong>اختر عرضك</strong><p>راجع سعر الخدمة والمدة أو موعد الجلسة.</p></div></li><li><div><strong>راجع الإجمالي</strong><p>أتعاب الوكيل + دينار واحد رسوم المنصة.</p></div></li><li><div><strong>أكد الدفع</strong><p>اختر وسيلة الدفع ليبدأ التنفيذ أو يتأكد الحجز.</p></div></li><li><div><strong>تابع من نفس الطلب</strong><p>الإيصال ومراحل التنفيذ متاحة في حسابك.</p></div></li></ol></section>
+<section class="wk-journey"><div class="wk-journey-head"><span class="wk-overline">معك خطوة بخطوة</span><h3>كيف يتم الدفع؟</h3><p>كل مبلغ واضح قبل تأكيده.</p></div><ol><li><div><strong>اختر عرضك</strong><p>راجع سعر الخدمة والمدة أو موعد الجلسة.</p></div></li><li><div><strong>راجع الإجمالي</strong><p>أتعاب الوكيل ورسوم المنصة، والرسوم الرسمية المقدّرة عند انطباقها.</p></div></li><li><div><strong>أكد الدفع</strong><p>@(Paypal.Enabled ? "ادفع عبر PayPal ليبدأ التنفيذ أو يتأكد الحجز." : "أكد الدفع ليبدأ التنفيذ أو يتأكد الحجز.")</p></div></li><li><div><strong>تابع من نفس الطلب</strong><p>الإيصال ومراحل التنفيذ متاحة في حسابك.</p></div></li></ol></section>
 <section class="pay-card wk-pending"><div class="pay-card-heading"><div><h2>المعاملات بانتظار الدفع</h2><p>الدفع متاح فقط بعد قبول عرض مقدم الخدمة وصدور مطالبة دفع صالحة.</p></div><span class="pay-counter" id="pendingCount">0 معاملات</span></div><div class="pending-list" id="pendingList"></div></section>
 
 </aside></div>
@@ -122,7 +124,7 @@
 </main>
 </div>
 </div>
-<script defer src="payments.js"></script>
+<script defer src="~/Master-Client-Cycle/master-payments/payments.js" asp-append-version="true"></script>
 <script defer="True" src="../wakeel-client-links.js"></script>
   <div id="shared-footer" class="landing-chrome"></div>
   <script src="../shared/shared.js" defer></script>

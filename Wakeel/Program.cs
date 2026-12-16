@@ -1,12 +1,22 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.RateLimiting;
 using Wakeel.Data;
 using Wakeel.Models;
+using Wakeel.Services.Accounts;
 
 var builder = WebApplication.CreateBuilder(args);
+var mobileAccountOrigin=MobileAccountLinks.ConfiguredOrigin(builder.Configuration);
+if(mobileAccountOrigin!=null)
+{
+    var localUrls=builder.Configuration[WebHostDefaults.ServerUrlsKey]
+        ?? "https://localhost:7270;http://localhost:5230";
+    builder.WebHost.UseUrls(localUrls.TrimEnd(';')+$";http://127.0.0.1:{MobileAccountLinks.Port}");
+}
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddAntiforgery(options=>options.Cookie.SecurePolicy=CookieSecurePolicy.SameAsRequest);
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<Wakeel.Services.Assistant.AssistantWalletStore>();
 builder.Services.AddHttpClient<Wakeel.Services.Assistant.OllamaAssistantClient>(c=>{
@@ -24,7 +34,22 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Stores.SchemaVersion = IdentitySchemaVersions.Version1;
     options.User.RequireUniqueEmail = true;
     options.Password.RequiredLength = 12;
-}).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
+    options.Tokens.PasswordResetTokenProvider = "WakeelPasswordRecovery";
+    options.Tokens.EmailConfirmationTokenProvider = "WakeelPasswordRecovery";
+}).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders()
+  .AddTokenProvider<PasswordRecoveryTokenProvider>("WakeelPasswordRecovery");
+builder.Services.Configure<PasswordRecoveryTokenOptions>(options => {
+    options.Name = "WakeelPasswordRecovery";
+    options.TokenLifespan = TimeSpan.FromMinutes(30);
+});
+builder.Services.AddScoped<PasswordRecoveryMail>();
+builder.Services.AddRateLimiter(options => {
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("password-recovery", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {
+            PermitLimit = 12, Window = TimeSpan.FromMinutes(15)
+        }));
+});
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/master-login/login.html";
@@ -37,6 +62,19 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddHttpClient<Wakeel.Services.Payments.CliqJoPaccPaymentProvider>(c => c.Timeout = TimeSpan.FromSeconds(30)).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false });
 var selectedProvider=builder.Configuration["Payment:Provider"] ?? "Simulated";
+var usePayPal=selectedProvider.Equals("PayPal",StringComparison.OrdinalIgnoreCase);
+if(usePayPal)selectedProvider=builder.Configuration["Payment:WalletProvider"]??"Simulated";
+var livePayPal=builder.Configuration["PayPal:Mode"]?.Equals("Live",StringComparison.OrdinalIgnoreCase)==true;
+var paypalOptions=new Wakeel.Services.Payments.PayPalOptions(usePayPal,builder.Configuration["PayPal:ClientId"],
+    builder.Configuration["PayPal:Secret"],livePayPal,builder.Configuration.GetValue("PayPal:UsdPerJod",livePayPal?0m:1.41m));
+builder.Services.AddSingleton(paypalOptions);
+builder.Services.AddHttpClient<Wakeel.Services.Payments.PayPalGateway>(client=>{
+    client.BaseAddress=new Uri(livePayPal?"https://api-m.paypal.com/":"https://api-m.sandbox.paypal.com/");
+    client.Timeout=TimeSpan.FromSeconds(12);
+}).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false});
+builder.Services.AddScoped<Wakeel.Services.Payments.PayPalCheckoutService>();
+builder.Services.AddScoped<Wakeel.Services.Payments.PayPalWalletService>();
+if(usePayPal)builder.Services.AddHostedService<Wakeel.Services.Payments.PayPalPolling>();
 var simulate=selectedProvider.Equals("Simulated",StringComparison.OrdinalIgnoreCase);
 if(simulate && !builder.Environment.IsDevelopment() && !builder.Configuration.GetValue<bool>("Payment:AllowSimulation"))
     throw new InvalidOperationException("Simulated payments require Development or Payment:AllowSimulation=true.");
@@ -62,6 +100,9 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+if(mobileAccountOrigin!=null)
+    app.Use(next=>context=>MobileAccountLinks.FilterAsync(context,next,mobileAccountOrigin.Host));
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -73,6 +114,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

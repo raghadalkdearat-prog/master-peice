@@ -1,0 +1,162 @@
+@model Wakeel.Controllers.PasswordRecoveryController.Page
+@{
+    Layout = null;
+    var title = Model.EmailConfirmation ? "تأكيد البريد الإلكتروني" :
+        Model.Reset ? "إعادة تعيين كلمة المرور" : "استعادة كلمة المرور";
+    var requestUrl = Model.EmailConfirmation ? "/account/send-confirmation" : "/account/forgot-password";
+    var submitUrl = Model.EmailConfirmation ? "/account/confirm-email" : "/account/reset-password";
+    var heading = Model.Done
+        ? Model.Reset ? (Model.EmailConfirmation ? "تم تأكيد البريد الإلكتروني" : "تم تغيير كلمة المرور") : "تحقّق من بريدك الإلكتروني"
+        : title;
+}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>@heading | وكيل</title>
+    @if (!Model.MobileLink)
+    {
+        <link rel="stylesheet" href="~/shared/design-tokens.css" asp-append-version="true">
+    }
+    <link rel="stylesheet" href="~/master-login/login.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/master-login/password-recovery.css" asp-append-version="true">
+    @if (Model.Reset && !Model.Done)
+    {
+        <script src="~/master-login/password-recovery.js" asp-append-version="true" defer></script>
+    }
+</head>
+<body>
+<div class="login-page recovery-page @(Model.MobileLink ? "recovery-mobile-link" : "")">
+    <header class="page-header">
+        @if (Model.MobileLink)
+        {
+            <div class="brand">
+                <img src="/master-landing-page/assets/wakeel-mark.png" alt="" width="48" height="48">
+                <span class="brand-name"><strong>وكيل</strong><small>WAKEEL</small></span>
+            </div>
+        }
+        else
+        {
+            <a class="brand" href="/master-landing-page/landing.html" aria-label="وكيل — العودة إلى الصفحة الرئيسية">
+            <img src="/master-landing-page/assets/wakeel-mark.png" alt="" width="48" height="48">
+            <span class="brand-name"><strong>وكيل</strong><small>WAKEEL</small></span>
+            </a>
+        }
+    </header>
+    <main class="recovery-stage">
+        <section class="login-card" aria-labelledby="recovery-title">
+            <div class="recovery-symbol @(Model.Reset && Model.Done ? "recovery-symbol-success" : "")" aria-hidden="true">
+                <span class="@(Model.Reset && Model.Done ? "recovery-icon-check" : Model.EmailConfirmation || !Model.Reset ? "recovery-icon-mail" : "recovery-icon-lock")"></span>
+            </div>
+            <h1 id="recovery-title">@heading</h1>
+            @if (Model.Done)
+            {
+                @if (Model.Error != null)
+                {
+                    <p class="login-error" role="alert">@Model.Error</p>
+                }
+                else
+                {
+                  <p class="recovery-note">@(Model.EmailConfirmation
+                    ? (Model.Reset ? "يمكنك الآن استخدام بريدك لاستعادة كلمة المرور." : Model.LocalPickup
+                        ? "إذا كان الحساب يحتاج إلى تأكيد، ستجد الرابط في صندوق البريد المحلي."
+                        : Model.CanResendConfirmation ? "أرسلنا لك رابط تأكيد البريد. افتح الرسالة واضغط على الرابط لتأكيد حسابك."
+                        : "إذا كان حسابك يحتاج إلى تأكيد، ستصلك رسالة فيها رابط تأكيد البريد.")
+                    : Model.Reset && Model.MobileLink ? "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة من جهاز العرض."
+                    : Model.Reset ? "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
+                    : Model.LocalPickup ? "إذا كان الحساب مؤهلًا للاستعادة، ستجد رسالة الاستعادة في صندوق البريد المحلي لهذا التشغيل."
+                    : "إذا كان الحساب مؤهلًا للاستعادة، ستصلك رسالة فيها رابط تعيين كلمة مرور جديدة.")</p>
+                }
+                @if (Model.CanResendConfirmation)
+                {
+                    <form class="login-form" method="post" action="/account/resend-confirmation" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        @if (Model.Error == null && !Model.LocalPickup)
+                        {
+                            <p class="recovery-help">إذا لم تجد الرسالة، تحقّق من مجلد البريد غير المرغوب فيه.</p>
+                        }
+                        <button class="login-btn" type="submit">إعادة إرسال الرابط</button>
+                    </form>
+                }
+                else if (!Model.Reset && !Model.LocalPickup)
+                {
+                    <p class="recovery-help">إذا لم تجد الرسالة، تحقّق من مجلد البريد غير المرغوب فيه أو <a href="@requestUrl">اطلب رابطًا جديدًا</a>.</p>
+                }
+                @if (Model.Reset && !Model.MobileLink)
+                {
+                    <a class="login-btn recovery-return" href="/master-login/login.html">تسجيل الدخول</a>
+                }
+            }
+            else if (Model.Reset)
+            {
+                <p class="recovery-note">@(Model.EmailConfirmation ? "أكّد عنوان بريدك لاستخدامه في استعادة حسابك." : "اختر كلمة مرور جديدة لحسابك على وكيل.")</p>
+                <form class="login-form" id="passwordResetForm" method="post" action="@submitUrl"
+                      data-recovery-mode="@(Model.EmailConfirmation ? "confirm" : "reset")" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="userId" value="@Model.UserId">
+                    <input type="hidden" name="token" value="@Model.Token">
+                    <p class="login-error" id="recoveryLinkError" role="alert" hidden></p>
+                    @if (!Model.EmailConfirmation)
+                    {
+                    <div class="form-group">
+                        <label for="newPassword">كلمة المرور الجديدة</label>
+                        <div class="input-wrap recovery-password">
+                            <input id="newPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="passwordRequirements" required>
+                            <button type="button" class="recovery-password-toggle" aria-controls="newPassword" aria-label="إظهار كلمة المرور الجديدة" aria-pressed="false" title="إظهار أو إخفاء كلمة المرور" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/>
+                                    <path class="recovery-password-slash" d="M3 3l18 18"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="recovery-help" id="passwordRequirements">١٢ حرفًا على الأقل، مع حرف كبير وحرف صغير ورقم ورمز.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmation">تأكيد كلمة المرور</label>
+                        <div class="input-wrap recovery-password">
+                            <input id="confirmation" name="confirmation" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+                            <button type="button" class="recovery-password-toggle" aria-controls="confirmation" aria-label="إظهار تأكيد كلمة المرور" aria-pressed="false" title="إظهار أو إخفاء تأكيد كلمة المرور" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/>
+                                    <path class="recovery-password-slash" d="M3 3l18 18"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    }
+                    @if (Model.Error != null) { <p class="login-error" role="alert">@Model.Error</p> }
+                    <button class="login-btn" type="submit" disabled>@(Model.EmailConfirmation ? "تأكيد بريدي" : "حفظ كلمة المرور")</button>
+                </form>
+                @if (Model.MobileLink)
+                {
+                    <p class="recovery-link recovery-help">إذا احتجت رابطًا جديدًا، اطلبه من Wakeel على جهاز العرض.</p>
+                }
+                else
+                {
+                    <div class="recovery-link"><a href="@requestUrl">اطلب رابطًا جديدًا</a></div>
+                }
+            }
+            else
+            {
+                <p class="recovery-note">@(Model.EmailConfirmation ? "أدخل بريد حسابك لنرسل لك رابط التأكيد." : "أدخل بريد حسابك لنرسل لك رابط تعيين كلمة مرور جديدة.")</p>
+                <form class="login-form" method="post" action="@requestUrl" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        <label for="recoveryEmail">البريد الإلكتروني</label>
+                        <div class="input-wrap"><input id="recoveryEmail" name="email" type="email" dir="ltr" maxlength="256" autocomplete="email" placeholder="name@example.com" required></div>
+                    </div>
+                    @if (Model.Error != null) { <p class="login-error" role="alert">@Model.Error</p> }
+                    <button class="login-btn" type="submit">@(Model.EmailConfirmation ? "إرسال رابط تأكيد البريد" : "إرسال رابط الاستعادة")</button>
+                </form>
+            }
+            @if (!Model.MobileLink && !(Model.Done && Model.Reset))
+            {
+                <div class="recovery-footer"><a href="/master-login/login.html">العودة إلى تسجيل الدخول <span aria-hidden="true">←</span></a></div>
+            }
+        </section>
+    </main>
+</div>
+</body>
+</html>
