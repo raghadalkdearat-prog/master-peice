@@ -26,6 +26,8 @@
     {
         <script src="~/master-login/password-recovery.js" asp-append-version="true" defer></script>
     }
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body>
 <div class="login-page recovery-page @(Model.MobileLink ? "recovery-mobile-link" : "")">
