@@ -4,6 +4,7 @@
   const storageKey = "wakeel.interfaceLanguage";
   const arabic = /[\u0621-\u064a]/;
   const ignored = "script,style,textarea,code,pre,svg,[contenteditable],[translate=no],.wk-language";
+  const brandMarks = ".brand,.brand-word,.brand-name,.checkout-brand,.wk-side-brand";
   const attributes = ["aria-label", "placeholder", "title", "alt"];
   const textRecords = new WeakMap();
   const attributeRecords = new WeakMap();
@@ -141,7 +142,7 @@
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const el = node.parentElement;
-      if (!el || el.closest(ignored)) continue;
+      if (!el || el.closest(ignored) || el.closest(brandMarks)) continue;
       // Option text may be the submitted value if the markup omitted a value attribute.
       if (el.tagName === "OPTION" && !el.hasAttribute("value") && arabic.test(node.data))
         el.value = el.value;

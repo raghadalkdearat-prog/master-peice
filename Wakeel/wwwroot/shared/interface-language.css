@@ -66,4 +66,5 @@
 html[dir="ltr"] :is(.app-shell,.login-page,.checkout-shell,.cliq-sheet) { text-align: start; }
 html[dir="ltr"] .app-shell :is(th,td) { text-align: start; }
 html[dir="ltr"] .mobile-navigation-panel { left: auto; right: 0; }
+html[dir="ltr"] :is(.brand,.brand-word,.brand-name,.checkout-brand,.wk-side-brand) { direction: rtl; }
 html[dir="ltr"] .app-shell :is(.page-heading,.notice-heading,.pay-heading,.request-heading) h1 { overflow-wrap: anywhere; }
