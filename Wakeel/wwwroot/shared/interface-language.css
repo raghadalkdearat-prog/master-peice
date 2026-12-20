@@ -68,3 +68,41 @@ html[dir="ltr"] .app-shell :is(th,td) { text-align: start; }
 html[dir="ltr"] .mobile-navigation-panel { left: auto; right: 0; }
 html[dir="ltr"] :is(.brand,.brand-word,.brand-name,.checkout-brand,.wk-side-brand) { direction: rtl; }
 html[dir="ltr"] .app-shell :is(.page-heading,.notice-heading,.pay-heading,.request-heading) h1 { overflow-wrap: anywhere; }
+
+/* The auth illustration and field icons use physical RTL positions in the original layout. */
+html[dir="ltr"] .login-page:not(.recovery-page) .login-heading { text-align: start; }
+html[dir="ltr"] .login-page:not(.recovery-page) .input-wrap > svg {
+  right: auto;
+  inset-inline-start: 15px;
+}
+html[dir="ltr"] .login-page:not(.recovery-page) .input-wrap input {
+  text-align: start;
+  padding-inline: 14px;
+}
+html[dir="ltr"] .login-page:not(.recovery-page) .input-wrap:has(> svg) input { padding-inline-start: 43px; }
+html[dir="ltr"] .login-page:not(.recovery-page) .password-wrap input { padding-inline-end: 48px; }
+html[dir="ltr"] .login-page:not(.recovery-page) .show-password { left: auto; inset-inline-end: 8px; }
+html[dir="ltr"] .login-page:not(.recovery-page) .login-btn > svg { transform: scaleX(-1); }
+
+@media (min-width: 781px) {
+  html[dir="ltr"] .login-page:not(.recovery-page) .auth-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(16px, 4vw, 64px);
+  }
+  html[dir="ltr"] .login-page:not(.recovery-page) .auth-stage .login-card {
+    grid-column: 1;
+    grid-row: 1;
+    margin-inline: 0;
+    min-inline-size: 0;
+  }
+  html[dir="ltr"] .login-page:not(.recovery-page) .auth-stage .visual-scene {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    min-inline-size: 0;
+  }
+}
