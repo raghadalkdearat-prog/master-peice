@@ -80,6 +80,8 @@
     "تحقّق من كلمة المرور الجديدة وتأكيدها.": "Check the new password and its confirmation.",
     "اختر كلمة مرور من ١٢ حرفًا على الأقل، فيها حرف كبير وصغير ورقم ورمز.": "Choose at least 12 characters, including uppercase and lowercase letters, a number, and a symbol."
   }));
+  for (const [phrase, english] of window.WakeelWorkspaceEnglish ?? [])
+    if (!dictionary.has(phrase)) dictionary.set(phrase, english);
   let choice = "ar";
   let pending = false;
   let busy = false;
@@ -98,6 +100,23 @@
     return record && current === record.result ? record.original : current;
   }
 
+  function fixedEnglish(phrase) {
+    const exact = dictionary.get(phrase);
+    if (exact) return exact;
+    const titleParts = phrase.split(" | ");
+    if (titleParts.length === 2 && dictionary.has(titleParts[0]) && titleParts[1] === "وكيل")
+      return dictionary.get(titleParts[0]) + " | Wakeel";
+    const duration = phrase.match(/^([\d٠-٩۰-۹]+)\s*(أيام|يوم|دقيقة|دقائق)\s*(تقديريًا)?$/u);
+    if (duration) {
+      const number = duration[1].replace(/[٠-٩۰-۹]/gu, letter => String(letter.charCodeAt(0) % 16));
+      const unit = /دقيق/.test(duration[2]) ? "minute" : "day";
+      return number + " " + unit + (Number(number) === 1 ? "" : "s") + (duration[3] ? " (estimated)" : "");
+    }
+    if (/^[\d٠-٩۰-۹.,٬٫\s]+د\.أ\.?$/u.test(phrase))
+      return phrase.replace(/د\.أ\.?$/u, "JOD");
+    return null;
+  }
+
   function scanDocument() {
     const unknown = new Map();
     function process(element, current, record, write, save) {
@@ -108,7 +127,7 @@
       }
       const phrase = original.trim();
       if (!arabic.test(phrase)) return;
-      const result = dictionary.get(phrase) ?? translated.get(phrase);
+      const result = fixedEnglish(phrase) ?? translated.get(phrase);
       if (result) {
         const start = original.indexOf(phrase);
         const value = original.slice(0, start) + result + original.slice(start + phrase.length);
