@@ -1,37 +1,37 @@
-# Wakeel | وكيل
+# Wakeel
 
-منصة تربط أصحاب الطلبات بالوكلاء لمتابعة المعاملات، وتسويق السيارات والعقارات، وحجز جلسات «دليلك».
+Wakeel connects clients with service providers to manage transactions, market cars and real estate, and book Dalilak guidance sessions.
 
-[تصميم Figma](https://www.figma.com/design/LibMKesxwFLuIP84ZIprOu/Untitled?node-id=0-1&p=f&t=5WkreLAcnX8hGPim-0)
+[ Figma design ](https://www.figma.com/design/LibMKesxwFLuIP84ZIprOu/Untitled?node-id=0-1&p=f&t=5WkreLAcnX8hGPim-0)
 
 ## Project Deliverables
 
 - [Graduation Presentation](https://docs.google.com/presentation/d/1liEr1LqU0JgroPOuQAOK4K_ODoDS3ieC/edit?usp=drive_link&ouid=106012900194067854445&rtpof=true&sd=true)
 - [Project Documentation](https://docs.google.com/document/d/1qeUQktkoH9cK5g22_a9txpdiOcEa4j5b/edit?usp=sharing&ouid=106012900194067854445&rtpof=true&sd=true)
 
-## المتطلبات
+## Requirements
 
 - .NET SDK 10.
-- نسخة محلية من SQL Server. تم التحقق من سكربت التهيئة على SQL Server 2025.
-- أداة `sqlcmd`، وحساب Windows عنده صلاحية إنشاء قاعدة بيانات محلية.
+- A local SQL Server instance. The initialization script was verified on SQL Server 2025.
+- `sqlcmd` and a Windows account with permission to create a local database.
 
-## التشغيل لأول مرة
+## First-time setup
 
-نزّل الريبو وانتقل إلى مجلده. من جذر الريبو، شغّل:
+Clone the repository and open its root directory. Initialize the database with
 
 ```powershell
 sqlcmd -S localhost -E -C -b -f 65001 -i WakeelDB.sql
 ```
 
-السكربت ينشئ قاعدة `WakeelDb` ويضيف الجداول والإجراءات المخزنة والبيانات المرجعية، ومنها الأدوار والمحافظات ودليل الخدمات والجهات. قاعدة البيانات تبدأ بدون حسابات أو معاملات أو مدفوعات أو محادثات. السكربت يتوقف إذا كانت `WakeelDb` موجودة بالفعل.
+The script creates `WakeelDb` with tables, stored procedures, and reference data including roles, governorates, the service catalog, and organizations. It starts without accounts, transactions, payments, or conversations. The script stops if `WakeelDb` already exists.
 
-الإعداد الافتراضي للتطبيق يتصل بقاعدة `WakeelDb` على `localhost` باستخدام مصادقة Windows. إذا كان اسم خادم SQL مختلفًا، غيّر عنوان الخادم في أمر التهيئة واضبط الاتصال محليًا من داخل مجلد المشروع:
+The application defaults to Windows authentication against `WakeelDb` on `localhost`. If your SQL Server instance has a different name, update the server in the initialization command and set the connection string from the project directory
 
 ```powershell
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=YOUR_SQL_INSTANCE;Database=WakeelDb;Trusted_Connection=True;TrustServerCertificate=True"
 ```
 
-من جذر الريبو، ادخل إلى مجلد المشروع وشغّله:
+From the repository root, run
 
 ```powershell
 Set-Location Wakeel
@@ -39,11 +39,11 @@ dotnet restore
 dotnet run --launch-profile https
 ```
 
-افتح [Wakeel محليًا](https://localhost:7270/). إذا لم تكن شهادة HTTPS للتطوير موثوقة على جهازك، استخدم `dotnet dev-certs https --trust` ثم أعد المحاولة.
+Open [Wakeel locally](https://localhost:7270/). If the development HTTPS certificate is not trusted, run `dotnet dev-certs https --trust` and try again.
 
-## حساب الأدمن
+## Administrator account
 
-قبل تشغيل المشروع أول مرة، اضبط القيم التالية من داخل مجلد `Wakeel`. استبدل القيم بين الأقواس المثلثة ببياناتك المحلية:
+Before the first launch, set these values from the `Wakeel` project directory. Replace the placeholders with your local values.
 
 ```powershell
 dotnet user-secrets set "Seed:AdminEmail" "<ADMIN_EMAIL>"
@@ -51,12 +51,12 @@ dotnet user-secrets set "Seed:AdminPassword" "<STRONG_PASSWORD>"
 dotnet user-secrets set "Seed:AdminFullName" "<ADMIN_NAME>"
 ```
 
-ينشئ التطبيق حساب الإدارة عند الإقلاع إذا ضُبطت هذه القيم. بإمكانك إنشاء حسابات العميل والوكيل من صفحة التسجيل.
+The application creates the administrator account at startup when these values are configured. Clients and service providers can register through the sign-up page.
 
-## الخدمات الاختيارية
+## Optional services
 
-- **الدفع عبر PayPal Sandbox** يحتاج `PayPal:ClientId` و`PayPal:Secret` في إعدادات `dotnet user-secrets`. اترك `PayPal:Mode` على `Sandbox` للاختبار.
-- **إرسال البريد الخارجي** يحتاج إعدادات SMTP تحت `PasswordRecovery`. في بيئة التطوير المحلية، عند غياب إعداد SMTP تُحفظ رسائل التأكيد والاستعادة في `%LOCALAPPDATA%\Wakeel\PasswordRecovery`.
-- **المساعد الذكي** يحتاج Ollama محليًا. النموذج الافتراضي في إعدادات المشروع هو `qwen3:8b`.
+- **PayPal Sandbox** requires `PayPal:ClientId` and `PayPal:Secret` in `dotnet user-secrets`. Keep `PayPal:Mode` set to `Sandbox` for testing.
+- **External email** requires SMTP settings under `PasswordRecovery`. In local development, if SMTP is not configured, confirmation and recovery emails are saved under `%LOCALAPPDATA%\Wakeel\PasswordRecovery`.
+- **The AI assistant** requires a local Ollama installation. The default model in the project settings is `qwen3:8b`.
 
-احتفظ بكلمات المرور ومفاتيح الخدمات في إعداداتك المحلية، وتجنّب حفظها في GitHub.
+Keep passwords and service credentials in local settings and out of GitHub.
