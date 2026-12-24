@@ -9,9 +9,38 @@ bill:'<svg class="pay-reference-icon" viewBox="0 0 24 24" aria-hidden="true"><pa
 const logo=brand=>logos[brand]||logos.bill;
 const types=[["card","بطاقة بنكية","Visa وMastercard"],["efawateercom","إي فواتيركم","سداد الفاتورة"],["bill","رقم المعاملة","المعاملة أو مرجع الفاتورة"]];
 function modal(title,body){U.open(title,body);dialog.classList.add("pay-dialog");}
-const baseOpen=U.open;U.open=(title,body)=>{dialog.classList.remove("pay-dialog");baseOpen(title,body);};
+const baseOpen=U.open;U.open=(title,body,nonModal)=>{dialog.classList.remove("pay-dialog","paypal-dialog");baseOpen(title,body,nonModal);};
 function methodPanel(host){if(host)host.textContent="يمكنك متابعة مطالبة المعاملة من قائمة المدفوعات."; }
 function methodForm(){modal("وسائل الدفع","<p>اختر مطالبة دفع لعرض الوسيلة المتاحة.</p>");}
+function paypalCheckout(payment){
+  modal("مراجعة الدفع",'<div data-paypal-slot><p role="status">جارٍ تحميل تفاصيل الدفع…</p></div>');
+  dialog.classList.add("paypal-dialog");
+  const slot=dialog.querySelector("[data-paypal-slot]");
+  const path="/payments/paypal/"+encodeURIComponent(payment.id);
+  const isOpen=()=>slot.isConnected&&dialog.open;
+  async function load(){
+    try{
+      const response=await fetch(path+"?embedded=true",{cache:"no-store"});
+      if(!response.ok||response.redirected)throw new Error();
+      const content=new DOMParser().parseFromString(await response.text(),"text/html")
+        .querySelector("[data-wakeel-checkout]");
+      if(!content||content.querySelector("#payPalCheckout")?.dataset.payment!==String(payment.id))throw new Error();
+      if(!isOpen())return;
+      slot.replaceChildren(content);
+      window.WakeelPayPal.mountPage(slot.querySelector("#payPalCheckout"),()=>{
+        D.refresh().catch(()=>{});
+        if(isOpen())void load();
+      });
+    }catch{
+      if(!isOpen())return;
+      const message=document.createElement("p");
+      message.setAttribute("role","alert");
+      message.textContent="تعذّر فتح تفاصيل الدفع. أغلق النافذة وحاول مرة ثانية.";
+      slot.replaceChildren(message);
+    }
+  }
+  void load();
+}
 function checkout(id){
   const p=D.paymentForRequest(id);
   if(!p){modal("مطالبة الدفع","<p>لا توجد مطالبة دفع.</p>");return;}
@@ -19,7 +48,7 @@ function checkout(id){
   const history=(p.attempts||[]).map(a=>"<li>"+e(U.date(a.date))+" · "+e(labels[a.status]||a.status)+"</li>").join("");
   const canPay=["pending","processing"].includes(p.status)&&D.request(id)?.status==="awaiting-payment";
   if((p.checkoutProvider==="PayPal" && canPay) || p.methodLabel==="PayPal"){
-    window.location.assign("/payments/paypal/"+encodeURIComponent(p.id));
+    paypalCheckout(p);
     return;
   }
   if(["Simulated","CliQ"].includes(p.checkoutProvider)){

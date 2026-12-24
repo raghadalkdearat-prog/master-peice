@@ -1,5 +1,12 @@
 /* إدارة المستخدمين: extends the existing Client and Agent visual identity. */
 
+.admin-app #usersTable td:last-child .button{
+  min-height:38px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;
+}
+
 .user-related-requests{margin-block-start:22px;border:1px solid var(--edge);border-radius:12px}
 .user-related-requests summary{padding:12px 16px;cursor:pointer;font-weight:700}
 .user-related-requests ul{margin:0;padding:0;list-style:none}

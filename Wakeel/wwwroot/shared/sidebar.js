@@ -12,11 +12,13 @@
     agent: {folder:'Master-Agent-Cycle',label:'مساحة الوكيل',groups:[
       ['العمل',[['dashboard','لوحة التحكم','master-agent-dash/dashboard.html','grid'],['requests','الطلبات المتاحة','master-agent-requests/requests.html','file'],['my-requests','معاملاتي','master-agent-my-requests/my-requests.html','file']]],
       ['المالية',[['payments','المستحقات','master-agent-payments/payments.html','wallet']]],
+      ['التحديثات',[['notifications','الإشعارات','master-agent-notifications/notifications.html','bell']]],
       ['الحساب',[['profile','الملف الشخصي','master-agent-profile-settings/profile.html','user'],['reviews','التقييمات','master-agent-reviews/reviews.html','star'],['support','المساعدة والدعم','master-agent-support/support.html','help']]]
     ]},
     admin: {folder:'Master-Admin-Cycle',label:'مساحة الإدارة',groups:[
       ['الإدارة',[['dashboard','لوحة التحكم','master-admin-dash/dashboard.html','grid','dashboard.view'],['users','إدارة المستخدمين','master-admin-users/users.html','user','users.view'],['requests','إدارة المعاملات','master-admin-requests/requests.html','file','requests.view']]],
       ['المالية والدعم',[['payments','المدفوعات والمستحقات','master-admin-payments/payments.html','wallet','payments.view'],['support','الدعم والشكاوى','master-admin-support/support.html','help','support.view']]],
+      ['التحديثات',[['notifications','الإشعارات','master-admin-notifications/notifications.html','bell']]],
       ['النظام',[['services','فئات الخدمات','master-admin-services/services.html','grid','services.view'],['settings','إعدادات مدير المنصة','master-admin-settings/settings.html','user','settings.view'],['audit','سجل الإجراءات','master-admin-audit/audit.html','file','audit.view']]]
     ]}
   };
@@ -67,12 +69,55 @@
     document.getElementById('wkCreateRequest')?.addEventListener('click',()=>{
       let dialog=document.getElementById('wkServicePicker');if(!dialog){dialog=document.createElement('dialog');dialog.id='wkServicePicker';dialog.className='wk-service-picker';dialog.setAttribute('aria-labelledby','wkServiceTitle');dialog.innerHTML='<h2 id="wkServiceTitle">ما الخدمة التي تحتاجها؟</h2><p>اختر الخدمة لبدء طلبك.</p><div>'+[['خلّص معاملتك','master-creat-request/creat-request.html'],['دليلك','master-daleel/daleel.html'],['سوّق سيارتك','master-car/car.html'],['سوّق عقارك','master-property/property.html']].map(([name,tail])=>'<a href="'+url(tail)+'">'+esc(name)+' ←</a>').join('')+'</div><form method="dialog"><button>إغلاق</button></form>';document.body.append(dialog);}dialog.showModal();
     });
+    if (role === 'client') {
+      document.body.classList.add('wk-client-account');
+      toggle.hidden = true;
+      host.classList.add('wk-client-dropdown');
+      host.setAttribute('popover','auto');
+      host.setAttribute('aria-label','قائمة الحساب');
+      host.querySelector('.wk-side-brand')?.remove();
+      host.querySelector('.wk-role')?.remove();
+      document.body.append(host);
+      const openMenu=anchor=>{
+        if(host.matches(':popover-open')){host.hidePopover();return;}
+        host.showPopover();
+        const bounds=anchor.getBoundingClientRect(),width=host.getBoundingClientRect().width;
+        host.style.left=Math.max(12,Math.min(bounds.left+(bounds.width-width)/2,innerWidth-width-12))+'px';
+        host.style.top=(bounds.bottom+10)+'px';
+        host.style.maxHeight=Math.max(140,innerHeight-bounds.bottom-24)+'px';
+      };
+      let closeOnProfileClick=false;
+      // Remember the state before native popover light-dismiss runs.
+      document.addEventListener('pointerdown',event=>{
+        closeOnProfileClick=!!event.target.closest('#shared-navbar .nav-user')&&host.matches(':popover-open');
+      },true);
+      document.addEventListener('click',event=>{
+        const anchor=event.target.closest('#shared-navbar .nav-user');
+        if(!anchor)return;
+        event.preventDefault();anchor.setAttribute('aria-controls','sidebar');anchor.setAttribute('aria-haspopup','true');
+        if(closeOnProfileClick){closeOnProfileClick=false;if(host.matches(':popover-open'))host.hidePopover();return;}
+        openMenu(anchor);
+      });
+      host.addEventListener('toggle',()=>document.querySelector('#shared-navbar .nav-user')?.setAttribute('aria-expanded',String(host.matches(':popover-open'))));
+      host.addEventListener('click',event=>{if(event.target.closest('a,button'))host.hidePopover();});
+      toggle.addEventListener('click',event=>{event.stopImmediatePropagation();openMenu(document.querySelector('#shared-navbar .nav-user')||document.querySelector('#shared-navbar summary'));},true);
+    }
     refresh();
   }
   function refresh(){
     const host=document.querySelector('.wk-sidebar'),D=window.WakeelData;if(!host||!D)return;
     host.querySelectorAll('[data-permission]').forEach(el=>el.hidden=!window.AdminData?.can(el.dataset.permission));
     const state=D.state;
+    if (role === 'agent' || role === 'admin') {
+      const actor = window.AdminData?.actor;
+      const unread = state.notifications.filter(n => !n.read && (role === 'agent' ? n.role === 'agent' : actor && (n.recipient === actor.id || actor.role === 'root' && n.createdBy))).length;
+      const link = host.querySelector('[data-nav="notifications"]');
+      if (link) {
+        let badge = link.querySelector('.wk-nav-count');
+        if (!badge) { badge = document.createElement('span'); badge.className = 'wk-nav-count'; link.append(badge); }
+        badge.textContent = String(unread); badge.hidden = !unread;
+      }
+    }
     const payments=state.requests.filter(r=>!r.deletedAt&&r.status==='awaiting-payment'&&(role==='admin'||role==='client'&&r.owner==='client-1'||role==='agent'&&D.offer(r.selected)?.agent==='agent-1')&&D.paymentForRequest(r.id)?.status!=='paid').length;
     for(const [key,count]of Object.entries({payments})){const a=host.querySelector('[data-nav="'+key+'"]');if(!a)continue;let b=a.querySelector('.wk-nav-count');if(!b){b=document.createElement('span');b.className='wk-nav-count';a.append(b);}b.textContent=String(count);b.hidden=!count;b.setAttribute('aria-label',count+' معاملات بانتظار الدفع');}
     host.querySelectorAll('.wk-nav-group').forEach(g=>g.hidden=![...g.querySelectorAll('.wk-nav-item')].some(a=>!a.hidden));

@@ -16,16 +16,20 @@
 
 
 <link href="landing.css" rel="stylesheet"/>
-<link href="wakeel-cinematic.css" rel="stylesheet"/>
+<link href="/master-landing-page/service-gallery.css" rel="stylesheet"/>
+<link href="/master-landing-page/wakeel-cinematic.css?v=homepage-ux-1" rel="stylesheet"/>
+<link href="/master-landing-page/why-simple.css" rel="stylesheet"/>
+<link href="/master-landing-page/review-carousel.css?v=review-card-2" rel="stylesheet"/>
+<link href="/master-landing-page/tracking-sample.css" rel="stylesheet"/>
 <script defer="" src="https://cdn.jsdelivr.net/npm/gsap@@3.12.5/dist/gsap.min.js"></script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/gsap@@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="../shared/account-schema.js"></script>
 <script defer src="../shared/service-catalog.js"></script>
 <script defer src="../shared/wakeel-data.js"></script>
-<script defer="" src="landing.js"></script>
+<script defer="" src="landing.js?v=review-card-2"></script>
 <link rel="stylesheet" href="../shared/design-tokens.css">
 <link rel="stylesheet" href="../shared/sidebar.css">
-<script defer src="../shared/sidebar.js"></script>
+<script defer src="../shared/sidebar.js?v=2"></script>
 
 
 @await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
@@ -70,25 +74,7 @@
 <symbol id="i-alert" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 17v.1"></path></symbol>
 </svg>
 <a class="skip-link" href="#main">تجاوز القائمة إلى المحتوى</a>
-<!-- NAVBAR -->
-<header class="site-header" id="top">
-<nav aria-label="القائمة الرئيسية" class="nav-shell container">
-<a aria-label="وكيل — الصفحة الرئيسية" class="brand" href="#top">
-<img alt="" height="48" src="assets/wakeel-mark.png" width="38"/>
-<span class="brand-word"><strong>وكيل</strong><span class="brand-divider">|</span><b lang="en">WAKEEL</b></span>
-</a>
-<div class="nav-links">
-<a class="active" href="#top">الرئيسية</a><a href="#services">الخدمات</a><a href="#how">كيف يعمل؟</a><a href="#agents">للوكلاء</a><a href="#faq">الأسئلة الشائعة</a>
-</div>
-<div class="nav-actions">
-<a class="btn btn-outline btn-sm" href="../master-login/login.html">تسجيل الدخول</a>
-<a class="btn btn-primary btn-sm" href="../master-register/register.html"><svg class="icon"><use href="#i-plus"></use></svg>التسجيل</a>
-</div>
-<details class="mobile-navigation"><summary aria-label="فتح القائمة"><svg class="icon"><use href="#i-menu"></use></svg></summary>
-<div class="mobile-navigation-panel"><a href="#top">الرئيسية</a><a href="#services">الخدمات</a><a href="#how">كيف يعمل؟</a><a href="#ai">المساعد الذكي</a><a href="#agents">للوكلاء</a><a href="#faq">الأسئلة الشائعة</a><a href="../master-login/login.html">تسجيل الدخول</a><a class="mobile-nav-cta" href="../master-register/register.html">التسجيل</a></div>
-</details>
-</nav>
-</header>
+@await Html.PartialAsync("_PublicNavigation")
 <main id="main">
 <!-- HERO — video is optional, poster/backdrop works without it -->
 <section class="hero wk-section" aria-labelledby="hero-heading">
@@ -138,7 +124,7 @@
       </p>
 
       <div class="hero-buttons">
-        <a class="wk-btn btn btn-primary" href="#start">
+        <a class="wk-btn btn btn-primary" href="#services">
           ابدأ طلبك الآن
           <svg class="icon"><use href="#i-arrow"></use></svg>
         </a>
@@ -165,73 +151,6 @@
       </div>
     </div>
 
-    <div class="hero-visual wk-visual process-visual"
-         aria-label="خطوات إنجاز المعاملة عبر وكيل">
-      <div class="process-panel wk-lift-panel">
-        <div class="process-panel-heading">
-          <span class="process-panel-icon">
-            <svg class="icon"><use href="#i-sparkles"></use></svg>
-          </span>
-
-          <span class="process-panel-title">
-            <small>تجربة منظمة</small>
-            <strong>من الطلب إلى الإنجاز</strong>
-          </span>
-
-          <span class="process-panel-status">
-            <i></i>
-            عبر وكيل
-          </span>
-        </div>
-
-        <div class="transaction-flow">
-          <div class="flow-step">
-            <span class="flow-icon">
-              <svg class="icon"><use href="#i-file-plus"></use></svg>
-            </span>
-            <span class="flow-copy">
-              <small>الخطوة الأولى</small>
-              <strong>صف معاملتك</strong>
-              <em>أرسل طلبك وتفاصيله</em>
-            </span>
-            <b>01</b>
-          </div>
-
-          <span class="flow-connector" aria-hidden="true"></span>
-
-          <div class="flow-step">
-            <span class="flow-icon">
-              <svg class="icon"><use href="#i-users"></use></svg>
-            </span>
-            <span class="flow-copy">
-              <small>الخطوة الثانية</small>
-              <strong>قارن العروض</strong>
-              <em>اختر مقدم الخدمة الأنسب</em>
-            </span>
-            <b>02</b>
-          </div>
-
-          <span class="flow-connector" aria-hidden="true"></span>
-
-          <div class="flow-step flow-step-complete">
-            <span class="flow-icon">
-              <svg class="icon"><use href="#i-check-circle"></use></svg>
-            </span>
-            <span class="flow-copy">
-              <small>الخطوة الثالثة</small>
-              <strong>تابع حتى الإنجاز</strong>
-              <em>كل التحديثات في مكان واحد</em>
-            </span>
-            <b>03</b>
-          </div>
-        </div>
-
-        <div class="process-panel-footer">
-          <svg class="icon"><use href="#i-shield"></use></svg>
-          تواصل ومتابعة أوضح طوال رحلة معاملتك
-        </div>
-      </div>
-    </div>
   </div>
 
   <a href="#how" class="scroll-hint">
@@ -243,11 +162,39 @@
 <section aria-labelledby="services-title" class="section services-section" id="services">
 <div class="wk-scene wk-scene--services" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-mesh"></span><span class="wk-scene-glyph wk-glyph-services">✳</span></div>
 <div class="container"><div class="section-heading centered wk-section-heading"><span class="overline">مجموعة خدمات في مكان واحد</span><h2 id="services-title">تصفّح فئات <span>الخدمات</span></h2><p>استكشف أنواع المعاملات التي يمكن طلب متابعتها عبر المنصة.</p></div>
-<div class="services-grid">
-<a class="service-card" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html"><span class="service-icon"><svg class="icon"><use href="#i-file"></use></svg></span><h3>خلّص معاملتك</h3><p>متابعة معاملاتك الحكومية والتراخيص والوثائق عبر وكيل.</p><span>اطلب الخدمة <svg class="icon"><use href="#i-arrow"></use></svg></span></a>
-<a class="service-card" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-daleel%2Fdaleel.html"><span class="service-icon"><svg class="icon"><use href="#i-message"></use></svg></span><h3>دليلك</h3><p>جلسة مباشرة مع وكيل لمساعدتك في تعبئة طلبك وتقديمه.</p><span>اطلب الخدمة <svg class="icon"><use href="#i-arrow"></use></svg></span></a>
-<a class="service-card" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-car%2Fcar.html"><span class="service-icon"><svg class="icon"><use href="#i-grid"></use></svg></span><h3>سوّق سيارتك</h3><p>استعن بوكيل لتسويق سيارتك والبحث عن مشترٍ.</p><span>اطلب الخدمة <svg class="icon"><use href="#i-arrow"></use></svg></span></a>
-<a class="service-card" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-property%2Fproperty.html"><span class="service-icon"><svg class="icon"><use href="#i-building"></use></svg></span><h3>سوّق عقارك</h3><p>اعرض عقارك واستعن بوكيل للوصول إلى مشترٍ.</p><span>اطلب الخدمة <svg class="icon"><use href="#i-arrow"></use></svg></span></a>
+<div class="service-gallery">
+  <details class="service-gallery-item" name="landing-service" open>
+    <img src="assets/service-car.jpg" alt="" loading="lazy" decoding="async"/>
+    <summary><span>سوّق سيارتك</span><span aria-hidden="true">↗</span></summary>
+    <div class="service-gallery-copy">
+      <p>استعن بوكيل لتسويق سيارتك والبحث عن مشترٍ.</p>
+      <a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-car%2Fcar.html">اطلب الخدمة <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </details>
+  <details class="service-gallery-item" name="landing-service">
+    <img src="assets/service-documents.jpg" alt="" loading="lazy" decoding="async"/>
+    <summary><span>خلّص معاملتك</span><span aria-hidden="true">↗</span></summary>
+    <div class="service-gallery-copy">
+      <p>متابعة معاملاتك الحكومية والتراخيص والوثائق عبر وكيل.</p>
+      <a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">اطلب الخدمة <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </details>
+  <details class="service-gallery-item" name="landing-service">
+    <img src="assets/service-property.jpg" alt="" loading="lazy" decoding="async"/>
+    <summary><span>سوّق عقارك</span><span aria-hidden="true">↗</span></summary>
+    <div class="service-gallery-copy">
+      <p>اعرض عقارك واستعن بوكيل للوصول إلى مشترٍ.</p>
+      <a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-property%2Fproperty.html">اطلب الخدمة <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </details>
+  <details class="service-gallery-item" name="landing-service">
+    <img src="assets/service-daleel.jpg" alt="" loading="lazy" decoding="async"/>
+    <summary><span>دليلك</span><span aria-hidden="true">↗</span></summary>
+    <div class="service-gallery-copy">
+      <p>جلسة مباشرة مع وكيل لمساعدتك في تعبئة طلبك وتقديمه.</p>
+      <a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-daleel%2Fdaleel.html">اطلب الخدمة <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </details>
 </div>
 </div></section>
 <!-- HOW IT WORKS -->
@@ -267,28 +214,53 @@
 <!-- AI SMART REQUEST -->
 <section aria-labelledby="ai-title" class="section ai-section" id="ai">
 <div class="wk-scene wk-scene--ai" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-stars"></span></div>
-<div class="container split-grid ai-grid"><div class="ai-copy"><span class="eyebrow eyebrow-on-dark"><svg class="icon"><use href="#i-sparkles"></use></svg> مساعد وكيل الذكي</span><h2 id="ai-title">حوّل طلبك إلى تفاصيل دقيقة <span>بالذكاء الاصطناعي</span></h2><p>بدل تعبئة الحقول واحدًا واحدًا، اكتب طلبك بطريقتك. سيساعدك المساعد الذكي في تنظيم تفاصيل المعاملة لتراجعها قبل النشر.</p><a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">استكشف التجربة <svg class="icon"><use href="#i-arrow"></use></svg></a><span class="prototype-label">* مثال بصري للميزة المخطط تنفيذها لاحقًا</span></div>
+<div class="container split-grid ai-grid"><div class="ai-copy"><span class="eyebrow eyebrow-on-dark"><svg class="icon"><use href="#i-sparkles"></use></svg> مساعد وكيل الذكي</span><h2 id="ai-title">حوّل طلبك إلى تفاصيل دقيقة <span>بالذكاء الاصطناعي</span></h2><p>بدل تعبئة الحقول واحدًا واحدًا، اكتب طلبك بطريقتك. سيساعدك المساعد الذكي في تنظيم تفاصيل المعاملة لتراجعها قبل النشر.</p><a class="btn btn-primary" href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">استكشف التجربة <svg class="icon"><use href="#i-arrow"></use></svg></a><span class="prototype-label">معاينة المساعد الذكي</span></div>
 <div class="ai-stage ai-video-stage">
-<video aria-hidden="true" autoplay="" class="ai-feature-video" loop="" muted="" playsinline="" poster="assets/ai-video-poster.jpg" preload="metadata">
-<source src="assets/ai-robot-video.mp4" type="video/mp4"/>
+<video aria-hidden="true" autoplay="" class="ai-feature-video ai-feature-video-transparent" loop="" muted="" playsinline="" poster="assets/ai-robot-transparent.png" preload="metadata">
+<source src="assets/ai-robot-transparent.webm" type="video/webm"/>
 </video>
 </div>
 </div></section>
 <!-- TRACKING -->
 <section aria-labelledby="tracking-title" class="section tracking-section" id="tracking">
 <div class="wk-scene wk-scene--tracking" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-pulse"></span><span class="wk-scene-glyph wk-glyph-tracking">↗</span></div>
-<div class="container split-grid tracking-grid"><div class="tracking-copy"><span class="overline">شفافية في كل خطوة</span><h2 id="tracking-title">تابع معاملاتك <span>في كل خطوة</span></h2><p>اطلع على حالة المعاملة، وتبادل الرسائل والمستندات مع مقدم الخدمة، واعرف آخر التحديثات من مكان واحد.</p><div class="mini-features"><div><span><svg class="icon"><use href="#i-bell"></use></svg></span><b>تحديثات واضحة</b><small>اعرف ما يستجد</small></div><div><span><svg class="icon"><use href="#i-message"></use></svg></span><b>محادثة مباشرة</b><small>تواصل داخل الطلب</small></div><div><span><svg class="icon"><use href="#i-folder"></use></svg></span><b>إدارة المستندات</b><small>ملفاتك في مكان واحد</small></div></div></div>
-<div aria-label="عرض توضيحي متحرك لمراحل طلب افتراضي" class="dashboard tracking-dashboard wk-lift-panel"><aside class="dashboard-side"><div class="mini-brand"><img alt="" src="assets/wakeel-mark.png"/> <span>وكيل</span></div><span class="dash-menu"><svg class="icon"><use href="#i-grid"></use></svg> الرئيسية</span><span class="dash-menu on"><svg class="icon"><use href="#i-file"></use></svg> معاملاتي</span><span class="dash-menu"><svg class="icon"><use href="#i-message"></use></svg> المحادثات</span><span class="dash-menu"><svg class="icon"><use href="#i-folder"></use></svg> المستندات</span></aside><div class="dashboard-content"><div class="dash-header"><div><small>معاملة رقم #WK-10231</small><h3>تجديد رخصة مهن — إربد</h3></div><span class="pill pill-blue">قيد التنفيذ</span></div><div class="dashboard-journey"><div class="complete"><span>✓</span><small>طلب جديد</small></div><div class="complete"><span>✓</span><small>تم قبول العرض</small></div><div class="current"><span>3</span><small>قيد التنفيذ</small></div><div><span>4</span><small>الإنجاز</small></div></div><div class="dash-tabs"><span class="chosen">المحادثة</span><span>المستندات</span><span>التفاصيل</span></div><div class="chat-preview"><span class="chat-avatar">أ</span><div><strong>أحمد خالد <small>مقدم الخدمة</small></strong><p>تم استلام المستندات المطلوبة، وسأوافيك بأي تحديث جديد خلال متابعة المعاملة.</p><small>اليوم، 10:24 ص</small></div></div><div class="chat-reply">شكرًا لك، بانتظار التحديث. <span>✓✓</span></div></div></div>
+<div class="container split-grid tracking-grid"><div class="tracking-copy"><span class="overline">شفافية في كل خطوة</span><h2 id="tracking-title">تابع طلباتك <span>في كل خطوة</span></h2><p>شوف كيف تظهر تحديثات طلبك ومحادثاتك ومستنداتك في صفحة واحدة.</p></div>
+<div class="tracking-sample">
+  <div class="tracking-sample-header">
+    <div><small>مثال توضيحي</small><h3>تجديد رخصة مهن — إربد</h3></div>
+    <span class="tracking-sample-status">قيد التنفيذ</span>
+  </div>
+  <ol class="tracking-sample-steps" aria-label="مراحل الطلب">
+    <li class="is-complete"><span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span><span>طلب جديد</span></li>
+    <li class="is-complete"><span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><span>تم قبول العرض</span></li>
+    <li aria-current="step"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><span>قيد التنفيذ</span></li>
+    <li><span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span>الإنجاز</span></li>
+  </ol>
+  <p class="tracking-sample-update"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>تم استلام المستندات المطلوبة، وسأوافيك بأي تحديث جديد خلال متابعة المعاملة.</span></p>
+</div>
 </div></section>
 <!-- WHY WAKEEL -->
-<section aria-labelledby="why-title" class="section why-section" id="why">
-<div class="wk-scene wk-scene--why" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-shield"></span></div>
-<div class="container"><div class="section-heading centered wk-section-heading"><span class="overline">تجربة أبسط وأوضح</span><h2 id="why-title">لماذا <span>وكيل؟</span></h2><p>الأدوات التي تحتاجها لاتخاذ قرار مناسب ومتابعة معاملتك بثقة.</p></div><div class="benefits-grid">
-<article class="benefit-card"><span class="benefit-icon teal"><svg class="icon"><use href="#i-shield"></use></svg></span><h3>حسابات مقدمي خدمة مراجَعة</h3><p>تراجع إدارة وكيل حساب مقدم الخدمة قبل منحه حالة الاعتماد داخل المنصة.</p></article>
-<article class="benefit-card"><span class="benefit-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span><h3>عروض واضحة ومقارنة سهلة</h3><p>اطلع على السعر والمدة والتقييمات، واختر العرض الأنسب قبل البدء.</p></article>
-<article class="benefit-card"><span class="benefit-icon"><svg class="icon"><use href="#i-chart"></use></svg></span><h3>متابعة كاملة للمعاملة</h3><p>خط زمني واضح، محادثات، ومستندات مرتبطة بالطلب نفسه.</p></article>
-<article class="benefit-card"><span class="benefit-icon"><svg class="icon"><use href="#i-landmark"></use></svg></span><h3>منصة مستقلة</h3><p>وكيل منصة مستقلة وليست جهة حكومية، ولا يمثل اعتمادها ترخيصًا حكوميًا.</p></article>
-</div><div class="trust-note"><svg class="icon"><use href="#i-alert"></use></svg><span>خطة الدفع: سيكون الدفع عبر المنصة عند اكتمال الربط المالي مستقبلًا. النسخة الحالية لا تعالج مدفوعات حقيقية.</span></div></div></section>
+<section aria-labelledby="why-title" class="section why-section why-simple" id="why">
+  <div class="container">
+    <header class="section-heading centered wk-section-heading why-simple-heading">
+      <h2 id="why-title">لماذا <span>وكيل؟</span></h2>
+    </header>
+    <div class="why-simple-benefits">
+      <article>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>حسابات مقدمي خدمة مراجَعة</span></h3>
+        <p>تراجع إدارة وكيل حساب مقدم الخدمة قبل منحه حالة الاعتماد داخل المنصة.</p>
+      </article>
+      <article>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg><span>عروض واضحة ومقارنة سهلة</span></h3>
+        <p>اطلع على السعر والمدة والتقييمات، واختر العرض الأنسب قبل البدء.</p>
+      </article>
+      <article>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>متابعة كاملة للمعاملة</span></h3>
+        <p>خط زمني واضح، محادثات، ومستندات مرتبطة بالطلب نفسه.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <!-- AGENTS -->
 <section aria-labelledby="agents-title" class="section agents-section" id="agents">
 <div class="wk-scene wk-scene--agents" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-mesh"></span><span class="wk-scene-glyph wk-glyph-agents">✦</span></div>
@@ -306,7 +278,7 @@
     <h2 id="testimonials-title">ماذا يقول <span>عملاؤنا؟</span></h2>
     <p>آراء العملاء الذين أكملوا معاملاتهم وشاركوا تقييمهم من داخل منصة وكيل.</p>
   </div>
-  <div class="landing-testimonials-grid" id="landingCustomerReviews" aria-live="polite">
+  <div class="landing-review-carousel" id="landingCustomerReviews" aria-live="polite">
     <p class="landing-reviews-empty">جاري قراءة التقييمات...</p>
   </div>
 </div>
@@ -318,9 +290,9 @@
 <!-- FINAL CTA -->
 <section aria-labelledby="start-title" class="final-cta" id="start">
 <div class="wk-scene wk-scene--start" aria-hidden="true"><span class="wk-orb wk-orb--a"></span><span class="wk-orb wk-orb--b"></span><span class="wk-scene-mesh"></span></div>
-<div class="container final-cta-inner"><span class="eyebrow eyebrow-on-dark">خطوتك الجاية تبدأ من هون</span><h2 id="start-title">ابدأ الآن مع <span>وكيل</span></h2><p>سواء كنت تحتاج من يتابع معاملتك، أو ترغب في تقديم خدماتك، وكيل يجمع الطرفين في مكان واحد.</p><div class="cta-buttons"><a class="btn btn-primary" href="#how">تعرّف على رحلة العميل <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="btn btn-glass" href="#agents">اكتشف مزايا مقدم الخدمة</a></div><small>هذه واجهة الـLanding Page؛ صفحات الحسابات ونشر الطلبات ستكون جزءًا من مراحل التطوير التالية.</small></div></section>
+<div class="container final-cta-inner"><span class="eyebrow eyebrow-on-dark">خطوتك الجاية تبدأ من هون</span><h2 id="start-title">ابدأ الآن مع <span>وكيل</span></h2><p>سواء كنت تحتاج من يتابع معاملتك، أو ترغب في تقديم خدماتك، وكيل يجمع الطرفين في مكان واحد.</p><div class="cta-buttons"><a class="btn btn-primary" href="#services">ابدأ طلبك <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="btn btn-glass" href="../master-login/login.html?next=Master-Agent-Cycle%2Fmaster-agent-requests%2Frequests.html">تصفح الطلبات</a></div></div></section>
 </main>
 <!-- FOOTER -->
-<footer class="footer" id="footer"><div class="container"><div class="footer-main"><div class="footer-about"><a class="brand brand-footer" href="#top"><img alt="" height="56" src="assets/wakeel-mark.png" width="44"/><span class="brand-word"><strong>وكيل</strong><span class="brand-divider">|</span><b lang="en">WAKEEL</b></span></a><p>منصة رقمية تربط العملاء بمقدمي خدمات متابعة المعاملات والوثائق، وتسهّل مقارنة العروض ومتابعة الإنجاز.</p><span class="independent-label"><svg class="icon"><use href="#i-shield"></use></svg> منصة مستقلة وغير تابعة لأي جهة حكومية</span></div><div class="footer-column"><h3>روابط سريعة</h3><a href="#top">الرئيسية</a><a href="#how">كيف يعمل وكيل؟</a><a href="#services">الخدمات</a><a href="#agents">للوكلاء</a><a href="#faq">الأسئلة الشائعة</a></div><div class="footer-column"><h3>استكشف المنصة</h3><a href="#ai">المساعد الذكي</a><a href="#tracking">متابعة المعاملات</a><a href="#why">لماذا وكيل؟</a><a href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">ابدأ الآن</a></div><div class="footer-column footer-contact landing-platform-contact"><h3>تواصل معنا</h3><a class="landing-contact-line" href="tel:+962775660649"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.5 1.8L7.7 9.8a16 16 0 0 0 6.5 6.5l1.3-1.3a2 2 0 0 1 1.8-.5l3 .5A2 2 0 0 1 22 17Z"/></svg><span dir="ltr">0775660649</span></a><a class="landing-contact-line" href="mailto:wakeelsite24@@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">wakeelsite24@@gmail.com</span></a><span class="landing-contact-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>الأردن</span></div></div><div class="footer-bottom"><span>© 2026 وكيل — مشروع قيد التطوير</span><span>صُمم بعناية لتجربة أكثر وضوحًا وثقة</span><a href="#top">العودة للأعلى ↑</a></div></div></footer>
+<footer class="footer" id="footer"><div class="container"><div class="footer-main"><div class="footer-about"><a class="brand brand-footer" href="#top"><img alt="" height="56" src="assets/wakeel-mark.png" width="44"/><span class="brand-word"><strong>وكيل</strong><span class="brand-divider">|</span><b lang="en">WAKEEL</b></span></a><p>منصة رقمية تربط العملاء بمقدمي خدمات متابعة المعاملات والوثائق، وتسهّل مقارنة العروض ومتابعة الإنجاز.</p><span class="independent-label"><svg class="icon"><use href="#i-shield"></use></svg> منصة مستقلة وغير تابعة لأي جهة حكومية</span></div><div class="footer-column"><h3>روابط سريعة</h3><a href="#top">الرئيسية</a><a href="#how">كيف يعمل وكيل؟</a><a href="#services">الخدمات</a><a href="#agents">للوكلاء</a><a href="#faq">الأسئلة الشائعة</a></div><div class="footer-column"><h3>استكشف المنصة</h3><a href="#ai">المساعد الذكي</a><a href="#tracking">متابعة المعاملات</a><a href="#why">لماذا وكيل؟</a><a href="../master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">ابدأ الآن</a></div><div class="footer-column footer-contact landing-platform-contact"><h3>تواصل معنا</h3><a class="landing-contact-line" href="tel:+962775660649"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.5 1.8L7.7 9.8a16 16 0 0 0 6.5 6.5l1.3-1.3a2 2 0 0 1 1.8-.5l3 .5A2 2 0 0 1 22 17Z"/></svg><span dir="ltr">0775660649</span></a><a class="landing-contact-line" href="mailto:wakeelsite24@@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">wakeelsite24@@gmail.com</span></a><span class="landing-contact-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>الأردن</span></div></div><div class="footer-bottom"><span>© 2026 وكيل</span><a href="#top">العودة للأعلى ↑</a></div></div></footer>
 </body>
 </html>

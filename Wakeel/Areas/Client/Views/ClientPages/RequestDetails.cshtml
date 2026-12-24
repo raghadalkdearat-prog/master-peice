@@ -4,7 +4,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<script defer src="../../shared/service-details.js"></script>
+<script src="~/shared/service-details.js" asp-append-version="true" defer></script>
 <meta charset="utf-8"/>
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -25,15 +25,17 @@
 <script src="~/shared/daleel-ui.js" asp-append-version="true" defer></script>
 <script src="~/shared/meeting-jitsi.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="../../shared/meeting.css">
-<script src="../../shared/car-ui.js" defer></script>
-<link rel="stylesheet" href="../../shared/car.css">
+<script src="~/shared/car-ui.js" asp-append-version="true" defer></script>
+<link rel="stylesheet" href="~/shared/car.css" asp-append-version="true">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
 <script src="~/shared/payment-provider.js" asp-append-version="true" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
 <script src="~/shared/communication-ui.js" asp-append-version="true" defer></script>
+<script src="~/shared/paypal-checkout.js" asp-append-version="true" defer></script>
 <script src="~/shared/payment-ui.js" asp-append-version="true" defer></script>
+<link rel="stylesheet" href="~/shared/paypal-checkout.css" asp-append-version="true">
 <script src="../../shared/review-ui.js" defer></script>
 <link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true">
 <link rel="stylesheet" href="~/shared/documents.css" asp-append-version="true">
@@ -42,7 +44,7 @@
 <script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=6"></script>
 
 <script src="../../shared/session-reminders.js" defer></script>
 
@@ -105,7 +107,21 @@
 <div class="status-banner"><div class="status-banner-body"><span class="status-illustration" id="statusIcon"><svg><use href="#i-clock"></use></svg></span><div><small>الحالة الحالية</small><strong id="statusTitle">—</strong><p id="statusHint">—</p></div></div><span class="request-badge" id="statusBadge">—</span></div>
 <div class="detail-grid"><div class="detail-primary">
 <section class="rd-card" id="serviceDetails"></section>
-<section class="rd-card" id="offers"><div class="rd-card-head"><div><h2>عروض مقدمي الخدمة</h2><p id="offersSubtitle">قارن العروض المتاحة لهذه المعاملة</p></div><span class="section-tag" id="offersCount">0 عروض</span></div><div class="offer-list" id="offersList"></div></section>
+<section class="rd-card" id="offers"><div class="rd-card-head"><div class="offer-heading"><div><h2>عروض مقدمي الخدمة</h2><p id="offersSubtitle">قارن العروض المتاحة لهذه المعاملة</p></div>
+<button type="button" id="compareOffers" class="offer-compare-trigger" aria-haspopup="dialog" aria-controls="offerComparison" translate="no" hidden>
+<svg class="offer-wand" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="offerWandGradient" x1="27" y1="8" x2="41" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#397af3"/><stop offset="1" stop-color="#54d7cf"/></linearGradient></defs>
+  <path class="offer-wand-stick" d="M8 40 31 17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="offer-wand-star" d="m34 3 2.6 8.2 8.5 2.1-7 5 0.6 8.6-6.7-5.4-8 3.2 3-8.1-5.8-6.4 8.7.3L34 3Z" fill="url(#offerWandGradient)"/>
+  <path class="offer-wand-spark" d="M15 6v10m-5-5h10m17 22v8m-4-4h8" stroke="#0eae9b" stroke-width="2.3" stroke-linecap="round"/>
+</svg><span>قارن العروض</span>
+</button></div><span class="section-tag" id="offersCount">0 عروض</span></div><div class="offer-list" id="offersList"></div></section>
+<dialog id="offerComparison" class="wf-dialog offer-comparison" aria-labelledby="offerComparisonTitle" translate="no">
+  <div class="wf-dialog-header"><h2 id="offerComparisonTitle">مقارنة العروض</h2>
+    <form method="dialog"><button class="wf-close" type="submit" aria-label="إغلاق">×</button></form>
+  </div>
+  <div id="offerComparisonBody"></div>
+</dialog>
 <section class="rd-card" id="tracking"><div class="rd-card-head"><div><h2>تتبع مراحل المعاملة</h2><p>تحديثات حالة طلبك خطوة بخطوة</p></div></div><div class="rd-timeline" id="timeline"></div></section>
 
 
@@ -119,6 +135,8 @@
 </div>
 </div>
 <script defer src="~/Master-Client-Cycle/master-request-details/request-details.js" asp-append-version="true"></script>
+<script defer src="~/Master-Client-Cycle/master-request-details/offer-comparison.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/Master-Client-Cycle/master-request-details/offer-comparison.css" asp-append-version="true">
 <script defer="True" src="../wakeel-client-links.js"></script>
 <div id="shared-footer" class="landing-chrome"></div>
   <script src="../shared/shared.js" defer></script>

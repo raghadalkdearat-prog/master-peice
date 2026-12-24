@@ -16,3 +16,9 @@
 .agent-app .offer-province-option:hover{background:var(--bg)}
 .agent-app .dialog-form .offer-province-option input{width:17px;height:17px;min-height:0;padding:0;margin:0;flex:0 0 17px;accent-color:var(--blue)}
 .agent-app .offer-province-field small{font-size:12px;color:var(--sub)}
+.agent-offer-summary{display:grid;justify-items:start;gap:16px}
+.agent-offer-facts{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 20px;margin:0}
+.agent-offer-facts dt{color:var(--color-muted);font-size:.82rem;margin-bottom:4px}
+.agent-offer-facts dd{margin:0;color:inherit;font-weight:700;overflow-wrap:anywhere}
+.agent-offer-notes{width:100%;padding-block-start:12px;border-block-start:1px solid var(--color-border)}
+.agent-offer-notes p{margin:5px 0 0;color:inherit;line-height:1.8}

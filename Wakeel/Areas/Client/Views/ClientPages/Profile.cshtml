@@ -34,7 +34,7 @@
 <script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=6"></script>
 
 <script src="../../shared/communication-ui.js" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
@@ -100,22 +100,23 @@
 <div aria-live="polite" class="profile-alert" hidden="" id="profileAlert" role="status"></div>
 <div class="profile-layout">
 <aside class="profile-side">
+
 <section class="profile-identity"><div class="profile-avatar" id="profileAvatar">م</div><strong id="identityName">محمد</strong><span id="identityEmail">mohammed@@example.com</span><div class="profile-account-pill">عميل على منصة وكيل</div></section>
-<nav aria-label="إعدادات الحساب" class="profile-nav"><a class="active" href="#personal"><svg><use href="#i-user"></use></svg> البيانات الشخصية</a><a href="#security"><svg><use href="#i-shield"></use></svg> الأمان وكلمة المرور</a><a href="#paymentMethods"><svg><use href="#i-wallet"></use></svg> طرق الدفع</a><a href="#preferences"><svg><use href="#i-bell"></use></svg> تفضيلات الإشعارات</a></nav>
+<nav aria-label="إعدادات الحساب" class="profile-nav"><a class="active" href="#personal"><svg><use href="#i-user"></use></svg> البيانات الشخصية</a><a href="#security"><svg><use href="#i-shield"></use></svg> الأمان وكلمة المرور</a><a href="#preferences"><svg><use href="#i-bell"></use></svg> تفضيلات الإشعارات</a></nav>
 </aside>
 <div class="profile-content">
 <section class="profile-card" id="personal"><div class="profile-card-head"><div><h2>البيانات الشخصية</h2><p>هذه البيانات تستخدم للتواصل بشأن معاملاتك.</p></div><span class="profile-card-icon"><svg><use href="#i-user"></use></svg></span></div>
 <form id="personalForm" novalidate=""><div class="profile-grid"><label class="profile-field"><span class="profile-field-title">الاسم الكامل <em>*</em></span><input autocomplete="name" id="fullName" maxlength="90" name="fullName" placeholder="الاسم الكامل" required=""/></label><label class="profile-field"><span class="profile-field-title">البريد الإلكتروني <em>*</em></span><input autocomplete="email" id="email" maxlength="150" name="email" placeholder="name@@example.com" required="" type="email"/></label><label class="profile-field"><span class="profile-field-title">رقم الهاتف الأردني <em>*</em></span><input autocomplete="tel" dir="ltr" id="phone" inputmode="tel" maxlength="14" name="phone" placeholder="07XXXXXXXX" required="" type="tel"/></label><label class="profile-field">المحافظة<select id="city" name="city" required><option value="">اختر المحافظة</option></select></label></div><label class="profile-field full">نبذة مختصرة (اختياري)<textarea id="bio" maxlength="300" placeholder="معلومات تساعد مقدمي الخدمة في التواصل معك..." rows="3"></textarea></label>
 <div class="profile-actions"><button class="profile-btn-primary" type="submit">حفظ التغييرات</button><button class="profile-btn-ghost" id="restorePersonal" type="button">تراجع عن التعديلات</button></div></form>
 </section>
-<section class="profile-card" id="paymentMethods"><div id="wfPaymentMethods" style="padding:22px"></div></section><section class="profile-card" id="security"><div class="profile-card-head"><div><h2>الأمان وكلمة المرور</h2><p>تحقق من كلمة المرور الحالية لتعيين كلمة جديدة.</p></div><span class="profile-card-icon"><svg><use href="#i-shield"></use></svg></span></div><form class="wk-security-form" id="clientPasswordForm"><label>كلمة المرور الحالية<input id="clientCurrentPassword" type="password" autocomplete="current-password" required dir="ltr"></label><label>كلمة المرور الجديدة<input id="clientNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required dir="ltr"></label><label>تأكيد كلمة المرور الجديدة<input id="clientConfirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required dir="ltr"></label><p>ثمانية أحرف على الأقل، تشمل حروفًا إنجليزية وأرقامًا.</p><p id="clientPasswordFeedback" role="status"></p><button class="wf-button primary" type="submit">تعيين كلمة المرور الجديدة</button></form></section>
+<section class="profile-card" id="security"><div class="profile-card-head"><div><h2>الأمان وكلمة المرور</h2><p>تحقق من كلمة المرور الحالية لتعيين كلمة جديدة.</p></div><span class="profile-card-icon"><svg><use href="#i-shield"></use></svg></span></div><form class="wk-security-form" id="clientPasswordForm"><label>كلمة المرور الحالية<input id="clientCurrentPassword" type="password" autocomplete="current-password" required dir="ltr"></label><label>كلمة المرور الجديدة<input id="clientNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required dir="ltr"></label><label>تأكيد كلمة المرور الجديدة<input id="clientConfirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required dir="ltr"></label><p>ثمانية أحرف على الأقل، تشمل حروفًا إنجليزية وأرقامًا.</p><p id="clientPasswordFeedback" role="status"></p><button class="wf-button primary" type="submit">تعيين كلمة المرور الجديدة</button></form></section>
 <section class="profile-card" id="preferences"><div class="profile-card-head"><div><h2>تفضيلات الإشعارات</h2><p>اختر التنبيهات التي تفضّل استلامها داخل المنصة.</p></div><span class="profile-card-icon"><svg><use href="#i-bell"></use></svg></span></div><form id="preferencesForm"><label class="profile-pref"><span><strong>العروض الجديدة</strong><small>تنبيه عند وصول عرض جديد على معاملتك</small></span><input checked="" name="offers" type="checkbox"/></label><label class="profile-pref"><span><strong>تحديثات المعاملات</strong><small>تغير حالة المعاملة ومراحل تنفيذها</small></span><input checked="" name="requests" type="checkbox"/></label><label class="profile-pref"><span><strong>المدفوعات</strong><small>تحديثات حالة الدفع والإيصالات</small></span><input checked="" name="payments" type="checkbox"/></label><div class="profile-actions"><button class="profile-btn-primary" type="submit">حفظ التفضيلات</button></div></form><p class="profile-muted-note">حدد الإشعارات التي ترغب في متابعتها.</p></section>
 </div>
 </div>
 </main>
 </div>
 </div>
-<script defer src="profile.js"></script>
+<script defer src="profile.js?v=2"></script>
 <script defer="True" src="../wakeel-client-links.js"></script>
   <div id="shared-footer" class="landing-chrome"></div>
   <script src="../shared/shared.js" defer></script>

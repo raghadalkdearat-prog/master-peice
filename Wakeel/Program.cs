@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.RateLimiting;
 using Wakeel.Data;
@@ -16,11 +17,6 @@ if(mobileAccountOrigin!=null)
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddHttpClient("WakeelInterfaceTranslation", client =>
-{
-    client.BaseAddress = new Uri("http://127.0.0.1:11434/");
-    client.Timeout = TimeSpan.FromSeconds(65);
-}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false });
 builder.Services.AddAntiforgery(options=>options.Cookie.SecurePolicy=CookieSecurePolicy.SameAsRequest);
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<Wakeel.Services.Assistant.AssistantWalletStore>();
@@ -43,6 +39,23 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Tokens.EmailConfirmationTokenProvider = "WakeelPasswordRecovery";
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders()
   .AddTokenProvider<PasswordRecoveryTokenProvider>("WakeelPasswordRecovery");
+var google = builder.Configuration.GetSection("Authentication:Google");
+if (!string.IsNullOrWhiteSpace(google["ClientId"]) && !string.IsNullOrWhiteSpace(google["ClientSecret"]))
+{
+    builder.Services.AddAuthentication().AddGoogle(options =>
+    {
+        options.ClientId = google["ClientId"]!;
+        options.ClientSecret = google["ClientSecret"]!;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.ClaimActions.MapJsonKey("google_email_verified", "email_verified");
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.HandleResponse();
+            context.Response.Redirect("/account/google/failed");
+            return Task.CompletedTask;
+        };
+    });
+}
 builder.Services.Configure<PasswordRecoveryTokenOptions>(options => {
     options.Name = "WakeelPasswordRecovery";
     options.TokenLifespan = TimeSpan.FromMinutes(30);
@@ -50,10 +63,9 @@ builder.Services.Configure<PasswordRecoveryTokenOptions>(options => {
 builder.Services.AddScoped<PasswordRecoveryMail>();
 builder.Services.AddRateLimiter(options => {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy("interface-translation", context => RateLimitPartition.GetFixedWindowLimiter(
-        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 50, Window = TimeSpan.FromMinutes(1)
+    options.AddPolicy("offer-comparison", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {
+            PermitLimit = 20, Window = TimeSpan.FromMinutes(1)
         }));
     options.AddPolicy("password-recovery", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {

@@ -1,0 +1,103 @@
+.service-gallery {
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  background: #132c46;
+}
+
+.service-gallery-item {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: clamp(340px, 37vw, 515px);
+  transition: flex-grow .45s ease;
+}
+
+.service-gallery-item[open] { flex-grow: 4; }
+.service-gallery-item + .service-gallery-item { border-inline-start: 1px solid #ffffff40; }
+
+.service-gallery-item::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.service-gallery-item { background-size: cover; background-position: center; }
+.service-gallery-item img { display: none; }
+.service-gallery-item:nth-child(1) { background-image: url("assets/service-car.jpg"); }
+.service-gallery-item:nth-child(2) { background-image: url("assets/service-documents.jpg"); }
+.service-gallery-item:nth-child(3) { background-image: url("assets/service-property.jpg"); }
+.service-gallery-item:nth-child(4) { background-image: url("assets/service-daleel.jpg"); }
+
+.service-gallery-item::before {
+  z-index: 1;
+  content: "";
+  background: linear-gradient(0deg, #071728 0%, #071728e0 18%, #07172838 62%, transparent 100%);
+}
+
+.service-gallery-item summary {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(12px, 2vw, 28px);
+  color: #fff;
+  font-size: clamp(.875rem, 1.3vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-gallery-item summary::-webkit-details-marker { display: none; }
+
+.service-gallery-item summary:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: -5px;
+}
+
+.service-gallery-item[open] summary {
+  padding-block-end: 146px;
+  font-size: clamp(1.45rem, 3.2vw, 3rem);
+}
+
+.service-gallery-item[open] summary > [aria-hidden] { display: none; }
+
+.service-gallery-copy {
+  position: absolute;
+  z-index: 3;
+  inset-inline: clamp(12px, 2vw, 28px);
+  inset-block-end: 24px;
+  pointer-events: none;
+}
+
+.service-gallery-copy p {
+  margin: 0 0 12px;
+  color: #f1f5f9;
+  line-height: 1.5;
+}
+
+.service-gallery-copy .btn { pointer-events: auto; }
+
+@media (max-width: 760px) {
+  .service-gallery { flex-direction: column; }
+  .service-gallery-item { flex: none; block-size: 76px; }
+  .service-gallery-item[open] { flex: none; block-size: 310px; }
+  .service-gallery-item + .service-gallery-item {
+    border-inline-start: 0;
+    border-block-start: 1px solid #ffffff40;
+  }
+  .service-gallery-item summary { align-items: center; padding-inline: 18px; }
+  .service-gallery-item[open] summary { align-items: end; }
+  .service-gallery-copy { inset-inline: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-gallery-item { transition: none; }
+}

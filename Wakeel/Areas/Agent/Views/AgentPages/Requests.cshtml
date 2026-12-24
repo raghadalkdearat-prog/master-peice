@@ -1,7 +1,7 @@
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
-<script defer src="../../shared/service-details.js"></script><meta charset="utf-8">
+<script src="~/shared/service-details.js" asp-append-version="true" defer></script><meta charset="utf-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163A5F"><meta name="description" content="فرص متابعة المعاملات والوثائق ضمن فئات خدمات وكيل."><title>الطلبات المتاحة | مساحة الوكيل — وكيل</title>
 
 <link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../master-agent-shared/agent-shell.css"><link rel="stylesheet" href="requests.css">
@@ -15,8 +15,8 @@
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
 <script src="../../shared/payment-provider.js" defer></script>
-<script src="../../shared/flow-ui.js" defer></script>
-<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="requests.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
+<script src="../../shared/flow-ui.js?v=2" defer></script>
+<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js?v=2" defer></script><script src="requests.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
 
 
 
@@ -24,9 +24,9 @@
 
 <link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=2"></script>
 
-<script src="../../shared/communication-ui.js" defer></script>
+<script src="../../shared/communication-ui.js?v=5" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
 
@@ -78,6 +78,6 @@
 </svg>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
 <div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / الطلبات المتاحة</div><h1 id="pageTitle">الطلبات المتاحة</h1><p>فرص متابعة المعاملات والوثائق ضمن فئات خدمات وكيل.</p></div></div><p id="storageError" class="error-box" role="alert" hidden></p>
-<section class="panel"><div class="panel-heading"><div><h2>طلبات تناسب خدماتك</h2><p>راجع تفاصيل الطلب قبل تقديم عرضك.</p></div><span id="resultCount" class="count-pill"></span></div><div class="filters agent-available-filters"><label>الخدمة<select id="ministry"></select></label><label>المحافظة<select id="governorate"></select></label><label>البحث باسم المعاملة<input id="search" type="search" placeholder="اسم المعاملة أو رقمها"></label><button class="button secondary" id="resetFilters" type="button">مسح الفلاتر</button></div><div class="request-cards panel-body" id="requestCards"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+<section class="panel"><div class="panel-heading"><div><h2>طلبات تناسب خدماتك</h2><p>راجع تفاصيل الطلب قبل تقديم عرضك.</p></div><span id="resultCount" class="count-pill"></span></div><div class="filters agent-available-filters"><label>الخدمة<select id="ministry"></select></label><label>المحافظة<select id="governorate"></select></label><label>البحث باسم المعاملة<input id="search" type="search" placeholder="اسم المعاملة أو رقمها"></label><button class="button secondary" id="resetFilters" type="button">مسح الفلاتر</button></div><div class="request-cards panel-body" id="requestCards"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog></body></html>
 

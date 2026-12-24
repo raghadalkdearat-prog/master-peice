@@ -13,14 +13,22 @@ dialog.querySelector(".wf-close").addEventListener("click",()=>{cancelAttempt();
 dialog.addEventListener("cancel",cancelAttempt);
 window.addEventListener("pagehide",cancelAttempt);
 function toast(message){toastNode.textContent=message;toastNode.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastNode.hidden=true,4500);}
-function open(title,body){dialog.classList.remove("conversation-dialog");$("wfDialogTitle").textContent=title;$("wfDialogBody").innerHTML=body;if(!dialog.open)dialog.showModal();}
+function open(title,body,nonModal=false){
+ if(dialog.open && dialog.matches(":modal")===nonModal)dialog.close();
+ dialog.classList.remove("conversation-dialog","navbar-conversation");
+ $("wfDialogTitle").textContent=title;
+ $("wfDialogBody").innerHTML=body;
+ if(!dialog.open){if(nonModal)dialog.show();else dialog.showModal();}
+}
 function close(){cancelAttempt();dialog.close();}
 function check(result,message){if(!result.ok){toast(result.error);return false;}if(message)toast(message);return true;}
 const selects=new WeakMap();
 function enhance(select){
 if(selects.has(select))return selects.get(select);
 const wrap=document.createElement("div");wrap.className="wf-combobox";select.before(wrap);wrap.append(select);select.classList.add("wf-native-select");select.tabIndex=-1;
-const input=document.createElement("input");input.type="search";input.id=select.id+"Search";input.autocomplete="off";input.setAttribute("role","combobox");input.setAttribute("aria-autocomplete","list");input.setAttribute("aria-expanded","false");input.setAttribute("aria-label",select.labels?.[0]?.textContent.trim()||select.getAttribute("aria-label")||"اختر من القائمة");
+const label=select.labels?.[0];
+const labelText=label&&Array.from(label.childNodes).filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join(" ").trim();
+const input=document.createElement("input");input.type="search";input.id=select.id+"Search";input.autocomplete="off";input.setAttribute("role","combobox");input.setAttribute("aria-autocomplete","list");input.setAttribute("aria-expanded","false");input.setAttribute("aria-label",select.getAttribute("aria-label")||labelText||"اختر من القائمة");
 const list=document.createElement("ul");list.id=select.id+"Options";list.className="wf-options";list.setAttribute("role","listbox");list.hidden=true;input.setAttribute("aria-controls",list.id);wrap.prepend(input);wrap.append(list);
 let rows=[],active=0;
 function closeList(){list.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");}

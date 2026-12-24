@@ -107,20 +107,22 @@
     }).catch(error => { status.textContent = error.message || "زر PayPal غير متاح حاليًا."; });
   }
 
-  window.WakeelPayPal = {mount};
-  const page = document.getElementById("payPalCheckout");
-  if (!page?.dataset.clientId) return;
-  mount(page, {
-    clientId:page.dataset.clientId,
-    token:page.querySelector('input[name="__RequestVerificationToken"]').value,
-    route:"/payments/paypal/" + encodeURIComponent(page.dataset.payment),
-    order:page.dataset.activeOrder,
-    capturePending:page.dataset.capturePending === "true",
-    onResult(state) {
-      const terminal = ["Paid","Failed","Cancelled","Pending"].includes(state);
-      if (terminal) window.location.reload();
-      return terminal;
-    },
-    onCancel() { window.location.reload(); }
-  });
+  function mountPage(page, reloadCheckout) {
+    if (!page?.dataset.clientId) return;
+    mount(page, {
+      clientId:page.dataset.clientId,
+      token:page.querySelector('input[name="__RequestVerificationToken"]').value,
+      route:"/payments/paypal/" + encodeURIComponent(page.dataset.payment),
+      order:page.dataset.activeOrder,
+      capturePending:page.dataset.capturePending === "true",
+      onResult(state) {
+        const terminal = ["Paid","Failed","Cancelled","Pending"].includes(state);
+        if (terminal) reloadCheckout();
+        return terminal;
+      },
+      onCancel:reloadCheckout
+    });
+  }
+  window.WakeelPayPal = {mount,mountPage};
+  mountPage(document.getElementById("payPalCheckout"), () => window.location.reload());
 })();

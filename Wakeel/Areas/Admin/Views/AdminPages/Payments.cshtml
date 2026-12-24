@@ -15,9 +15,9 @@
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../master-admin-shared/admin-data.js" defer></script><script src="../master-admin-shared/admin-shell.js" defer></script><script src="~/Master-Admin-Cycle/master-admin-payments/payments.js" asp-append-version="true" defer></script><link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true"><link rel="stylesheet" href="../../shared/design-tokens.css">
+<script src="../master-admin-shared/admin-data.js" defer></script><script src="../master-admin-shared/admin-shell.js?v=2" defer></script><script src="~/Master-Admin-Cycle/master-admin-payments/payments.js" asp-append-version="true" defer></script><link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=2"></script>
 
 
 @await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
@@ -70,7 +70,7 @@
 <optgroup label="دفع العميل"><option value="payment:pending">بانتظار الدفع</option><option value="payment:processing">قيد المعالجة</option><option value="payment:paid">دُفعت</option><option value="payment:failed">تعذّر الدفع</option><option value="payment:cancelled">مطالبة ملغاة</option></optgroup>
 <optgroup label="الاسترداد"><option value="refund:review">تحتاج قرارًا</option><option value="refund:refunded">استرداد مسجّل</option></optgroup>
 <optgroup label="تحويل الأتعاب"><option value="transfer:held">أتعاب محجوزة</option><option value="transfer:ready">جاهزة للتحويل</option><option value="transfer:held-review">التحويل معلّق</option><option value="transfer:recorded">تم تسجيل التحويل</option><option value="transfer:cancelled">مستحق ملغى</option></optgroup>
-</select></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+</select></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="adminToast" role="status" hidden></div><dialog id="adminDialog" aria-labelledby="adminDialogTitle"><div class="dialog-heading"><h2 id="adminDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="adminDialogBody"></div></dialog></body></html>
 
 

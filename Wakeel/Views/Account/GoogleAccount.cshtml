@@ -1,0 +1,68 @@
+@model Wakeel.Controllers.AccountController.GoogleAccountForm
+@{ Layout = null; }
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@(Model.Existing ? "ربط حساب Google" : "أكمل إعداد حسابك") | وكيل</title>
+    <link rel="stylesheet" href="~/shared/design-tokens.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/master-login/login.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/master-login/password-recovery.css" asp-append-version="true">
+    @await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
+</head>
+<body>
+<div class="login-page recovery-page">
+    <header class="page-header">
+        <a class="brand" href="/master-landing-page/landing.html" aria-label="وكيل — العودة إلى الصفحة الرئيسية">
+            <img src="/master-landing-page/assets/wakeel-mark.png" alt="" width="48" height="48">
+            <span class="brand-name"><strong>وكيل</strong><small>WAKEEL</small></span>
+        </a>
+    </header>
+    <main class="recovery-stage">
+        <section class="login-card" aria-labelledby="recovery-title">
+            <h1 id="recovery-title">@(Model.Existing ? "ربط حساب Google" : "أكمل إعداد حسابك")</h1>
+            <p><bdi>@Model.Email</bdi></p>
+            <form class="login-form" method="post" action="/account/google/complete" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                @if (Model.Existing)
+                {
+                    <p>أدخل كلمة مرور حساب وكيل لربط Google به.</p>
+                    <div class="form-group">
+                        <label for="googleLinkPassword">كلمة المرور</label>
+                        <div class="input-wrap"><input id="googleLinkPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required></div>
+                    </div>
+                    <a class="forgot-link" href="/account/forgot-password">نسيت كلمة المرور؟</a>
+                }
+                else
+                {
+                    <div class="form-group">
+                        <label for="googleRole">نوع الحساب</label>
+                        <div class="input-wrap"><select id="googleRole" name="accountType" required>
+                            <option value="">اختر نوع الحساب</option>
+                            <option value="client">عميل</option>
+                            <option value="agent">وكيل</option>
+                        </select></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="googleName">الاسم الكامل</label>
+                        <div class="input-wrap"><input id="googleName" name="fullName" value="@Model.Name" autocomplete="name" minlength="2" maxlength="90" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="googlePhone">رقم الهاتف الأردني</label>
+                        <div class="input-wrap"><input id="googlePhone" name="phone" type="tel" dir="ltr" autocomplete="tel-national" pattern="07[789][0-9]{7}" maxlength="10" required></div>
+                    </div>
+                    <label class="remember-me"><input type="checkbox" name="terms" required><span>أوافق على الشروط والأحكام وسياسة الخصوصية</span></label>
+                }
+                @if (Model.Error is not null)
+                {
+                    <p class="login-error" role="alert">@Model.Error</p>
+                }
+                <button class="login-btn" type="submit">@(Model.Existing ? "ربط الحساب والمتابعة" : "إنشاء الحساب")</button>
+            </form>
+            <div class="recovery-footer"><a href="/master-login/login.html">العودة إلى تسجيل الدخول</a></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

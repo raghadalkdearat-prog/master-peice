@@ -1,0 +1,123 @@
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{ Layout = null; }
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>عن وكيل | Wakeel</title>
+  <link href="/master-landing-page/assets/wakeel-mark.png" rel="icon" type="image/png"/>
+  <link href="/master-landing-page/landing.css" rel="stylesheet"/>
+  <link href="/master-landing-page/wakeel-cinematic.css?v=homepage-ux-1" rel="stylesheet"/>
+  <link href="/master-landing-page/about.css?v=collage-3" rel="stylesheet"/>
+  @await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
+</head>
+<body class="wk-cinematic wakeel-about">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+  </svg>
+  <a class="skip-link" href="#main">تجاوز القائمة إلى المحتوى</a>
+  @await Html.PartialAsync("_PublicNavigation")
+  <main id="main">
+    <section class="about-banner" aria-labelledby="about-title">
+      <div class="container"><h1 id="about-title">عن وكيل</h1></div>
+    </section>
+
+    <section class="about-intro" aria-labelledby="about-idea-title">
+      <div class="container about-intro-layout">
+        <div class="about-copy">
+          <h2 id="about-idea-title">شو فكرة وكيل؟</h2>
+          <p>وكيل منصة مستقلة بتربط العملاء بمقدّمي الخدمات. العميل بنشر طلبه، ومقدّمو الخدمات بقدّموا عروضهم مع الأتعاب والمدة المتوقعة. بعدها العميل بقارن العروض وبيختار اللي بناسبه، وبيتابع التنفيذ وبتواصل مع مقدّم الخدمة من داخل نفس الطلب.</p>
+          <h3>ليش أنشأنا وكيل؟</h3>
+          <p>لما تحتاج خدمة، ممكن تضطر تسأل أكثر من شخص، وتقارن الأسعار والمدد من محادثات متفرّقة، وترجع كل مرة تسأل وين وصل طلبك. أنشأنا وكيل عشان نجمع هالخطوات بمكان واحد، ونخلي الاختيار والمتابعة أوضح للعميل. وبنفس الوقت، بنسهّل على مقدّم الخدمة يلاقي طلبات بتناسب خبرته ويقدّم عرضه عليها.</p>
+          <a class="btn btn-primary" href="/master-landing-page/landing.html#how">كيف يعمل وكيل؟</a>
+        </div>
+        <div class="about-image-pair">
+          <img class="about-feature-image" src="/master-landing-page/assets/about-collage-main.jpg" alt="" decoding="async"/>
+          <img class="about-detail-image" src="/master-landing-page/assets/about-collage-detail.jpg" alt="" loading="lazy" decoding="async"/>
+          <div class="about-image-callout">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H5V3zM14 3v5h5m-10 6 2 2 4-4"/></svg>
+            <span>تابع طلباتك</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-offerings" aria-labelledby="about-services-title">
+      <div class="container">
+        <h2 id="about-services-title">خدمات وكيل</h2>
+        <div class="about-service-grid">
+          <article class="about-service">
+            <img src="/master-landing-page/assets/service-documents.jpg" alt="" width="768" height="512" loading="lazy" decoding="async"/>
+            <div>
+              <h3>خلّص معاملتك</h3>
+              <p>متابعة معاملاتك الحكومية والتراخيص والوثائق عبر وكيل.</p>
+              <a href="/master-login/login.html?next=Master-Client-Cycle%2Fmaster-creat-request%2Fcreat-request.html">اطلب الخدمة <span aria-hidden="true">←</span></a>
+            </div>
+          </article>
+          <article class="about-service">
+            <img src="/master-landing-page/assets/service-car.jpg" alt="" width="768" height="512" loading="lazy" decoding="async"/>
+            <div>
+              <h3>سوّق سيارتك</h3>
+              <p>استعن بوكيل لتسويق سيارتك والبحث عن مشترٍ.</p>
+              <a href="/master-login/login.html?next=Master-Client-Cycle%2Fmaster-car%2Fcar.html">اطلب الخدمة <span aria-hidden="true">←</span></a>
+            </div>
+          </article>
+          <article class="about-service">
+            <img src="/master-landing-page/assets/service-property.jpg" alt="" width="768" height="512" loading="lazy" decoding="async"/>
+            <div>
+              <h3>سوّق عقارك</h3>
+              <p>اعرض عقارك واستعن بوكيل للوصول إلى مشترٍ.</p>
+              <a href="/master-login/login.html?next=Master-Client-Cycle%2Fmaster-property%2Fproperty.html">اطلب الخدمة <span aria-hidden="true">←</span></a>
+            </div>
+          </article>
+          <article class="about-service">
+            <img src="/master-landing-page/assets/service-daleel.jpg" alt="" width="768" height="512" loading="lazy" decoding="async"/>
+            <div>
+              <h3>دليلك</h3>
+              <p>جلسة مباشرة مع وكيل لمساعدتك في تعبئة طلبك وتقديمه.</p>
+              <a href="/master-login/login.html?next=Master-Client-Cycle%2Fmaster-daleel%2Fdaleel.html">اطلب الخدمة <span aria-hidden="true">←</span></a>
+            </div>
+          </article>
+        </div>
+        <a class="btn btn-primary" href="/master-landing-page/landing.html#services">تصفّح الخدمات</a>
+      </div>
+    </section>
+
+    <section class="about-questions" aria-labelledby="about-questions-title">
+      <div class="container">
+        <h2 id="about-questions-title">الأسئلة الشائعة</h2>
+        <div class="about-question-layout">
+          <div class="about-answers">
+            <details open>
+              <summary>هل منصة وكيل جهة حكومية؟</summary>
+              <p>لا، وكيل منصة مستقلة تربط العملاء بمقدمي خدمات متابعة المعاملات، ولا تمثل جهة حكومية.</p>
+            </details>
+            <details>
+              <summary>كيف يتم اعتماد مقدمي الخدمة؟</summary>
+              <p>تراجع إدارة منصة وكيل حسابات مقدمي الخدمات قبل اعتمادها. الاعتماد خاص بالمنصة ولا يمثل اعتمادًا حكوميًا.</p>
+            </details>
+            <details>
+              <summary>هل يمكنني متابعة معاملتي بعد اختيار العرض؟</summary>
+              <p>نعم، ستتمكن من متابعة مراحل المعاملة عبر الخط الزمني والمحادثة والملفات داخل صفحة الطلب.</p>
+            </details>
+          </div>
+          <img src="/master-landing-page/assets/contact-wakeel.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"/>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer about-footer">
+    <div class="container">
+      <a class="brand brand-footer" href="/master-landing-page/landing.html" aria-label="وكيل — الصفحة الرئيسية">
+        <img alt="" height="48" width="38" src="/master-landing-page/assets/wakeel-mark.png"/>
+        <span class="brand-word"><strong>وكيل</strong><span class="brand-divider">|</span><b lang="en">WAKEEL</b></span>
+      </a>
+      <a href="/master-landing-page/landing.html#services">الخدمات</a>
+      <a href="/master-landing-page/landing.html#agents">للوكلاء</a>
+      <a href="/contact">تواصل معنا</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,16 +1,5 @@
 @model Wakeel.Controllers.PaymentsController.PayPalPage
-@using System.Globalization
-@{
-    Layout = null;
-    var paid = Model.State == "Paid";
-    var refunded = Model.State == "Refunded";
-    var requestUrl = $"/Master-Client-Cycle/master-request-details/request-details.html?id={Model.RequestId}";
-    var status = Model.State switch {
-        "Paid" => "تم الدفع", "Refunded" => "تم الاسترداد", "Cancelled" => "مطالبة ملغاة",
-        "Processing" => "قيد المعالجة", _ => "بانتظار الدفع"
-    };
-    string Dinar(decimal value) => value.ToString("0.###",CultureInfo.InvariantCulture) + " د.أ";
-}
+@{ Layout = null; }
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -23,65 +12,7 @@
 
 @await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
-<body>
-<header class="checkout-header">
-    <div class="checkout-shell checkout-nav">
-        <a class="checkout-brand" href="@requestUrl"><span>وكيل</span><small>WAKEEL</small></a>
-        <a class="checkout-back" href="@requestUrl"><span aria-hidden="true">→</span> العودة إلى المعاملة</a>
-    </div>
-</header>
-<main class="checkout-shell" id="payPalCheckout" data-payment="@Model.Id"
-      data-client-id="@Model.ClientId" data-active-order="@Model.ActiveOrder"
-      data-capture-pending="@Model.CapturePending.ToString().ToLowerInvariant()">
-    <section class="checkout-hero" aria-labelledby="checkoutTitle">
-        <div>
-            <span class="checkout-ref"><bdi>@Model.Number</bdi></span>
-            <h1 id="checkoutTitle">@(paid || refunded ? "تفاصيل الدفعة" : "مراجعة الدفع")</h1>
-            <p>@Model.Title</p>
-        </div>
-        <span class="checkout-status" data-state="@Model.State">@status</span>
-    </section>
-    <div class="checkout-grid">
-        <section class="checkout-card" aria-labelledby="checkoutSummary">
-            <h2 id="checkoutSummary">ملخص المعاملة</h2>
-            <dl class="checkout-breakdown">
-                <div><dt>أتعاب الوكيل</dt><dd>@Dinar(Model.AgentAmount)</dd></div>
-                @if (Model.OfficialFees is decimal officialFees)
-                {
-                    <div><dt>الرسوم الرسمية المقدّرة</dt><dd>@Dinar(officialFees)</dd></div>
-                }
-                <div><dt>رسوم المنصة</dt><dd>@Dinar(Model.Fee)</dd></div>
-                <div class="checkout-total"><dt>إجمالي المعاملة</dt><dd>@Dinar(Model.Total)</dd></div>
-            </dl>
-        </section>
-        <section class="checkout-card checkout-method" aria-labelledby="checkoutMethod">
-            <h2 id="checkoutMethod">PayPal</h2>
-            @if (Model.UsdTotal > 0 && Model.State != "Cancelled")
-            {
-                <div class="checkout-usd"><span>@(refunded ? "المبلغ المسترد عبر PayPal" : paid ? "المبلغ المدفوع عبر PayPal" : "المبلغ المطلوب عبر PayPal")</span>
-                    <strong dir="ltr">@Model.UsdTotal.ToString("0.00",CultureInfo.InvariantCulture) USD</strong>
-                </div>
-            }
-            @if (Model.Receipt != null)
-            {
-                <p class="checkout-note">رقم الإيصال <bdi>@Model.Receipt</bdi></p>
-            }
-            @if (Model.Ready)
-            {
-                @Html.AntiForgeryToken()
-                <p class="checkout-note">سيُخصم المبلغ بالدولار. يبدأ التنفيذ بعد تأكيد الدفعة.</p>
-                <div id="paypal-button-container" hidden="@Model.CapturePending"></div>
-                <button class="checkout-button" id="paypalResume" type="button" hidden="@(!Model.CapturePending)">متابعة تأكيد الدفع</button>
-                <button class="checkout-back checkout-cancel" id="paypalCancel" type="button"
-                        hidden="@(Model.CapturePending || Model.State!="Processing")">إلغاء محاولة الدفع</button>
-                <p class="checkout-feedback" id="paypalStatus" role="status" aria-live="polite"></p>
-            }
-            else if (!paid && !refunded && Model.State!="Cancelled")
-            {
-                <p class="checkout-note">الدفع عبر PayPal غير متاح حاليًا لهذه المطالبة.</p>
-            }
-        </section>
-    </div>
-</main>
+<body class="paypal-checkout-page">
+<main>@await Html.PartialAsync("~/Views/PayPal/_CheckoutContent.cshtml", Model)</main>
 </body>
 </html>

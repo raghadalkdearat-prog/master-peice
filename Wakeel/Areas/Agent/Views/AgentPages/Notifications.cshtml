@@ -16,7 +16,7 @@
 <script src="../../shared/chrome-contact.js" defer></script>
 <script src="../../shared/payment-provider.js" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="notifications.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
+<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js?v=2" defer></script><script src="notifications.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
 
 
 
@@ -24,9 +24,9 @@
 
 <link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=2"></script>
 
-<script src="../../shared/communication-ui.js" defer></script>
+<script src="../../shared/communication-ui.js?v=5" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
 
@@ -78,6 +78,6 @@
 </svg>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
 <div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / الإشعارات</div><h1 id="pageTitle">الإشعارات</h1><p>ابقَ على اطلاع بآخر التحديثات على معاملاتك.</p></div></div><p id="storageError" class="error-box" role="alert" hidden></p>
-<section class="metrics" id="metrics" aria-label="ملخص الإشعارات"></section><section class="panel"><div class="panel-heading"><div><h2>صندوق الإشعارات</h2><p>آخر التحديثات على عروضك ومعاملاتك.</p></div><div class="action-row"><button class="button secondary" id="markAllRead" type="button">تحديد الكل كمقروء</button><button class="button danger" id="deleteRead" type="button">حذف المقروء</button></div></div><div class="filters"><label>البحث<input id="search" type="search" placeholder="ابحث في الإشعارات"></label><label>النوع<select id="type"><option value="all">كل الأنواع</option><option value="offer">العروض</option><option value="request">المعاملات</option><option value="message">رسائل المعاملات</option><option value="support">الدعم</option><option value="payment">المستحقات</option></select></label><label>القراءة<select id="read"><option value="all">الكل</option><option value="unread">غير مقروءة</option><option value="read">مقروءة</option></select></label></div><div class="panel-body" id="notificationList"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+<section class="metrics" id="metrics" aria-label="ملخص الإشعارات"></section><section class="panel"><div class="panel-heading"><div><h2>صندوق الإشعارات</h2><p>آخر التحديثات على عروضك ومعاملاتك.</p></div><div class="action-row"><button class="button secondary" id="markAllRead" type="button">تحديد الكل كمقروء</button><button class="button danger" id="deleteRead" type="button">حذف المقروء</button></div></div><div class="filters"><label>البحث<input id="search" type="search" placeholder="ابحث في الإشعارات"></label><label>النوع<select id="type"><option value="all">كل الأنواع</option><option value="offer">العروض</option><option value="request">المعاملات</option><option value="message">رسائل المعاملات</option><option value="support">الدعم</option><option value="payment">المستحقات</option></select></label><label>القراءة<select id="read"><option value="all">الكل</option><option value="unread">غير مقروءة</option><option value="read">مقروءة</option></select></label></div><div class="panel-body" id="notificationList"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog></body></html>
 

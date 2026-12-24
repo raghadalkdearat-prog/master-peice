@@ -6,14 +6,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Wakeel.Data;
 using Wakeel.Models;
-using Wakeel.Services.Accounts;
 
 namespace Wakeel.Controllers;
 
 [Route("account")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-    ApplicationDbContext db, IAntiforgery antiforgery,PasswordRecoveryMail mail) : Controller
+public partial class AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
+    ApplicationDbContext db, IAntiforgery antiforgery) : Controller
 {
     private static readonly Dictionary<string, string> Dashboards = new()
     {
@@ -63,10 +62,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
         var assigned = await users.AddToRoleAsync(user, role);
         if (!assigned.Succeeded) return Failure("تعذّر إسناد دور الحساب.");
         await transaction.CommitAsync();
-        TempData[PasswordRecoveryMail.PendingConfirmationKey]=user.Id;
-        TempData[PasswordRecoveryMail.ConfirmationDeliveryErrorKey]=
-            !await mail.SendAccountLinkAsync(HttpContext,user,confirmation:true,HttpContext.RequestAborted);
-        return Json(new { ok = true, url = "/account/email-confirmation-requested" });
+        return Json(new { ok = true, url = "/master-login/login.html" });
     }
 
     [Authorize, HttpPost("password"), ValidateAntiForgeryToken]

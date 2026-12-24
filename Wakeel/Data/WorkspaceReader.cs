@@ -17,7 +17,7 @@ public sealed class WorkspaceReader(ApplicationDbContext db, Wakeel.Services.Pay
     public async Task<object> LandingAsync(){
         var visible=db.Requests.AsNoTracking().Where(r=>r.Visibility=="Visible" && r.DeletedAt==null);
         var ratings=await db.Reviews.AsNoTracking().Where(v=>v.Visibility=="Visible" && v.Request.Visibility=="Visible" && v.Request.Status=="Completed" && v.Request.DeletedAt==null)
-            .OrderByDescending(v=>v.CreatedAt).Take(4).Select(v=>new{request=v.RequestId.ToString(),v.RequestId,rating=v.Rating,title=v.Title,comment=v.Comment,date=v.CreatedAt,visibility="visible"}).ToListAsync();
+            .OrderByDescending(v=>v.CreatedAt).Take(4).Select(v=>new{request=v.RequestId.ToString(),v.RequestId,authorName=db.Users.Where(u=>u.Id==v.Request.ClientUserId).Select(u=>u.FullName).FirstOrDefault(),rating=v.Rating,title=v.Title,comment=v.Comment,date=v.CreatedAt,visibility="visible"}).ToListAsync();
         var ids=ratings.Select(v=>v.RequestId).ToArray();
         var requests=await visible.Where(r=>r.Status=="Published").OrderByDescending(r=>r.UpdatedAt).Take(4).Concat(visible.Where(r=>ids.Contains(r.Id)))
             .Select(r=>new {id=r.Id.ToString(),title=r.Title,type=Code(r.ServiceType),status=r.Status.ToLower(),city=r.ProvinceId,date=r.CreatedAt,updatedAt=r.UpdatedAt,visibility="visible",displayNumber=r.RequestNumber}).ToListAsync();
@@ -116,7 +116,8 @@ public sealed class WorkspaceReader(ApplicationDbContext db, Wakeel.Services.Pay
                     deliveryReply=reply?.Reason,deliveryDecision=decision==null?null:new {decision.Reason,decision.AfterJson},
                     deliveredAt=deliveryVisible?r.DeliveredAt:null,deliveryNote=deliveryVisible?r.DeliveryNote:null,proofId=deliveryVisible?r.DeliveryProofId?.ToString():null,deliveryObjection=deliveryVisible?r.DeliveryObjection:null,description=r.Description, city=r.ProvinceId, ministryId=r.Department?.MinistryId,ministry=r.Department?.Ministry.Name,
                     departmentId=r.DepartmentId, department=r.Department?.Name,serviceId=r.CatalogueServiceId??"other",category=r.Department?.Ministry.Name??r.ServiceType,
-                    priority=Code(r.Priority),budget=r.Budget??0,targetDays=r.TargetDays,deadline=r.Deadline,date=r.CreatedAt,updatedAt=r.UpdatedAt,
+                    priority=Code(r.Priority),budget=r.Budget??0,targetDays=r.TargetDays,deadline=r.Deadline,
+                    durationFromCreationDays=RequestDeadline.DurationDays(r),date=r.CreatedAt,updatedAt=r.UpdatedAt,
                     status=Code(r.Status),visibility=Code(r.Visibility),stage=r.ExecutionStage,selected=offers.FirstOrDefault(o=>o.RequestId==r.Id && o.Status=="Accepted")?.Id.ToString(),
                     payment=payments.OrderBy(p=>p.Id).LastOrDefault(p=>p.RequestId==r.Id && (p.Status!="Cancelled" || cancelledBeforePayment))?.Id.ToString(),applicationUrl=r.ApplicationUrl,
                     sessionAt=offers.FirstOrDefault(o=>o.RequestId==r.Id && o.Status=="Accepted")?.SessionAt is DateTime sessionUtc ? new DateTimeOffset(DateTime.SpecifyKind(sessionUtc, DateTimeKind.Utc)) : (DateTimeOffset?)null, durationMinutes=r.DurationMinutes,

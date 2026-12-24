@@ -1,0 +1,71 @@
+/* The client account menu replaces the workspace sidebar. */
+.wk-client-account .app-shell { display:block !important; grid-template-columns:minmax(0,1fr) !important; width:100%; margin:0; }
+.wk-client-account .main-column { width:100%; min-width:0; }
+.wk-client-account main.dashboard { width:min(100%,1450px); max-width:1450px; margin-inline:auto; padding-inline:clamp(20px,3vw,44px); }
+.wk-client-account .wk-sidebar-toggle { display:none !important; }
+.wk-client-account #shared-navbar .nav-logout { display:none !important; }
+.wk-client-account #shared-navbar .nav-actions { gap:14px; }
+#sidebar.wk-client-dropdown {
+  position:fixed; inset:auto; margin:0; width:min(240px,calc(100vw - 24px)); height:auto; min-height:0;
+  max-height:calc(100dvh - 110px); overflow-y:auto; padding:12px; border:1px solid #dce7f3;
+  border-radius:20px; background:#fff; color:#163a5f; box-shadow:0 18px 60px #102c4933;
+}
+#sidebar.wk-client-dropdown:not(:popover-open) { display:none; }
+#sidebar.wk-client-dropdown:popover-open { display:block; }
+#sidebar.wk-client-dropdown::backdrop { background:transparent; }
+.wk-client-menu-identity { display:none; }
+.wk-client-menu-identity strong { font-size:16px; }
+.wk-client-menu-identity span { color:#8293aa; font-size:12px; text-align:start; overflow-wrap:anywhere; }
+#sidebar.wk-client-dropdown .wk-sidebar-links { display:block; }
+#sidebar.wk-client-dropdown .wk-nav-group { margin:0 0 7px; }
+#sidebar.wk-client-dropdown .wk-nav-group h2 { display:none; }
+#sidebar.wk-client-dropdown .wk-nav-group nav { gap:3px; }
+#sidebar.wk-client-dropdown .wk-nav-item { min-height:45px; padding:11px 12px; font-size:13px; gap:12px; }
+#sidebar.wk-client-dropdown .logout { margin-top:10px; padding-top:14px; color:#df3349; }
+html[data-theme="dark"] #sidebar.wk-client-dropdown { background:#142235; color:#e6edf7; border-color:#30455f; }
+html[data-theme="dark"] #sidebar.wk-client-dropdown .wk-nav-item { color:#d5e4f4; }
+html[data-theme="dark"] #sidebar.wk-client-dropdown .wk-nav-item:is(:hover,.current) { background:#223c5a; color:#9ec4ff; }
+html[data-theme="dark"] #sidebar.wk-client-dropdown .logout { color:#ff9ea9; }
+html[data-theme="dark"] .wk-client-menu-identity { border-color:#30455f; }
+@media(max-width:960px){
+  .wk-client-account #shared-navbar .nav-actions { display:flex !important; }
+  .wk-client-account #shared-navbar .nav-actions > :not(.nav-user) { display:none !important; }
+  .wk-client-account #shared-navbar .nav-actions .nav-user { display:grid !important; }
+}
+@media(max-width:600px){.wk-client-account main.dashboard{padding-inline:16px;}}
+
+/* Internal client navigation stays opaque for readable controls. */
+html body.wk-client-account #shared-navbar .site-header .nav-shell {
+  background:#123454 !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html body.wk-client-account #shared-navbar .nav-shell :is(.brand-word,.brand-ar,.nav-links a,.nav-icon) { color:#f1f6ff; }
+html body.wk-client-account #shared-navbar .nav-shell .nav-actions > button { color:#e4efff; }
+html body.wk-client-account #shared-navbar .nav-shell :is(#clientNotificationBell,#wakeelChatButton,.brand strong) { color:#e4efff !important; }
+
+/* Compact account pill, retaining the existing menu trigger. */
+html body.wk-client-account #shared-navbar .nav-user.profile-orb {
+  display:flex !important; align-items:center; justify-content:center; gap:9px;
+  width:auto; min-width:0; height:42px; padding:8px 14px !important;
+  border-radius:999px !important; border:1px solid #6f9bd0;
+  background:#1c426b !important; color:#e5efff !important; box-shadow:none;
+  isolation:auto; transform:none;
+}
+html body.wk-client-account #shared-navbar .profile-orb .profile-monogram { display:none; }
+html body.wk-client-account #shared-navbar .profile-orb .profile-name {
+  position:static !important; width:auto; height:auto; margin:0; padding:0;
+  overflow:hidden; clip:auto; white-space:nowrap; max-width:150px;
+  text-overflow:ellipsis; font-size:14px; font-weight:700; line-height:1.4;
+}
+html body.wk-client-account #shared-navbar .profile-orb::before {
+  content:""; position:static; width:18px; height:18px; flex:0 0 18px;
+  border:0; border-radius:0; transform:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5efff' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M3 21v-2a9 9 0 0 1 18 0v2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html body.wk-client-account #shared-navbar .profile-orb::after {
+  content:""; position:static; width:7px; height:7px; flex:0 0 7px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; border-radius:0;
+  background:none; transform:rotate(45deg); margin-top:-4px; z-index:auto;
+}
+html body.wk-client-account #shared-navbar .profile-orb[aria-expanded="true"]::after { transform:rotate(225deg); margin-top:4px; }

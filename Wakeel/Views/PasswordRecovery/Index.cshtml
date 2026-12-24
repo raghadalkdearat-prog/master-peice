@@ -155,7 +155,13 @@
             }
             @if (!Model.MobileLink && !(Model.Done && Model.Reset))
             {
-                <div class="recovery-footer"><a href="/master-login/login.html">العودة إلى تسجيل الدخول <span aria-hidden="true">←</span></a></div>
+                <div class="recovery-footer">
+                    @if (!Model.EmailConfirmation && !Model.Reset && !Model.Done)
+                    {
+                        <a href="/account/send-confirmation">إعادة إرسال رابط تأكيد البريد</a>
+                    }
+                    <a href="/master-login/login.html">العودة إلى تسجيل الدخول <span aria-hidden="true">←</span></a>
+                </div>
             }
         </section>
     </main>

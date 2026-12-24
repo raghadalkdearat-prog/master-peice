@@ -1,3 +1,30 @@
+.wk-appearance-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 4px;
+  border: 1px solid #d6e1ec;
+  border-radius: 999px;
+  background: #f5f8fc;
+}
+.wk-theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #526b85;
+  cursor: pointer;
+}
+.wk-theme-toggle:hover { background: #e8eff7; color: #1450d5; }
+.wk-theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wk-theme-toggle:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 .wk-language {
   position: relative;
   flex: 0 0 auto;
@@ -8,11 +35,11 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  min-block-size: 40px;
-  padding: 0 11px;
-  border: 1px solid #cbd8e7;
+  min-block-size: 34px;
+  padding: 0 8px;
+  border: 0;
   border-radius: 999px;
-  background: white;
+  background: transparent;
   cursor: pointer;
   white-space: nowrap;
   list-style: none;
@@ -41,13 +68,14 @@
   border: 0;
   border-radius: 6px;
   background: white;
-  color: inherit;
+  color: #163a5f;
   font: inherit;
   cursor: pointer;
 }
 .wk-language-options button:is(:hover,[aria-pressed="true"]) { background: #edf3ff; color: #1450d5; }
 .wk-language :is(summary,button):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 .mobile-navigation-panel > .wk-language { padding: 6px 12px; }
+.mobile-navigation-panel > .wk-appearance-controls { margin: 6px 12px; justify-content: center; width: fit-content; }
 .mobile-navigation-panel .wk-language-options { position: static; box-shadow: none; margin-block-start: 6px; }
 .wk-language-status {
   position: fixed;
@@ -62,7 +90,7 @@
   font-size: 13px;
 }
 .wk-language-status:empty, html[lang="ar"] .wk-language-status { display: none; }
-.wk-language-fallback { display: flex; justify-content: end; padding: 10px 16px 0; }
+.wk-appearance-fallback { display: flex; justify-content: end; padding: 10px 16px 0; }
 html[dir="ltr"] :is(.app-shell,.login-page,.checkout-shell,.cliq-sheet) { text-align: start; }
 html[dir="ltr"] .app-shell :is(th,td) { text-align: start; }
 html[dir="ltr"] .mobile-navigation-panel { left: auto; right: 0; }

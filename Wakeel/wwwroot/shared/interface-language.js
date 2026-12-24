@@ -2,15 +2,15 @@
   "use strict";
   const root = document.documentElement;
   const storageKey = "wakeel.interfaceLanguage";
+  const themeStorageKey = "wakeel.interfaceTheme";
   const arabic = /[\u0621-\u064a]/;
-  const ignored = "script,style,textarea,code,pre,svg,[contenteditable],[translate=no],.wk-language";
+  const ignored = "script,style,code,pre,svg,[contenteditable],[translate=no],.wk-language";
   const brandMarks = ".brand,.brand-word,.brand-name,.checkout-brand,.wk-side-brand";
   const attributes = ["aria-label", "placeholder", "title", "alt"];
   const textRecords = new WeakMap();
   const attributeRecords = new WeakMap();
-  const translated = new Map();
-  const attempted = new Set();
   const dictionary = new Map(Object.entries({
+    "التحديثات": "Updates",
     "وكيل": "Wakeel", "الرئيسية": "Home", "الخدمات": "Services", "كيف يعمل؟": "How it works",
     "كيف يعمل وكيل؟": "How Wakeel works", "للوكلاء": "For agents", "الأسئلة الشائعة": "FAQ",
     "تسجيل الدخول": "Sign in", "تسجيل الخروج": "Sign out", "التسجيل": "Sign up",
@@ -84,13 +84,27 @@
   for (const [phrase, english] of window.WakeelWorkspaceEnglish ?? [])
     if (!dictionary.has(phrase)) dictionary.set(phrase, english);
   let choice = "ar";
+  let theme = "light";
   let pending = false;
-  let busy = false;
-  let generation = 0;
-  let failed = false;
-  let status;
 
   try { choice = localStorage.getItem(storageKey) === "en" ? "en" : "ar"; } catch {}
+  try { theme = localStorage.getItem(themeStorageKey) === "dark" ? "dark" : "light"; } catch {}
+  function applyTheme() {
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }
+  function updateThemeButton(button) {
+    const dark = theme === "dark";
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", choice === "en"
+      ? (dark ? "Switch to light mode" : "Switch to dark mode")
+      : (dark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"));
+    button.setAttribute("title", button.getAttribute("aria-label"));
+    button.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.8 8.8 0 1 0 20.2 15.4Z"/></svg>';
+  }
+  applyTheme();
   function applyDirection() {
     root.lang = choice;
     root.dir = choice === "en" ? "ltr" : "rtl";
@@ -102,8 +116,66 @@
   }
 
   function fixedEnglish(phrase) {
+    phrase = phrase.replace(/\s+/gu, " ");
+    if (phrase === "وكيل | Wakeel — معاملتك أسهل") return "Wakeel — Manage requests with ease";
     const exact = dictionary.get(phrase);
     if (exact) return exact;
+    const breadcrumb = phrase.split(" / ");
+    if (["مساحة الإدارة", "مساحة الوكيل"].includes(breadcrumb[0]) && breadcrumb.every(part => dictionary.has(part)))
+      return breadcrumb.map(part => dictionary.get(part)).join(" / ");
+    const workspaceTitle = phrase.match(/^(.+) \| (مساحة الإدارة|مساحة الوكيل) — وكيل$/u);
+    if (workspaceTitle)
+      return (dictionary.get(workspaceTitle[1]) ?? workspaceTitle[1]) + " | " + dictionary.get(workspaceTitle[2]) + " — Wakeel";
+    const greeting = phrase.match(/^مرحبًا( بعودتك)?، (.+)$/u);
+    if (greeting) return (greeting[1] ? "Welcome back, " : "Welcome, ") + greeting[2];
+    const profile = phrase.match(/^(ملف |الملف الشخصي — )(.+)$/u);
+    if (profile) return (profile[1] === "ملف " ? "Profile: " : "Profile — ") + profile[2];
+    const recordCount = phrase.match(/^(\d+) سجلات · فتح الصفحة$/u);
+    if (recordCount) return recordCount[1] + (recordCount[1] === "1" ? " record" : " records") + " · Open page";
+    const numberText = phrase.replace(/[٠-٩۰-۹]/gu, digit => String(digit.charCodeAt(0) % 16))
+      .replace(/[\u061c\u200e\u200f]/gu, "").replace(/٬/gu, ",").replace(/٫/gu, ".");
+    const countLabels = {
+      "معاملات": ["request", "requests"], "معاملات مطروحة": ["published request", "published requests"],
+      "عمليات": ["transaction", "transactions"], "إشعارات": ["notification", "notifications"],
+      "تقييمات": ["review", "reviews"], "تذكرة": ["ticket", "tickets"], "تذاكر": ["ticket", "tickets"],
+      "صور مرفقة": ["attached photo", "attached photos"], "عروض": ["offer", "offers"], "غير مقروءة": ["unread", "unread"],
+      "طلبات": ["request", "requests"], "نجوم": ["star", "stars"]
+    };
+    const rangeCount = numberText.match(/^عرض (\d+) من (?:أصل )?(\d+) (.+)$/u);
+    if (rangeCount && Object.hasOwn(countLabels, rangeCount[3]))
+      return "Showing " + rangeCount[1] + " of " + rangeCount[2] + " " + countLabels[rangeCount[3]][Number(rangeCount[2]) === 1 ? 0 : 1];
+    const count = numberText.match(/^(\d+)(?:\s*\/\s*(\d+))? (.+)$/u);
+    if (count && Object.hasOwn(countLabels, count[3]))
+      return count[1] + (count[2] ? " / " + count[2] : "") + " " + countLabels[count[3]][Number(count[2] ?? count[1]) === 1 ? 0 : 1];
+    const link = phrase.match(/^(.+) ←$/u);
+    if (link && dictionary.has(link[1])) return dictionary.get(link[1]) + " →";
+    const wallet = numberText.match(/^الرصيد ([\d.,]+) د\.أ · الاستفسارات المجانية المتبقية (\d+)$/u);
+    if (wallet) return "Balance: " + wallet[1] + " JOD · Free inquiries remaining: " + wallet[2];
+    const budget = phrase.match(/^الميزانية (.+)$/u);
+    if (budget) return "Budget: " + (fixedEnglish(budget[1]) ?? budget[1]);
+    const jordanDate = numberText.match(/^(خلال )?(\d{1,2}\/\d{1,2}\/\d{4})،\s*(\d{1,2}:\d{2})\s*([صم]) — بتوقيت الأردن$/u);
+    if (jordanDate) return (jordanDate[1] ? "On " : "") + jordanDate[2] + ", " + jordanDate[3] + (jordanDate[4] === "ص" ? " AM" : " PM") + " — Jordan time";
+    const time = numberText.match(/^(\d{1,2}:\d{2})\s*([صم])$/u);
+    if (time) return time[1] + (time[2] === "ص" ? " AM" : " PM");
+    const photo = numberText.match(/^(?:(.+) — )?(صورة السيارة|صورة) (\d+)$/u);
+    if (photo) return (photo[1] ? (fixedEnglish(photo[1]) ?? photo[1]) + " — " : "") + (photo[2] === "صورة السيارة" ? "Car photo " : "Photo ") + photo[3];
+    const measurement = numberText.match(/^([\d.,]+)\s*(كم|م²)$/u);
+    if (measurement) return measurement[1] + (measurement[2] === "كم" ? " km" : " m²");
+    const items = phrase.split(" · ");
+    if (items.length > 1) {
+      const translated = items.map(item => fixedEnglish(item) ?? item);
+      if (translated.some((item, index) => item !== items[index])) return translated.join(" · ");
+    }
+    const location = phrase.split(" — ");
+    if (location.length === 2 && location.every(part => dictionary.has(part)))
+      return location.map(part => dictionary.get(part)).join(" — ");
+    const labeledValue = phrase.match(/^([^:]+:) (.+)$/u);
+    if (labeledValue?.[1] === "الخدمات:") {
+      const services = labeledValue[2].split("، ");
+      return "Services: " + services.map(service => dictionary.get(service) ?? service).join(", ");
+    }
+    if (labeledValue && dictionary.has(labeledValue[1]))
+      return dictionary.get(labeledValue[1]) + " " + (fixedEnglish(labeledValue[2]) ?? labeledValue[2]);
     const titleParts = phrase.split(" | ");
     if (titleParts.length === 2 && dictionary.has(titleParts[0]) && titleParts[1] === "وكيل")
       return dictionary.get(titleParts[0]) + " | Wakeel";
@@ -113,14 +185,21 @@
       const unit = /دقيق/.test(duration[2]) ? "minute" : "day";
       return number + " " + unit + (Number(number) === 1 ? "" : "s") + (duration[3] ? " (estimated)" : "");
     }
-    if (/^[\d٠-٩۰-۹.,٬٫\s]+د\.أ\.?$/u.test(phrase))
-      return phrase.replace(/د\.أ\.?$/u, "JOD");
+    if (/^[\d.,\s]+د\.أ\.?$/u.test(numberText))
+      return numberText.replace(/\s*د\.أ\.?$/u, " JOD");
+    const months = ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"];
+    const date = numberText.match(/^(?:(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)، )?(\d{1,2}) (.+) (\d{4})$/u);
+    const month = date ? months.indexOf(date[3]) : -1;
+    if (month !== -1) {
+      const options = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
+      if (date[1]) options.weekday = "long";
+      return new Intl.DateTimeFormat("en-GB", options).format(Date.UTC(Number(date[4]), month, Number(date[2])));
+    }
     return null;
   }
 
   function scanDocument() {
-    const unknown = new Map();
-    function process(element, current, record, write, save) {
+    function process(current, record, write, save) {
       const original = originalValue(record, current);
       if (choice === "ar") {
         if (original !== current) write(original);
@@ -128,25 +207,22 @@
       }
       const phrase = original.trim();
       if (!arabic.test(phrase)) return;
-      const result = fixedEnglish(phrase) ?? translated.get(phrase);
+      const result = fixedEnglish(phrase);
       if (result) {
         const start = original.indexOf(phrase);
         const value = original.slice(0, start) + result + original.slice(start + phrase.length);
         if (value !== current) write(value);
         save({ original, result: value });
-      } else if (!attempted.has(phrase) && phrase.length <= 480) {
-        const visible = element.getClientRects().length > 0;
-        unknown.set(phrase, visible || unknown.get(phrase) || false);
       }
     }
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const el = node.parentElement;
-      if (!el || el.closest(ignored) || el.closest(brandMarks)) continue;
+      if (!el || el.closest(ignored) || el.closest("textarea") || el.closest(brandMarks)) continue;
       // Option text may be the submitted value if the markup omitted a value attribute.
       if (el.tagName === "OPTION" && !el.hasAttribute("value") && arabic.test(node.data))
         el.value = el.value;
-      process(el, node.data, textRecords.get(node), value => { node.data = value; }, record => textRecords.set(node, record));
+      process(node.data, textRecords.get(node), value => { node.data = value; }, record => textRecords.set(node, record));
     }
     for (const el of document.querySelectorAll(attributes.map(name => "[" + name + "]").join(","))) {
       if (el.closest(ignored)) continue;
@@ -154,11 +230,10 @@
       for (const name of attributes) {
         const current = el.getAttribute(name);
         if (current === null) continue;
-        process(el, current, records.get(name), value => el.setAttribute(name, value), record => records.set(name, record));
+        process(current, records.get(name), value => el.setAttribute(name, value), record => records.set(name, record));
       }
       if (records.size) attributeRecords.set(el, records);
     }
-    return [...unknown].sort((first, second) => Number(second[1]) - Number(first[1])).map(([phrase]) => phrase);
   }
 
   function schedule() {
@@ -167,50 +242,24 @@
     requestAnimationFrame(() => {
       pending = false;
       mountSwitcher();
-      const phrases = scanDocument();
-      if (choice === "en" && phrases.length && !busy && !failed && !document.querySelector(".recovery-mobile-link"))
-        void translateBatch(phrases.slice(0, 16));
+      scanDocument();
     });
-  }
-
-  async function translateBatch(phrases) {
-    busy = true;
-    const version = generation;
-    status.textContent = "Translating page…";
-    try {
-      const response = await fetch("/interface/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Wakeel-Interface": "English" },
-        body: JSON.stringify(phrases),
-        signal: AbortSignal.timeout(70000)
-      });
-      if (!response.ok) throw new Error("Translation unavailable");
-      const values = await response.json();
-      if (values.length !== phrases.length) throw new Error("Incomplete translation");
-      phrases.forEach((phrase, index) => {
-        attempted.add(phrase);
-        if (typeof values[index] === "string" && values[index].trim()) translated.set(phrase, values[index]);
-      });
-      if (version === generation) status.textContent = values.some(value => value === null) ? "Some text remains in Arabic." : "";
-    } catch {
-      if (version === generation) {
-        failed = true;
-        status.textContent = "Translation is temporarily unavailable for some text.";
-      }
-    } finally {
-      busy = false;
-      schedule();
-    }
   }
 
   function setLanguage(language) {
     choice = language;
-    generation++;
-    failed = false;
     try { localStorage.setItem(storageKey, language); } catch {}
     applyDirection();
     for (const menu of document.querySelectorAll(".wk-language")) updateSwitcher(menu);
-    schedule();
+    for (const button of document.querySelectorAll(".wk-theme-toggle")) updateThemeButton(button);
+    scanDocument();
+  }
+
+  function setTheme(nextTheme) {
+    theme = nextTheme === "dark" ? "dark" : "light";
+    try { localStorage.setItem(themeStorageKey, theme); } catch {}
+    applyTheme();
+    for (const button of document.querySelectorAll(".wk-theme-toggle")) updateThemeButton(button);
   }
 
   function updateSwitcher(menu) {
@@ -222,13 +271,30 @@
   }
 
   function mountSwitcher() {
+    if (!document.body.classList.contains('wk-cinematic')) {
+      document.querySelectorAll('.wk-appearance-controls').forEach(control => control.remove());
+      return;
+    }
     const nav = document.querySelector("#shared-navbar .nav-actions, body > header .nav-actions, header .nav-actions");
     const mobile = document.querySelector(".mobile-navigation-panel");
     const header = document.querySelector(".page-header,.checkout-nav,.checkout-header, main.cliq-sheet");
-    const mounts = [nav, mobile];
-    if (!nav && !mobile) mounts.push(header || document.body);
-    for (const host of new Set(mounts.filter(Boolean))) {
-      if (host.querySelector(":scope > .wk-language")) continue;
+    const mounts = new Set([nav, mobile].filter(Boolean));
+    if (!mounts.size) mounts.add(header || document.body);
+
+    // Workspace navigation is loaded asynchronously and replaces the temporary host.
+    for (const controls of document.querySelectorAll(".wk-appearance-controls")) {
+      if (!mounts.has(controls.parentElement)) controls.remove();
+    }
+    for (const host of mounts) {
+      if (host.querySelector(":scope > .wk-appearance-controls")) continue;
+      const controls = document.createElement("div");
+      controls.className = "wk-appearance-controls";
+      controls.setAttribute("translate", "no");
+      const themeButton = document.createElement("button");
+      themeButton.type = "button";
+      themeButton.className = "wk-theme-toggle";
+      themeButton.addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
+      updateThemeButton(themeButton);
       const menu = document.createElement("details");
       menu.className = "wk-language";
       menu.setAttribute("translate", "no");
@@ -249,19 +315,19 @@
         }
       });
       updateSwitcher(menu);
+      controls.append(themeButton, menu);
       if (host === document.body) {
-        menu.classList.add("wk-language-fallback");
-        document.body.prepend(menu);
-      } else host.append(menu);
+        controls.classList.add("wk-appearance-fallback");
+        document.body.prepend(controls);
+      } else host.append(controls);
     }
   }
 
   function init() {
-    status = document.createElement("span");
-    status.className = "wk-language-status";
-    status.setAttribute("role", "status");
-    status.setAttribute("translate", "no");
-    document.body.append(status);
+    window.addEventListener('storage', event => {
+      if (event.key === storageKey) setLanguage(event.newValue === 'en' ? 'en' : 'ar');
+      if (event.key === themeStorageKey) setTheme(event.newValue === 'dark' ? 'dark' : 'light');
+    });
     document.addEventListener("click", event => {
       document.querySelectorAll(".wk-language[open]").forEach(menu => {
         if (!menu.contains(event.target)) menu.open = false;
@@ -270,8 +336,8 @@
     new MutationObserver(schedule).observe(document.body, {
       subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes
     });
-    // Keep the canonical Arabic strings in the page so switching language never resets forms.
-    schedule();
+    mountSwitcher();
+    scanDocument();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();

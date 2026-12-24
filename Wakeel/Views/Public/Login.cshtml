@@ -1,5 +1,9 @@
 @removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@{ Layout = null; }
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider AuthenticationSchemes
+@{
+    Layout = null;
+    var googleEnabled = await AuthenticationSchemes.GetSchemeAsync("Google") != null;
+}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,7 +17,7 @@
   
   
   
-  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="login.css?v=google-pill">
 <script src="../shared/account-schema.js" defer></script><script src="../shared/service-catalog.js" defer></script><script src="../shared/wakeel-data.js" defer></script>
 <script src="../shared/daleel-ui.js" defer></script>
 <script src="../shared/car-ui.js" defer></script>
@@ -57,7 +61,7 @@
           <div class="visual-glow" aria-hidden="true"></div>
           <iframe
             class="login-lottie-frame"
-            src="https://lottie.host/embed/9f1748cf-c0db-4e84-b1a2-693c0884e627/1tC9XekUi0.lottie"
+            src="/master-login/auth-illustration.html"
             title="أنيميشن وكيل"
             loading="lazy"
             scrolling="no"
@@ -116,9 +120,22 @@
             </button>
           </form>
 
-          <div class="register-link">
-            <a href="/account/send-confirmation">تأكيد البريد الإلكتروني</a>
-          </div>
+          <div class="login-google-divider"><span>أو</span></div>
+          <form class="login-google-form" method="post" action="/account/google">
+            @Html.AntiForgeryToken()
+            <button class="login-google-btn" type="submit" disabled="@(!googleEnabled)">
+              <img src="/master-login/google-g.png" width="22" height="22" alt="">
+              <span>المتابعة باستخدام Google</span>
+            </button>
+          </form>
+          @if (TempData["GoogleLoginError"] is string googleError)
+          {
+            <p class="login-error" role="alert">@googleError</p>
+          }
+          else if (!googleEnabled)
+          {
+            <p class="login-google-note">تسجيل الدخول باستخدام Google غير متاح حاليًا.</p>
+          }
           <div class="register-link">
             <span>جديد في وكيل؟</span>
             <a href="../master-register/register.html">أنشئ حسابك الآن

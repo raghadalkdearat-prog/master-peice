@@ -60,13 +60,17 @@ body.wakeel-workflow [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.wf-contact,.wf-button{transition:none!important;transform:none!important}}
 
 .offer-confirmation{color:var(--color-ink,#163a5f);font:inherit}
-.offer-confirmation dl{display:grid;gap:0;margin:0;border:1px solid var(--color-border,#e1e8f1);border-radius:12px;overflow:hidden}
+.offer-confirmation dl{display:grid;gap:0;margin:0}
 .offer-confirmation dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 14px}
-.offer-confirmation dl div+div{border-top:1px solid var(--color-border,#e1e8f1)}
 .offer-confirmation dd{margin:0;text-align:end;font-weight:600}
-.offer-confirmation dl div:last-child{background:#eff5fd;font-weight:700}
+.offer-confirmation dl div:last-child{background:#eff5fd;border-radius:10px;font-weight:700}
 .offer-confirmation p{margin:14px 0;color:inherit}
 .offer-confirmation .wf-row{display:flex;gap:10px;flex-wrap:wrap}
+dialog#wfDialog.navbar-conversation:not(:modal){
+ position:fixed;inset:105px auto auto 16px;z-index:1001;margin:0;
+ max-height:calc(100dvh - 121px);overflow:auto;box-shadow:0 16px 50px #102c4938;
+}
+html[dir="ltr"] dialog#wfDialog.navbar-conversation:not(:modal){inset-inline-start:auto;inset-inline-end:16px}
 #objectionForm textarea{box-sizing:border-box;min-height:112px;font:inherit;font-weight:400}
 #objectionForm .wf-button{justify-self:start}
 .agent-app .agent-columns.cancelled-detail-layout,.request-page .detail-grid.cancelled-detail-layout,.detail-grid.cancelled-detail-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:22px;align-items:start}

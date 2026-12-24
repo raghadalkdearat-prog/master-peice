@@ -16,7 +16,7 @@
 <script src="../../shared/chrome-contact.js" defer></script>
 <script src="../../shared/payment-provider.js" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="my-requests.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
+<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js?v=2" defer></script><script src="my-requests.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
 
 
 
@@ -24,9 +24,9 @@
 
 <link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=2"></script>
 
-<script src="../../shared/communication-ui.js" defer></script>
+<script src="../../shared/communication-ui.js?v=5" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
 
@@ -78,6 +78,6 @@
 </svg>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
 <div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / معاملاتي</div><h1 id="pageTitle">معاملاتي</h1><p>عروضك والمعاملات المسندة إليك، مع متابعة واضحة لكل حالة.</p></div></div><p id="storageError" class="error-box" role="alert" hidden></p>
-<section class="metrics" id="metrics" aria-label="ملخص معاملاتي"></section><section class="panel"><div class="panel-heading"><div><h2>جميع معاملاتي وعروضي</h2><p>تابع العروض التي قدمتها والمعاملات المسندة إليك.</p></div><span class="count-pill" id="resultCount"></span></div><div class="tabs" id="tabs" aria-label="حالة المعاملة"><button class="active" type="button" data-status="all" aria-pressed="true">الكل</button><button type="button" data-status="awaiting-payment" aria-pressed="false">بانتظار دفع العميل</button><button type="button" data-status="pending" aria-pressed="false">بانتظار القبول</button><button type="button" data-status="active" aria-pressed="false">قيد التنفيذ</button><button type="button" data-status="completed" aria-pressed="false">مكتملة</button><button type="button" data-status="rejected" aria-pressed="false">غير مقبولة</button><button type="button" data-status="withdrawn" aria-pressed="false">مسحوبة</button></div><div class="filters"><label>الخدمة<select id="category"><option value="all">كل الفئات</option></select></label><label>المحافظة<select id="provinceFilter" aria-label="المحافظة"></select></label><label>البحث<input id="search" type="search" placeholder="ابحث عن معاملة"></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="requestsTable"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+<section class="metrics" id="metrics" aria-label="ملخص معاملاتي"></section><section class="panel"><div class="panel-heading"><div><h2>جميع معاملاتي وعروضي</h2><p>تابع العروض التي قدمتها والمعاملات المسندة إليك.</p></div><span class="count-pill" id="resultCount"></span></div><div class="tabs" id="tabs" aria-label="حالة المعاملة"><button class="active" type="button" data-status="all" aria-pressed="true">الكل</button><button type="button" data-status="awaiting-payment" aria-pressed="false">بانتظار دفع العميل</button><button type="button" data-status="pending" aria-pressed="false">بانتظار القبول</button><button type="button" data-status="active" aria-pressed="false">قيد التنفيذ</button><button type="button" data-status="completed" aria-pressed="false">مكتملة</button><button type="button" data-status="rejected" aria-pressed="false">غير مقبولة</button><button type="button" data-status="withdrawn" aria-pressed="false">مسحوبة</button></div><div class="filters"><label>الخدمة<select id="category"><option value="all">كل الفئات</option></select></label><label>المحافظة<select id="provinceFilter" aria-label="المحافظة"></select></label><label>البحث<input id="search" type="search" placeholder="ابحث عن معاملة"></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="requestsTable"></div></section><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog></body></html>
 

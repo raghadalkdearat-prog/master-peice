@@ -36,7 +36,7 @@ const badgeStyle=document.createElement('style');badgeStyle.textContent='.admin-
 function syncIdentity(){notificationBadge();const a=D.actor;document.querySelectorAll("#shared-navbar .nav-user span").forEach(el=>el.textContent=a.name);$("actorRole").textContent=D.state.roles.find(r=>r.id===a.role)?.name||"حساب إدارة";}
 async function loadShared(){
 const mapping={"master-profile-settings/profile.html":href("settings"),"master-client-dash/client-dash.html":href("dashboard"),"master-my-requests/my-requests.html":href("requests"),"master-creat-request/creat-request.html":href("users")};
-await Promise.all([["shared-navbar","nav.html"],["shared-footer","footer.html"]].map(async([id,file])=>{
+await Promise.all([["shared-navbar","nav.html"]].map(async([id,file])=>{
 try{const r=await fetch("../../Master-Client-Cycle/shared/"+file);if(!r.ok)throw new Error("Shared unavailable");const template=document.createElement("template");template.innerHTML=await r.text();template.content.querySelectorAll("a[href]").forEach(a=>{const link=a.getAttribute("href");for(const [tail,value]of Object.entries(mapping))if(link.endsWith(tail)){a.href=value;if(tail.startsWith("master-my-requests"))a.textContent="إدارة المعاملات";if(tail.startsWith("master-creat-request"))a.textContent="إدارة المستخدمين";}});$(id).replaceChildren(template.content);}
 catch{$(id).innerHTML='<p class="error-box">تعذر تحميل '+(file==="nav.html"?"شريط التنقل":"التذييل")+'. شغّل الصفحة عبر Live Server.</p>';}
 }));

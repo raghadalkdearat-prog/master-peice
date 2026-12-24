@@ -1,0 +1,37 @@
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var accountDashboard = ViewData["AccountDashboard"] as string;
+    var about = ViewData["PublicPage"] as string == "About";
+    var contact = ViewData["PublicPage"] as string == "Contact";
+    var home = about || contact ? "/master-landing-page/landing.html" : "";
+}
+<!-- NAVBAR -->
+<header class="site-header" id="top">
+<nav aria-label="القائمة الرئيسية" class="nav-shell container">
+<a aria-label="وكيل — الصفحة الرئيسية" class="brand" href="@(home + "#top")">
+<img alt="" height="48" src="/master-landing-page/assets/wakeel-mark.png" width="38"/>
+<span class="brand-word"><strong>وكيل</strong><span class="brand-divider">|</span><b lang="en">WAKEEL</b></span>
+</a>
+<div class="nav-links">
+<a href="@(home + "#services")">الخدمات</a><a href="@(home + "#how")">كيف يعمل؟</a><a href="@(home + "#agents")">للوكلاء</a>
+<a href="/about" class="@(about ? "active" : null)" aria-current="@(about ? "page" : null)">عن وكيل</a>
+<a href="/contact" class="@(contact ? "active" : null)" aria-current="@(contact ? "page" : null)">تواصل معنا</a>
+</div>
+<div class="nav-actions">
+@if (accountDashboard is not null) {
+<a class="btn btn-primary btn-sm" href="@accountDashboard">لوحة التحكم</a>
+} else {
+<a class="btn btn-outline btn-sm" href="../master-login/login.html">تسجيل الدخول</a>
+<a class="btn btn-primary btn-sm" href="../master-register/register.html"><svg class="icon"><use href="#i-plus"></use></svg>التسجيل</a>
+}
+</div>
+<details class="mobile-navigation"><summary aria-label="فتح القائمة"><svg class="icon"><use href="#i-menu"></use></svg></summary>
+<div class="mobile-navigation-panel"><a href="@(home + "#services")">الخدمات</a><a href="@(home + "#how")">كيف يعمل؟</a><a href="@(home + "#ai")">المساعد الذكي</a><a href="@(home + "#agents")">للوكلاء</a>
+<a href="/about" class="@(about ? "active" : null)" aria-current="@(about ? "page" : null)">عن وكيل</a>
+<a href="/contact" class="@(contact ? "active" : null)" aria-current="@(contact ? "page" : null)">تواصل معنا</a>
+@if (accountDashboard is not null) { <a class="mobile-nav-cta" href="@accountDashboard">لوحة التحكم</a> }
+else { <a href="../master-login/login.html">تسجيل الدخول</a><a class="mobile-nav-cta" href="../master-register/register.html">التسجيل</a> }
+</div>
+</details>
+</nav>
+</header>

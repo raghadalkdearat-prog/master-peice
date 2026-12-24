@@ -328,6 +328,40 @@ svg { width: 20px; height: 20px; flex: none; }
   font: 600 11px/1 var(--font-arabic);
 }
 .social-btn:disabled { cursor: not-allowed; opacity: .67; }
+.login-google-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px 12px;
+  color: #526680;
+  font-size: 12px;
+}
+.login-google-divider::before, .login-google-divider::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid #e1e9f5;
+}
+.login-google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px;
+  border: 1px solid #cbd8e7;
+  border-radius: 999px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-google-btn img { flex: 0 0 auto; object-fit: contain; }
+.login-google-btn:hover:not(:disabled) { background: #f1f6ff; }
+.login-google-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.login-google-btn:disabled { cursor: not-allowed; opacity: .72; }
+.login-google-note { margin-block: 8px 0; text-align: center; color: #526680; font-size: 12px; }
 .register-link {
   display: flex;
   align-items: center;

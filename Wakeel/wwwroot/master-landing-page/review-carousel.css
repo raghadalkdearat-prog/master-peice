@@ -1,0 +1,117 @@
+.landing-review-carousel {
+  position: relative;
+  text-align: center;
+  padding-inline: clamp(0px, 7vw, 90px);
+  color: #133552;
+}
+
+.landing-review-slides figure {
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 30px) clamp(14px, 3vw, 38px);
+  border: 1px solid #dce7f1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px #163a5f0d;
+}
+.landing-review-quote {
+  display: block;
+  color: #087d73;
+  font-size: 2rem;
+  line-height: 1;
+}
+.landing-review-slides blockquote {
+  margin: 16px auto;
+  max-inline-size: 52ch;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.landing-review-stars { color: #a85c00; font-size: .9rem; letter-spacing: .14em; }
+.landing-review-slides figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 12px;
+  font-size: .95rem;
+}
+.landing-review-slides figcaption bdi { font-weight: 700; }
+
+.landing-review-arrow {
+  position: absolute;
+  inset-block-start: 45%;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #163a5f;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.landing-review-arrow[data-step="-1"] { inset-inline-start: 0; }
+.landing-review-arrow[data-step="1"] { inset-inline-end: 0; }
+
+.landing-review-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-block-start: 12px;
+}
+.landing-review-indicators button {
+  display: grid;
+  place-items: center;
+  min-inline-size: 32px;
+  min-block-size: 36px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.landing-review-indicators button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 6px;
+  background: #869db6;
+}
+.landing-review-indicators button[aria-pressed="true"]::before { background: #215dcc; }
+.landing-review-carousel button:focus-visible { outline: 2px solid #215dcc; outline-offset: 3px; }
+html[data-theme="dark"] .landing-review-carousel { color: #e6edf7; }
+html[data-theme="dark"] .landing-review-slides figcaption span { color: #b3c9e0; }
+html[data-theme="dark"] .landing-review-arrow { color: #8dbaff; }
+html[data-theme="dark"] .landing-review-indicators button[aria-pressed="true"]::before { background: #8dbaff; }
+html[data-theme="dark"] .landing-review-stars { color: #ffbb57; }
+
+@media (max-width: 600px) {
+  .landing-review-carousel { padding-inline: 0; }
+  .landing-review-arrow { inset-block-start: auto; inset-block-end: 0; }
+}
+
+.landing-review-arrow:dir(rtl) span { transform: scaleX(-1); }
+
+.landing-review-author-info {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.landing-review-author-info span { color: #48637b; font-size: .85rem; }
+.landing-review-person {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: #e7f0fc;
+  color: #215dcc;
+}
+.landing-review-person .icon { inline-size: 20px; block-size: 20px; }
+.landing-review-arrow:hover { background: #215dcc; }
+html[data-theme="dark"] .landing-review-slides figure { background: #162a41; border-color: #36516d; }
+html[data-theme="dark"] .landing-review-quote { color: #64d7c7; }
+html[data-theme="dark"] .landing-review-person { background: #253f5d; color: #b3c9e0; }
