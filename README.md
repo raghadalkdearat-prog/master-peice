@@ -6,7 +6,7 @@ Wakeel connects clients with service providers to manage transactions, market ca
 
 ## Project Deliverables
 
-- [Graduation Presentation](https://docs.google.com/presentation/d/1liEr1LqU0JgroPOuQAOK4K_ODoDS3ieC/edit?usp=drive_link&ouid=106012900194067854445&rtpof=true&sd=true)
+- [Graduation Presentation]([https://docs.google.com/presentation/d/1liEr1LqU0JgroPOuQAOK4K_ODoDS3ieC/edit?usp=drive_link&ouid=106012900194067854445&rtpof=true&sd=true](https://docs.google.com/presentation/d/1U8MMq-ST9W4s9QESjmZjElVz7wmRPAFR/edit?usp=sharing&ouid=106012900194067854445&rtpof=true&sd=true))
 - [Project Documentation](https://docs.google.com/document/d/1qeUQktkoH9cK5g22_a9txpdiOcEa4j5b/edit?usp=sharing&ouid=106012900194067854445&rtpof=true&sd=true)
 
 ## Requirements
