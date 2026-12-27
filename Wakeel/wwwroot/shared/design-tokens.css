@@ -5,6 +5,10 @@
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--shadow-card:0 12px 34px rgba(18,50,88,.065);
 --sidebar:var(--sidebar-size);
 --sidebar-width:var(--sidebar-size);
+--action-height:44px;--field-height:44px;
+--action-hover:#1450d5;--action-subtle:#edf3ff;--action-subtle-hover:#deebff;
+--action-danger:#a32737;--action-danger-bg:#fff0f2;--action-danger-border:#f2c6cd;
+--field-border:#cbd8e7;
 }
 html,body,button,input,select,textarea{font-family:var(--font-arabic)}
 :where(button,.button,.wf-button,.primary-action,.secondary-action){border-radius:var(--radius-sm);font-weight:var(--weight-bold);min-height:42px}
@@ -117,3 +121,99 @@ body :is(.metric-number,.stat-value,.stat-number,.pay-stat>strong,.review-stats>
 @media(max-width:760px){body :is(.metric-number,.stat-value,.stat-number,.pay-stat>strong,.review-stats>article>strong){font-size:27px!important}}
 dialog#wfDialog.conversation-dialog::backdrop{background:transparent;backdrop-filter:none}
 #wfDialog.conversation-dialog .chat-contact-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}#wfDialog.conversation-dialog .chat-person{min-width:0}#wfDialog.conversation-dialog .chat-person>div{min-width:0}#wfDialog.conversation-dialog .chat-person small{white-space:nowrap}#wfDialog.conversation-dialog .chat-contact-header .wf-row{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:150px;gap:7px}#wfDialog.conversation-dialog .chat-contact-header .wf-help{flex-basis:100%;font-size:11px;line-height:1.5;margin:0}
+
+/* Headings and labels for the account pages. Existing banners keep their typography. */
+body .app-shell :is(.page-heading,.notice-heading,.pay-heading,.profile-heading,.reviews-head,.request-heading) h1 {
+  font-size: clamp(25px,3vw,34px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+body .app-shell :is(.panel-heading,.section-heading,.rd-card-head,.pay-card-heading,.profile-card-head) h2 {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+body .app-shell :is(.panel-heading,.section-heading,.empty-state,.pay-empty,.notice-empty,.tickets-empty) p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+/* Primary, secondary and destructive actions keep a consistent size. */
+body :is(.app-shell,.login-card,.checkout-shell,dialog:not(.conversation-dialog))
+  :is(.button,.wf-button,.login-btn,.checkout-button,.pay-main-button,.profile-btn-primary,.profile-btn-ghost,.btn-next,.btn-draft,.btn-cancel):not(.icon-button) {
+  min-block-size: var(--action-height);
+  max-inline-size: 100%;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-arabic);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}
+body :is(.app-shell,dialog:not(.conversation-dialog))
+  :is(.button.primary,.wf-button.primary):not(:disabled,[aria-disabled="true"]):hover {
+  background-color: var(--action-hover);
+}
+body :is(.app-shell,dialog:not(.conversation-dialog))
+  :is(.button.secondary,.wf-button.secondary,.btn-draft) {
+  color: var(--color-navy);
+  background: var(--action-subtle);
+  border-color: var(--color-border);
+}
+body :is(.app-shell,dialog:not(.conversation-dialog))
+  :is(.button.secondary,.wf-button.secondary,.btn-draft):not(:disabled,[aria-disabled="true"]):hover {
+  background: var(--action-subtle-hover);
+}
+body :is(.app-shell,dialog:not(.conversation-dialog)) :is(.button.danger,.wf-button.danger) {
+  color: var(--action-danger);
+  background: var(--action-danger-bg);
+  border-color: var(--action-danger-border);
+}
+body :is(.app-shell,dialog:not(.conversation-dialog)) :is(.button.danger,.wf-button.danger):not(:disabled,[aria-disabled="true"]):hover {
+  background: #ffe1e7;
+}
+body :is(.app-shell,dialog) :is(.button.outline,.profile-btn-ghost,.btn-cancel) {
+  color: var(--color-navy);
+  border-color: var(--field-border);
+}
+body :is(.app-shell,.login-card,.checkout-shell,dialog) :is(button,input,select,textarea,a,summary,[role="tab"]):focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+body :is(.app-shell,.login-card,dialog) :is(button,input,select,textarea):disabled { cursor: not-allowed; }
+body :is(.app-shell,.login-card,dialog) [aria-busy="true"] { cursor: progress; }
+body :is(.app-shell,.login-card,dialog) :is(.login-error,.wf-error):not([hidden]) {
+  color: var(--action-danger);
+}
+
+/* Keep filters and tables inside their containers in RTL and LTR. */
+body .app-shell :is(.filters,.filters-bar,.notice-controls,.pay-filters,.review-filters)
+  :is(select,input[type="search"],input[type="text"]) {
+  min-block-size: var(--field-height);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  border-color: var(--field-border);
+}
+body .app-shell :is(.table-scroll,.table-wrap,.pay-table-wrap) { max-inline-size: 100%; overflow-x: auto; }
+body .app-shell :is(.table-scroll,.table-wrap,.pay-table-wrap) :is(th,td) {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+body .app-shell :is(.table-scroll,.table-wrap,.pay-table-wrap) :is(th,td small) { color: var(--color-muted); }
+body .app-shell :is(.tabs,.request-tabs,.notice-tabs,.pay-tabs) :is(button,.tab,.pay-tab) {
+  min-block-size: var(--action-height);
+  font-size: var(--text-sm);
+}
+body dialog:not(.conversation-dialog,.wk-ai-dialog) {
+  max-inline-size: calc(100% - 24px);
+  max-block-size: calc(100dvh - 24px);
+}
+@media (max-width: 600px) {
+  body .app-shell .notice-controls :is(.notice-search,.notice-select) {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+  body .app-shell .notice-controls :is(.notice-search input,.notice-select select) {
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+}

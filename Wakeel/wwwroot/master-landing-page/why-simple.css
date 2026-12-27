@@ -1,0 +1,50 @@
+.wk-cinematic .why-simple {
+  background: #f1f7fc;
+  color: #133552;
+}
+
+.wk-cinematic .why-simple .why-simple-heading h2 { color: inherit; }
+.wk-cinematic .why-simple .why-simple-heading h2 span { color: #2463e8; }
+html[data-theme="dark"] .wk-cinematic .why-simple .why-simple-heading h2 span { color: #8dbaff; }
+
+.why-simple-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  margin-block-start: clamp(28px, 5vw, 62px);
+  padding-block-start: clamp(24px, 4vw, 46px);
+  border-block-start: 1px solid #b7cadc;
+}
+
+.why-simple-benefits h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+}
+
+.why-simple-benefits .icon {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  color: #2463e8;
+}
+
+.why-simple-benefits p {
+  margin: 0;
+  color: #415c77;
+  line-height: 1.75;
+}
+
+html[data-theme="dark"] body.wk-cinematic .why-simple {
+  background: #101f31;
+  color: #e6edf7;
+}
+
+html[data-theme="dark"] .why-simple-benefits { border-color: #354b62; }
+html[data-theme="dark"] .why-simple-benefits .icon { color: #8dbaff; }
+
+@media (max-width: 720px) {
+  .why-simple-benefits { grid-template-columns: 1fr; }
+}

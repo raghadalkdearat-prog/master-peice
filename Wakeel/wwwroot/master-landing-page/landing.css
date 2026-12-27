@@ -735,6 +735,11 @@
   mask-composite:intersect;
 }
 
+.ai-section .ai-feature-video.ai-feature-video-transparent {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 /* =========================================
    HERO - FULL VIEWPORT HEIGHT
 ========================================= */
@@ -795,6 +800,7 @@
 .final-cta a:focus-visible,
 .footer a:focus-visible { outline: 3px solid var(--wk-b1-focus); outline-offset: 4px; }
 .hero a:focus-visible { outline-color: #d8fcfa; }
+
 /* Keep content readable if video is paused, blocked, or still loading. */
 .hero-copy { max-width: 610px; }
 .hero-copy h1 { letter-spacing: -.025em; text-wrap: balance; }

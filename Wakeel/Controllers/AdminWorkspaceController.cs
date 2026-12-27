@@ -37,11 +37,13 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
         if(p==null || !ModelState.IsValid || p.Reason?.Length>500)return Fail("تحقق من بيانات الإجراء.");
         var uid=User.FindFirstValue(ClaimTypes.NameIdentifier)!;var now=DateTime.UtcNow;
         long.TryParse(p.Id,out var id);var target=p.Id??uid;var entity=actionName.Split('.')[0];
+        object? before=null,after=null;
         await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         switch(actionName){
             case "agent.approve":case "user.suspend":case "user.edit":case "admin.profile":{
                 var user=await users.FindByIdAsync(actionName=="admin.profile"?uid:p.Id??"");
                 if(user==null || (actionName!="admin.profile" && user.AccountType=="Admin"))return Forbid();
+                before=new {name=user.FullName,email=user.Email,phone=user.PhoneNumber,city=user.ProvinceId,user.AccountStatus,user.AgentApprovalStatus};
                 if(actionName=="agent.approve"){if(user.AccountType!="Agent" || user.AgentApprovalStatus!="Pending")return Fail("الوكيل غير متاح للاعتماد.");user.AgentApprovalStatus="Approved";}
                 else if(actionName=="user.suspend"){if(p.Status is not ("active" or "suspended"))return Fail("حالة غير صالحة.");if(user.AccountType=="Agent" && user.AccountStatus=="Active" && p.Status=="suspended")await SuspendAgentPayments(user.Id,now);user.AccountStatus=p.Status=="active"?"Active":"Suspended";user.SecurityStamp=Guid.NewGuid().ToString();}
                 else{
@@ -50,16 +52,21 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                     if(p.Email!=user.Email){user.Email=p.Email.Trim();user.UserName=user.Email;user.EmailConfirmed=false;}
                     if(!string.IsNullOrEmpty(p.City)){var province=await db.Provinces.FirstOrDefaultAsync(c=>c.Name==p.City || c.Id==p.City);if(province==null)return Fail("محافظة غير صحيحة.");user.ProvinceId=province.Id;}
                 }
+                after=new {name=user.FullName,email=user.Email,phone=user.PhoneNumber,city=user.ProvinceId,user.AccountStatus,user.AgentApprovalStatus};
                 user.UpdatedAt=now;if(!(await users.UpdateAsync(user)).Succeeded)return Fail("تعذر حفظ الحساب. تحقق من البريد.");break;}
             case "service.save":{
                 if(p.Name?.Trim().Length is not (>=3 and <=80) || p.Order is <1 or >999 || p.Status is not ("active" or "disabled"))return Fail("تحقق من بيانات فئة الخدمة.");
                 var name=p.Name.Trim();if(await db.ServiceCategories.AnyAsync(s=>s.Name==name && s.Id!=id))return Fail("الاسم مستخدم.");
                 var category=id==0?new ServiceCategory():await db.ServiceCategories.FindAsync((int)id);
-                if(category==null)return Fail("الفئة غير موجودة.");if(id==0)db.Add(category);
+                if(category==null)return Fail("الفئة غير موجودة.");
+                if(id!=0)before=new {name=category.Name,order=category.SortOrder,status=category.Status};
+                if(id==0)db.Add(category);
                 category.Name=name;category.SortOrder=p.Order;category.Status=p.Status=="active"?"Active":"Disabled";category.UpdatedAt=now;
+                after=new {name=category.Name,order=category.SortOrder,status=category.Status};
                 await db.SaveChangesAsync();target=category.Id.ToString();break;}
             case "ticket.update":case "ticket.reply":{
                 var t=await db.SupportTickets.FindAsync(id);if(t==null)return Fail("التذكرة غير موجودة.");
+                before=new {t.Status,t.Priority};
                 if(actionName=="ticket.reply"){
                     if(t.Status=="Closed" || p.Text?.Trim().Length is not (>=2 and <=2000))return Fail("تحقق من الرد وحالة التذكرة.");
                     db.Add(new Message{SupportTicketId=id,SenderUserId=uid,Kind="Message",Body=p.Text.Trim()});
@@ -68,6 +75,7 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                     if(status==null || p.Priority is not ("normal" or "high"))return Fail("الحالة أو الأولوية غير صحيحة.");
                     t.Status=status;t.Priority=p.Priority=="normal"?"Normal":"High";
                 }
+                after=new {t.Status,t.Priority};
                 t.UpdatedAt=now;db.Add(new Notification{CreatedByUserId=uid,RecipientUserId=t.OwnerUserId,SupportTicketId=id,Type="Support",Title="تحديث تذكرة الدعم",Body=t.Subject});break;}
             case "notification.read":
                 await db.Notifications.Where(n=>n.RecipientUserId==uid && n.ReadAt==null && (id==0 || n.Id==id)).ExecuteUpdateAsync(s=>s.SetProperty(n=>n.ReadAt,now));break;
@@ -162,6 +170,7 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                 break;}
             case "request.visibility":case "request.note":case "request.status":{
                 var r=await DeliveryWorkflow.Locked(db,id).SingleOrDefaultAsync();if(r==null || r.DeletedAt.HasValue)return Fail("الطلب غير متاح.");
+                before=new {r.Status,r.Visibility};
                 if(actionName=="request.visibility"){
                     if(p.Visibility is not ("hidden" or "visible"))return Fail("القيمة غير صحيحة.");r.Visibility=p.Visibility=="hidden"?"Hidden":"Visible";
                 }else if(actionName=="request.note"){
@@ -178,11 +187,12 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
                         await db.Offers.Where(x=>x.RequestId==id && (x.Status=="Pending" || x.Status=="Accepted")).ExecuteUpdateAsync(u=>u.SetProperty(o=>o.Status,"Cancelled"));
                     }else return Fail("الانتقال غير متاح لحالة الطلب الحالية.");
                 }
+                after=new {r.Status,r.Visibility};
                 r.UpdatedAt=now;break;}
             case "offer.block":{
-                var o=await db.Offers.FindAsync(id);if(o?.Status!="Pending")return Fail("العرض غير متاح للإيقاف.");o.Status="Blocked";o.UpdatedAt=now;break;}
+                var o=await db.Offers.FindAsync(id);if(o?.Status!="Pending")return Fail("العرض غير متاح للإيقاف.");before=new {o.Status};o.Status="Blocked";after=new {o.Status};o.UpdatedAt=now;break;}
             case "payment.hold":{
-                var payment=await db.Payments.FindAsync(id);if(payment?.Status!="Paid" || payment.EntitlementStatus=="Settled")return Fail("المستحق غير متاح.");payment.SettlementHold=p.Hold;payment.UpdatedAt=now;break;}
+                var payment=await db.Payments.FindAsync(id);if(payment?.Status!="Paid" || payment.EntitlementStatus=="Settled")return Fail("المستحق غير متاح.");before=new {hold=payment.SettlementHold};payment.SettlementHold=p.Hold;after=new {hold=payment.SettlementHold};payment.UpdatedAt=now;break;}
             case "payment.settle":case "payment.refund":{
                 var response=await ResolvePayment(actionName,id,p,uid,now,tx);
                 if(response!=null)return response;
@@ -190,7 +200,9 @@ public partial class AdminWorkspaceController(ApplicationDbContext db,UserManage
             default:return Fail("الإجراء غير متاح.");
         }
         if(actionName is not ("request.cancellation-decision" or "request.delivery-decision"))
-            db.Add(new AuditLog{ActorUserId=uid,Action=actionName,EntityName=entity,RecordId=target,Reason=string.IsNullOrWhiteSpace(p.Reason)?actionName:p.Reason.Trim()});
+            db.Add(new AuditLog{ActorUserId=uid,Action=actionName,EntityName=entity,RecordId=target,Reason=string.IsNullOrWhiteSpace(p.Reason)?actionName:p.Reason.Trim(),
+                BeforeJson=before==null?null:System.Text.Json.JsonSerializer.Serialize(before),
+                AfterJson=after==null?null:System.Text.Json.JsonSerializer.Serialize(after)});
         await db.SaveChangesAsync();await tx.CommitAsync();return Json(new{ok=true});
     }
 }

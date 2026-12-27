@@ -28,6 +28,11 @@
       return;
     }
     for (const request of requests) {
+      const typeKey = String(request.type || '').toLowerCase().replace(/[^a-z]/g, '');
+      const number = String(request.displayNumber || '').toLowerCase();
+      const service = data.serviceTypes.find(item => item.id.replaceAll('-', '') === typeKey);
+      const serviceByNumber = data.serviceTypes.find(item => number.startsWith(item.code.toLowerCase() + '-'));
+      const category = service && service.id !== 'transaction' ? service : serviceByNumber || service;
       const card = document.createElement('article');
       card.className = 'landing-request-card';
       const top = document.createElement('div');
@@ -35,10 +40,10 @@
       const icon = document.createElement('span');
       icon.className = 'landing-request-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = ({transaction:'▤',daleel:'✦','car-marketing':'▱','property-marketing':'⌂'})[request.type] || '▤';
+      icon.textContent = ({transaction:'▤',daleel:'✦','car-marketing':'▱','property-marketing':'⌂'})[category?.id] || '▤';
       const tag = document.createElement('span');
       tag.className = 'landing-request-kind';
-      tag.textContent = data.serviceName?.(request) || ({transaction:'معاملة حكومية',daleel:'دليلك','car-marketing':'تسويق سيارة','property-marketing':'تسويق عقار'})[request.type] || 'طلب خدمة';
+      tag.textContent = category?.name || 'طلب خدمة';
       top.append(icon,tag);
       const heading = document.createElement('h3');
       heading.textContent = request.title || 'طلب خدمة';
@@ -67,7 +72,9 @@
 
   // Only actual, visible ratings submitted for completed requests in the existing demo store.
   // No fabricated names, ratings or review text; fewer than four appear when fewer exist.
+  let reviewTimer;
   function renderLandingReviews() {
+    clearInterval(reviewTimer);
     const host = document.getElementById('landingCustomerReviews');
     if (!host) return;
     const data = window.WakeelData;
@@ -83,7 +90,20 @@
     const reviews = (state.reviews || []).filter(review => {
       const req = state.requests.find(item => item.id === review.request);
       return review.visibility !== 'hidden' && req?.status === 'completed' && Number(review.rating) >= 1 && Number(review.rating) <= 5 && String(review.comment || '').trim().length > 0;
-    }).sort((a,b) => Date.parse(b.date || 0) - Date.parse(a.date || 0)).slice(0,4);
+    }).sort((a,b) => Date.parse(b.date || 0) - Date.parse(a.date || 0));
+    if (location.hostname === 'localhost' && new URLSearchParams(location.search).has('reviewPreview')) {
+      reviews.push(...[
+        ['عميل تجريبي ١', 'كانت خطوات الطلب واضحة وسهلة المتابعة.'],
+        ['عميل تجريبي ٢', 'قدرت أقارن العروض وأختار الموعد المناسب.'],
+        ['عميل تجريبي ٣', 'تابعت التحديثات كلها من نفس الصفحة.'],
+        ['عميل تجريبي ٤', 'كانت تفاصيل العرض واضحة.'],
+        ['عميل تجريبي ٥', 'وصلني تحديث لما تغيّرت حالة طلبي.'],
+        ['عميل تجريبي ٦', 'لقيت كل المعلومات بمكان واحد.'],
+        ['عميل تجريبي ٧', 'كان التواصل سهل خلال المتابعة.'],
+        ['عميل تجريبي ٨', 'اخترت العرض اللي بناسبني.'],
+        ['عميل تجريبي ٩', 'قدرت أرجع لتفاصيل الطلب بسهولة.']
+      ].slice(0, Math.max(0, 9 - reviews.length)).map(([authorName, comment]) => ({authorName, comment, rating: 5})));
+    }
     if (!reviews.length) {
       const msg = document.createElement('p');
       msg.className = 'landing-reviews-empty';
@@ -91,44 +111,131 @@
       host.append(msg);
       return;
     }
-    for (const review of reviews) {
-      const person = data.person(review.client);
-      const name = person?.fullName && person.fullName !== '—' ? person.fullName : 'عميل وكيل';
-      const req = state.requests.find(item => item.id === review.request);
-      const rating = Math.min(5,Math.max(1,Number(review.rating) || 1));
-      const card = document.createElement('article');
-      card.className = 'landing-testimonial-card';
-      const top = document.createElement('div');
-      top.className = 'landing-testimonial-top';
-      const stars = document.createElement('span');
-      stars.className = 'landing-testimonial-stars';
-      stars.setAttribute('role','img');
-      stars.setAttribute('aria-label',rating+' من 5 نجوم');
-      stars.textContent = '★'.repeat(rating) + '☆'.repeat(5-rating);
-      const quote = document.createElement('span');
-      quote.className = 'landing-testimonial-quote';
-      quote.setAttribute('aria-hidden','true');
-      quote.textContent = '❞';
-      top.append(stars,quote);
-      const message = document.createElement('p');
-      message.className = 'landing-testimonial-message';
-      message.textContent = review.comment;
-      const author = document.createElement('div');
-      author.className = 'landing-testimonial-author';
-      const avatar = document.createElement('span');
-      avatar.className = 'landing-testimonial-avatar';
-      avatar.setAttribute('aria-hidden','true');
-      avatar.textContent = name === 'عميل وكيل' ? 'و' : name.trim().charAt(0);
-      const info = document.createElement('div');
-      const nameText = document.createElement('strong');
-      nameText.textContent = name;
-      const detail = document.createElement('small');
-      detail.textContent = req?.title || 'تقييم معاملة مكتملة';
-      info.append(nameText,detail);
-      author.append(avatar,info);
-      card.append(top,message,author);
-      host.append(card);
+    const slides = document.createElement('div');
+    slides.className = 'landing-review-slides';
+    const indicators = document.createElement('div');
+    indicators.className = 'landing-review-indicators';
+    const slidesList = [];
+    const dots = [];
+    const counter = document.createElement('span');
+    counter.className = 'landing-review-counter';
+    counter.dir = 'ltr';
+    let activeIndex = 0;
+
+    function showReview(index) {
+      activeIndex = (index + reviews.length) % reviews.length;
+      slidesList.forEach((slide, i) => {
+        const half = Math.floor((reviews.length - 1) / 2);
+        const offset = (i - activeIndex + half + reviews.length) % reviews.length - half;
+        slide.style.setProperty('--offset', offset);
+        slide.style.setProperty('--distance', Math.abs(offset));
+        slide.dataset.active = String(i === activeIndex);
+        slide.classList.toggle('landing-review-offstage', Math.abs(offset) > 2);
+        slide.setAttribute('aria-hidden', String(i !== activeIndex));
+      });
+      counter.textContent = (activeIndex + 1) + ' / ' + reviews.length;
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-pressed', String(i === activeIndex));
+      });
     }
+
+    reviews.forEach((review, index) => {
+      const req = state.requests.find(item => item.id === review.request);
+      const rating = Math.min(5, Math.max(1, Number(review.rating) || 1));
+      const slide = document.createElement('figure');
+      const stars = document.createElement('span');
+      stars.className = 'landing-review-stars';
+      stars.setAttribute('role', 'img');
+      stars.setAttribute('aria-label', rating + ' من 5 نجوم');
+      stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+      const quote = document.createElement('span');
+      quote.className = 'landing-review-quote';
+      quote.setAttribute('aria-hidden', 'true');
+      quote.textContent = '❝';
+      const message = document.createElement('blockquote');
+      message.dir = 'auto';
+      message.translate = false;
+      message.textContent = review.comment;
+      const author = document.createElement('figcaption');
+      const name = document.createElement('bdi');
+      const actualName = review.authorName?.trim();
+      name.translate = !actualName;
+      name.textContent = actualName || 'عميل وكيل';
+      const service = document.createElement('span');
+      service.translate = !req?.title;
+      service.textContent = req?.title || 'تقييم معاملة مكتملة';
+      const details = document.createElement('div');
+      details.className = 'landing-review-author-info';
+      details.append(name, service);
+      const personIcon = document.createElement('span');
+      personIcon.className = 'landing-review-person';
+      personIcon.setAttribute('aria-hidden', 'true');
+      personIcon.innerHTML = '<svg class="icon"><use href="#i-user"></use></svg>';
+      author.append(personIcon, details);
+      const score = document.createElement('span');
+      score.dir = 'ltr';
+      score.textContent = rating + ' / 5';
+      const ratingRow = document.createElement('div');
+      ratingRow.className = 'landing-review-rating';
+      ratingRow.append(stars, score);
+      slide.append(author, quote, message, ratingRow);
+      slides.append(slide);
+      slidesList.push(slide);
+
+      if (reviews.length > 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', String(index + 1));
+        dot.addEventListener('click', () => showReview(index));
+        indicators.append(dot);
+        dots.push(dot);
+      }
+    });
+
+    host.append(slides);
+    if (reviews.length > 1) {
+      const pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'landing-review-pause';
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function updatePlayback() {
+        clearInterval(reviewTimer);
+        pause.textContent = paused ? '▶' : 'Ⅱ';
+        pause.setAttribute('aria-label', paused ? 'تشغيل التقييمات' : 'إيقاف التقييمات مؤقتًا');
+        if (!paused) reviewTimer = setInterval(() => {
+          if (!document.hidden && !host.matches(':hover, :focus-within')) showReview(activeIndex + 1);
+        }, 2400);
+      }
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        updatePlayback();
+      });
+      updatePlayback();
+      const controls = document.createElement('div');
+      controls.className = 'landing-review-playback';
+      controls.append(counter, pause);
+      host.append(controls, indicators);
+
+      let start;
+      slides.addEventListener('touchstart', event => {
+        const touch = event.changedTouches[0];
+        start = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+      slides.addEventListener('touchend', event => {
+        if (!start) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        start = undefined;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          const rtl = document.documentElement.dir === 'rtl';
+          showReview(activeIndex + ((dx > 0) === rtl ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+    showReview(0);
+
   }
   renderLandingReviews();
   window.addEventListener('wakeel:change', renderLandingReviews);
@@ -137,6 +244,15 @@
   const $ = (selector, within = document) => within.querySelector(selector);
   const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const trackingSteps = $('.tracking-sample-steps');
+  if (trackingSteps && 'IntersectionObserver' in window && !reducedMotion.matches) {
+    const trackingObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      trackingSteps.classList.add('is-animating');
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    trackingObserver.observe(trackingSteps);
+  }
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const mobile = window.matchMedia('(max-width: 720px)');
 
@@ -340,7 +456,6 @@
     {selector:'.service-card',trigger:'.services-grid', stagger:.065},
     {selector:'.step-card',trigger:'.steps-grid',stagger:.115},
     {selector:'.benefit-card',trigger:'.benefits-grid',stagger:.10},
-    {selector:'.landing-testimonial-card',trigger:'.landing-testimonials-grid',stagger:.09},
     {selector:'.mini-features > div',trigger:'.mini-features',stagger:.08},
     {selector:'.agent-stats > div',trigger:'.agent-stats',stagger:.13},
     {selector:'.faq-list > details',trigger:'.faq-list',stagger:.09},
@@ -359,7 +474,6 @@
 
   // ------ 7. Product previews emerge from depth as you scroll ------
   [
-    {selector:'.tracking-dashboard', direction:-1},
     {selector:'.agent-dashboard',direction:1},
     {selector:'.ai-video-stage', direction:-1}
   ].forEach(({selector,direction}) => {
@@ -385,32 +499,6 @@
       onUpdate: self => paintRoute(self.progress),
       onRefresh: self => {measureRoute();paintRoute(self.progress);}
     });
-  }
-
-  // ------ 9. Illustrative tracking dashboard: scroll-reactive, not live data ------
-  const journey=$$('.tracking-dashboard .dashboard-journey > div');
-  const badge=$('.tracking-dashboard .dash-header .pill');
-  if (journey.length === 4) {
-    const status=['طلب جديد','تم قبول العرض','قيد التنفيذ','مكتمل'];
-    let previous = -1;
-    const paint = stage => {
-      if (stage === previous) return;
-      previous=stage;
-      journey.forEach((item,i) => {
-        item.classList.remove('complete','current','is-preview-complete','is-preview-current','is-preview-upcoming');
-        item.classList.add(i<stage?'is-preview-complete':i===stage?'is-preview-current':'is-preview-upcoming');
-        const number=$('span',item);
-        if(number) number.textContent=i<stage?'✓':String(i+1);
-      });
-      if(badge) {
-        badge.textContent=status[stage];
-        badge.classList.toggle('pill-teal',stage===3);
-        badge.classList.toggle('pill-blue',stage!==3);
-      }
-    };
-    ScrollTrigger.create({trigger:'.tracking-dashboard',start:'top 85%',end:'bottom 30%',scrub:.5,
-      onUpdate:self=>paint(Math.min(3,Math.floor(self.progress*4))),
-      onRefresh:self=>paint(Math.min(3,Math.floor(self.progress*4)))});
   }
 
   // ------ 10. Gentle pointer light in service cards and the glass Hero panel ------

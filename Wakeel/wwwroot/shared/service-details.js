@@ -3,7 +3,14 @@
   'use strict';
   const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fields=items=>'<dl class="detail-meta">'+items.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value===''?'لم يحدد':value)+'</dd></div>').join('')+'</dl>';
-  const description=r=>'<p class="service-description">'+esc(r.description||'لم تُضف تفاصيل إضافية.')+'</p>';
+  const description=r=>'<p class="service-description"'+(r.description?' translate="no"':'')+'>'+esc(r.description||'لم تُضف تفاصيل إضافية.')+'</p>';
+  function days(value){
+    if(value==null||value===''||!Number.isFinite(Number(value)))
+      return document.documentElement.lang==='en'?'Unspecified':'لم يحدد';
+    return new Intl.NumberFormat(document.documentElement.lang==='en'?'en-JO':'ar-JO',
+      {style:'unit',unit:'day',unitDisplay:'long'}).format(Number(value));
+  }
+  const duration=r=>days(r.durationFromCreationDays??r.targetDays);
   function identity(r,role){
     const D=WakeelData,selected=D.offer(r.selected),items=[['رقم الطلب',D.requestNumber(r)]];
     if(role!=='client')items.push(['العميل',D.person(r.owner)?.fullName||window.AdminData?.userName(r.client)||'—']);
@@ -15,15 +22,17 @@
     const U=WakeelFlow;
     return shell('transaction','خلّص معاملتك',identity(r,role)+fields([
       ['الوزارة',r.ministry||r.category],['المحافظة',WakeelAccount.cityName(r.city)],['المديرية',r.department],
-      ['الميزانية المقترحة',r.budget!=null?U.money(r.budget):'لم تحدد'],['الموعد المطلوب',r.deadline?U.date(r.deadline):'لم يحدد'],
+      ['الميزانية المقترحة',r.budget!=null?U.money(r.budget):'لم تحدد'],['المدة من تاريخ إنشاء الطلب',duration(r)],
       ...(role==='admin'?[['المستندات المرفقة',(r.documents||[]).map(f=>f.name).join('، ')||'لا توجد مستندات']]:[])
     ])+description(r),role);
   }
   function renderDaleelDetails(r,role){
-    return shell('daleel','دليلك · المساعدة في تقديم الطلب',identity(r,role)+description(r)+WakeelDaleel.panel(r,role),role);
+    return shell('daleel','دليلك · المساعدة في تقديم الطلب',identity(r,role)+fields([
+      ['المدة من تاريخ إنشاء الطلب',duration(r)]
+    ])+description(r)+WakeelDaleel.panel(r,role),role);
   }
   function renderCarDetails(r,role){
-    return shell('car-marketing','سوّق سيارتك',identity(r,role)+(r.car?WakeelCar.panel(r,role):'<p>لم تُستكمل بيانات السيارة.</p>')+description(r),role);
+    return shell('car-marketing','سوّق سيارتك',identity(r,role)+(r.car?WakeelCar.panel(r,role):'<p>لم تُستكمل بيانات السيارة.</p>'+description(r)),role);
   }
   function renderPropertyDetails(r,role){
     return shell('property-marketing','سوّق عقارك',identity(r,role)+(r.property?WakeelCar.panel(r,role):'<p>لم تُستكمل بيانات العقار.</p>'),role);
@@ -50,5 +59,5 @@
     }).join('')+'</ol>';
   }
   function render(request,role){const r=WakeelData.request(request.id)||request;return (renderers[r.type]||renderTransactionDetails)(r,role);}
-  window.WakeelServiceDetails={render,timeline,renderTransactionDetails,renderDaleelDetails,renderCarDetails,renderPropertyDetails};
+  window.WakeelServiceDetails={render,timeline,renderTransactionDetails,renderDaleelDetails,renderCarDetails,renderPropertyDetails,days,duration};
 })();

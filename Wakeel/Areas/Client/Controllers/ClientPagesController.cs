@@ -7,50 +7,50 @@ namespace Wakeel.Areas.Client.Controllers;
 [Area("Client")]
 public class ClientPagesController : Controller
 {
-    [HttpGet("/Master-Client-Cycle/master-car/car.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Car() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-client-dash/client-dash.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Dashboard() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-creat-request/creat-request.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult CreateRequest() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-daleel/daleel.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Daleel() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-my-requests/my-requests.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult MyRequests() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-notifications/notifications.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Notifications() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-payments/payments.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Payments() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-posted-requests/posted-requests.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult PostedRequests() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-profile-settings/profile.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Profile() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-property/property.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Property() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-request-details/request-details.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult RequestDetails() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-Reviews/reviews.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Reviews() => View();
 
-    [HttpGet("/Master-Client-Cycle/master-Support-Help/support.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Support() => View();
 
     [AllowAnonymous]
-    [HttpGet("/Master-Client-Cycle/shared/footer.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Footer() => View();
 
     [AllowAnonymous]
-    [HttpGet("/Master-Client-Cycle/shared/nav.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Nav() => View();
 }

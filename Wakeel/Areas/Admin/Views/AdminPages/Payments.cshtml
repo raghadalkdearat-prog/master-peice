@@ -1,24 +1,26 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{ Layout = null; }
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
+<html lang="ar" dir="rtl"><head><base href="/Master-Admin-Cycle/master-admin-payments/payments.html">
 <script defer src="../../shared/service-details.js"></script><meta charset="utf-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163A5F"><meta name="description" content="سجل المدفوعات والمستحقات والإجراءات المالية المرتبطة بالمعاملات."><title>المدفوعات والمستحقات | مساحة الإدارة — وكيل</title>
 
-<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../../Master-Agent-Cycle/master-agent-shared/agent-shell.css"><link rel="stylesheet" href="../master-admin-shared/admin-shell.css"><link rel="stylesheet" href="~/Master-Admin-Cycle/master-admin-payments/payments.css" asp-append-version="true">
+<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../../Master-Agent-Cycle/master-agent-shared/agent-shell.css"><link rel="stylesheet" href="../master-admin-shared/admin-shell.css?v=2"><link rel="stylesheet" href="~/Master-Admin-Cycle/master-admin-payments/payments.css" asp-append-version="true">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
 <script src="~/shared/wakeel-data.js" asp-append-version="true" defer></script>
 <script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/car-ui.js" defer></script>
+<script src="../../shared/car-ui.js?v=2" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
-<script src="../master-admin-shared/admin-data.js" defer></script><script src="../master-admin-shared/admin-shell.js" defer></script><script src="~/Master-Admin-Cycle/master-admin-payments/payments.js" asp-append-version="true" defer></script><link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true"><link rel="stylesheet" href="../../shared/design-tokens.css">
+<script src="../master-admin-shared/admin-data.js?v=3" defer></script><script src="../master-admin-shared/admin-shell.js?v=5" defer></script><script src="~/Master-Admin-Cycle/master-admin-payments/payments.js" asp-append-version="true" defer></script><link rel="stylesheet" href="~/shared/client-update.css" asp-append-version="true"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=4"></script>
 
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body class="agent-app admin-app" data-page="payments"><a class="skip-link" href="#main">انتقل للمحتوى</a><div id="shared-navbar" class="landing-chrome"></div><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-grid" viewBox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></symbol>
@@ -68,7 +70,7 @@
 <optgroup label="دفع العميل"><option value="payment:pending">بانتظار الدفع</option><option value="payment:processing">قيد المعالجة</option><option value="payment:paid">دُفعت</option><option value="payment:failed">تعذّر الدفع</option><option value="payment:cancelled">مطالبة ملغاة</option></optgroup>
 <optgroup label="الاسترداد"><option value="refund:review">تحتاج قرارًا</option><option value="refund:refunded">استرداد مسجّل</option></optgroup>
 <optgroup label="تحويل الأتعاب"><option value="transfer:held">أتعاب محجوزة</option><option value="transfer:ready">جاهزة للتحويل</option><option value="transfer:held-review">التحويل معلّق</option><option value="transfer:recorded">تم تسجيل التحويل</option><option value="transfer:cancelled">مستحق ملغى</option></optgroup>
-</select></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+</select></label><button type="button" class="button secondary" id="resetFilters">مسح الفلاتر</button></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="adminToast" role="status" hidden></div><dialog id="adminDialog" aria-labelledby="adminDialogTitle"><div class="dialog-heading"><h2 id="adminDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="adminDialogBody"></div></dialog></body></html>
 
 

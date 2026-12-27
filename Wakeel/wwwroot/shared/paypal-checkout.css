@@ -1,19 +1,20 @@
-* { box-sizing: border-box; }
-body {
+.checkout-content, .checkout-content * { box-sizing: border-box; }
+body.paypal-checkout-page {
   margin: 0;
   min-height: 100vh;
   color: var(--color-ink);
   background: radial-gradient(ellipse at 85% 12%, #eaf4ff, var(--color-canvas) 58%);
 }
-[hidden] { display: none !important; }
+.checkout-content [hidden] { display: none !important; }
 .checkout-shell { width: min(100% - 40px, 1050px); margin-inline: auto; }
 .checkout-header { background: #fff; border-block-end: 1px solid var(--color-border); }
 .checkout-nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .checkout-brand {
-  display: inline-flex; align-items: baseline; gap: 10px; color: var(--color-navy);
+  display: inline-flex; align-items: center; gap: 9px; color: var(--color-navy);
   font-weight: 700; font-size: 26px; text-decoration: none;
 }
 .checkout-brand small { font-size: 11px; letter-spacing: .16em; }
+.checkout-brand img { object-fit:contain; flex:none; }
 .checkout-back { color: var(--color-navy); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
 .checkout-back:hover { text-decoration: underline; }
 .checkout-hero {
@@ -63,6 +64,15 @@ body {
 }
 .checkout-cancel { border: 0; background: transparent; cursor: pointer; }
 #paypal-button-container { max-width: 100%; }
+#wfDialog.paypal-dialog { width:min(760px,calc(100% - 24px)); max-width:760px; }
+.paypal-dialog .checkout-shell { width:100%; }
+.paypal-dialog .checkout-nav { min-height:48px; }
+.paypal-dialog .checkout-hero { margin-block:12px; padding:15px; border-radius:12px; }
+.paypal-dialog .checkout-hero h1 { font-size:1.25rem; }
+.paypal-dialog .checkout-grid { padding-block-end:0; gap:12px; }
+.paypal-dialog .checkout-card { padding:14px; box-shadow:none; border-radius:12px; }
+.paypal-dialog .checkout-card h2 { font-size:1rem; margin-block-end:10px; }
+.paypal-dialog .checkout-breakdown > div { padding-block:8px; }
 @media (max-width: 720px) {
   .checkout-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .checkout-hero { border-radius: 20px; flex-wrap: wrap; }

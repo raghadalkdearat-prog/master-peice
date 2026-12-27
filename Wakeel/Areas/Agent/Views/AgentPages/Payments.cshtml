@@ -1,22 +1,22 @@
 @{ Layout = null; }
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
+<html lang="ar" dir="rtl"><head><base href="/Master-Agent-Cycle/master-agent-payments/payments.html">
 <script defer src="../../shared/service-details.js"></script><meta charset="utf-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163A5F"><meta name="description" content="تابع مبالغ معاملاتك وحالات تسويتها بكل وضوح."><title>المدفوعات والمستحقات | مساحة الوكيل — وكيل</title>
 
-<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../master-agent-shared/agent-shell.css"><link rel="stylesheet" href="payments.css">
+<link rel="stylesheet" href="../../Master-Client-Cycle/master-client-dash/client-dash.css"><link rel="stylesheet" href="../../Master-Client-Cycle/shared/shared.css"><link rel="stylesheet" href="../master-agent-shared/agent-shell.css?v=2"><link rel="stylesheet" href="payments.css">
 <script src="../../shared/account-schema.js" defer></script>
 <script src="../../shared/service-catalog.js" defer></script>
 <script src="../../shared/wakeel-data.js" defer></script>
 <script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/car-ui.js" defer></script>
+<script src="../../shared/car-ui.js?v=2" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
 <script src="../../shared/chrome-contact.js" defer></script>
 <script src="../../shared/payment-provider.js" defer></script>
 <script src="../../shared/flow-ui.js" defer></script>
-<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js" defer></script><script src="payments.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
+<script src="../master-agent-shared/agent-data.js" defer></script><script src="../master-agent-shared/agent-shell.js?v=3" defer></script><script src="payments.js" defer></script><link rel="stylesheet" href="../../shared/flow.css">
 
 
 
@@ -24,11 +24,13 @@
 
 <link rel="stylesheet" href="../../shared/client-update.css"><link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=2"></script>
 
-<script src="../../shared/communication-ui.js" defer></script>
+<script src="../../shared/communication-ui.js?v=5" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body class="agent-app" data-page="payments"><a class="skip-link" href="#main">انتقل للمحتوى</a>
 <div id="shared-navbar" class="landing-chrome"></div><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
@@ -76,6 +78,6 @@
 </svg>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
 <div class="main-column"><main class="dashboard" id="main" tabindex="-1"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> مساحة الوكيل / المدفوعات والمستحقات</div><h1 id="pageTitle">المدفوعات والمستحقات</h1><p>تابع مبالغ معاملاتك وحالات تسويتها بكل وضوح.</p></div></div><p id="storageError" class="error-box" role="alert" hidden></p>
-<section class="metrics" id="metrics" aria-label="ملخص المستحقات"></section><div class="agent-payments-layout"><section class="panel"><div class="panel-heading"><div><h2>سجل المستحقات</h2><p>مبالغ مرتبطة بالمعاملات المسندة إليك.</p></div></div><div class="filters"><label>الخدمة<select id="serviceFilter" aria-label="الخدمة"></select></label><label>المحافظة<select id="provinceFilter" aria-label="المحافظة"></select></label><label>البحث<input id="search" type="search" placeholder="اسم المعاملة أو رقمها"></label><label>الحالة<select id="status"><option value="all">كل الحالات</option><option value="awaiting-payment">بانتظار دفع العميل</option><option value="held">محجوز</option><option value="ready">جاهز للتحويل</option><option value="recorded">تم تسجيل التحويل</option><option value="pending">بانتظار التسوية</option><option value="settled">تمت التسوية</option></select></label></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div><div id="shared-footer" class="landing-chrome"></div>
+<section class="metrics" id="metrics" aria-label="ملخص المستحقات"></section><div class="agent-payments-layout"><section class="panel"><div class="panel-heading"><div><h2>سجل المستحقات</h2><p>مبالغ مرتبطة بالمعاملات المسندة إليك.</p></div></div><div class="filters"><label>الخدمة<select id="serviceFilter" aria-label="الخدمة"></select></label><label>المحافظة<select id="provinceFilter" aria-label="المحافظة"></select></label><label>البحث<input id="search" type="search" placeholder="اسم المعاملة أو رقمها"></label><label>الحالة<select id="status"><option value="all">كل الحالات</option><option value="awaiting-payment">بانتظار دفع العميل</option><option value="held">محجوز</option><option value="ready">جاهز للتحويل</option><option value="recorded">تم تسجيل التحويل</option><option value="pending">بانتظار التسوية</option><option value="settled">تمت التسوية</option></select></label></div><div id="paymentsTable"></div></section></div><noscript><p class="error-box">فعّل JavaScript لعرض البيانات واستخدام الوظائف. روابط التنقل متاحة من القائمة.</p></noscript></main></div></div>
 <div class="toast" id="agentToast" role="status" hidden></div><dialog id="agentDialog" aria-labelledby="agentDialogTitle"><div class="dialog-heading"><h2 id="agentDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="إغلاق">×</button></div><div id="agentDialogBody"></div></dialog></body></html>
 

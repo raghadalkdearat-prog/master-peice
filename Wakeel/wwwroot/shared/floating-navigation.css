@@ -1,0 +1,76 @@
+/* Shared Wakeel capsule navigation. The homepage retains its video backdrop. */
+html body.wk-cinematic > .site-header#top {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+html body.wk-cinematic > .site-header#top .nav-shell { pointer-events: auto; }
+#shared-navbar:has(> .site-header) {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: transparent !important;
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-shell {
+  width: min(calc(100% - 48px), 1450px);
+  min-height: 74px;
+  height: auto;
+  margin: 16px auto;
+  padding: 10px 24px;
+  gap: 22px;
+  border: 1px solid #759cbd4d;
+  border-radius: 999px;
+  background: linear-gradient(110deg,rgba(22,58,95,.76),rgba(9,28,53,.74) 80%);
+  box-shadow: 0 12px 36px #04132729, inset 0 1px 0 #ffffff0a;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .brand {
+  padding-inline-end: 0;
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .brand-word { color: #f3f8ff; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .brand-divider { background: #afc7e14d; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links { gap: 7px; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links a {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #e0ebf8;
+  font-size: 13px;
+  transition: background .2s, color .2s;
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links a:is(:hover,.active) {
+  color: #fff;
+  background: #2563eb4d;
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links a::before,
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links a::after { display: none; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions { gap: 9px; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions .wk-appearance-controls {
+  background: #ffffff08;
+  border-color: #aac7e54d;
+  padding: 4px 7px;
+}
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions :is(.wk-theme-toggle,.wk-language,.wk-language > summary) { color: #ecf5ff; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions .wk-theme-toggle:hover { background: #ffffff14; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions .btn { min-height: 40px; padding: 8px 14px; border-radius: 12px; }
+:is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions .btn-outline { color: #eaf4ff; background: #ffffff08; border-color: #aac7e538; }
+#shared-navbar .site-header { background: transparent !important; border: 0; box-shadow: none; backdrop-filter: none; }
+#shared-navbar .nav-shell { background-color: transparent; }
+#shared-navbar .nav-logout { background: #f871710a; border-color: #fca5a542; color: #ffc9c9; }
+#shared-navbar .nav-shell > .mobile-navigation > summary { color: #ecf5ff; background: #ffffff08; border-color: #aac7e538; }
+html body.wk-cinematic .hero.wk-section { padding-top: 106px; }
+html body.wk-cinematic .hero-grid { min-height: calc(100svh - 106px); }
+@media (max-width: 1240px) {
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-shell { padding-inline: 20px; gap: 14px; }
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-links { display: none; }
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .mobile-navigation { display: block; position: relative; }
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .brand { border: 0; padding-inline-end: 0; margin-inline-end: auto; }
+}
+@media (max-width: 720px) {
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-shell {
+    width: calc(100% - 28px); min-height: 62px; margin-block: 12px; padding: 8px 16px; gap: 10px;
+  }
+  :is(body.wk-cinematic > .site-header, #shared-navbar .site-header) .nav-actions { display: none; }
+  html body.wk-cinematic .hero.wk-section { padding-top: 86px; }
+  html body.wk-cinematic .hero-grid { min-height: calc(100svh - 86px); }
+}

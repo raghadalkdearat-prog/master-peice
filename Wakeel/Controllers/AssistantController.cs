@@ -13,7 +13,7 @@ using Wakeel.Services.Assistant;
 namespace Wakeel.Controllers;
 
 [Authorize(Roles="Client"),Route("workflow/assistant"),ValidateAntiForgeryToken,ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
-public sealed class AssistantController(ApplicationDbContext db,AssistantWalletStore wallet,OllamaAssistantClient model,
+public sealed class AssistantController(ApplicationDbContext db,OllamaAssistantClient model,
     IMemoryCache cache,IWebHostEnvironment env):Controller
 {
     public record Input(string? Message,Guid Reference);
@@ -22,19 +22,10 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
     private static readonly object Sync=new();
     private static string Normalize(string value)=>Regex.Replace(value,"[\u064B-\u065F\u0670ـ]","").Replace('أ','ا').Replace('إ','ا').Replace('آ','ا').Replace('ى','ي');
     string Uid=>User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-    [HttpPost("quota")]
-    public async Task<IActionResult> Balance([FromServices] Wakeel.Services.Payments.IPaymentProvider provider,
-        [FromServices] Wakeel.Services.Payments.PayPalOptions paypal,
-        [FromServices] Wakeel.Services.Payments.PayPalWalletService paypalWallet){
-        var q=await wallet.Read(Uid);
-        var topUp=paypal.Enabled?await paypalWallet.Pending(Uid):null;
-        return Json(new {q.Balance,q.FreeRemaining,simulated=!paypal.Enabled && provider.Name=="Simulated",topUp});
-    }
     [HttpPost]
     public async Task<IActionResult> Ask([FromBody] Input? input,CancellationToken ct){
         var q=input?.Message?.Trim()??"";
-        var quota=await wallet.Read(Uid);
-        IActionResult Result(string status,string answer,object? draft=null,int http=200)=>StatusCode(http,new {status,answer,draft,quota});
+        IActionResult Result(string status,string answer,object? draft=null,int http=200)=>StatusCode(http,new {status,answer,draft});
         if(input==null||q.Length is 0 or >1000||input.Reference==Guid.Empty)return Result("invalid","اكتب رسالة حتى 1000 حرف.",http:400);
         Gate gate;
         lock(Sync){
@@ -48,7 +39,6 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
             var key="USE-"+new Guid(SHA256.HashData(Encoding.UTF8.GetBytes(Uid+":"+input.Reference))[..16]).ToString("N");
             if(cache.TryGetValue<Saved>(key,out var saved)&&saved!=null)
                 return saved.Question==q?Result("duplicate",saved.Answer,saved.Draft):Result("invalid","مرجع الرسالة مستخدم.",http:409);
-            if(await db.Set<WalletTransaction>().AnyAsync(x=>x.Reference==key,ct))return Result("duplicate","تمت معالجة هذه الرسالة سابقاً.");
             var dir=Path.Combine(env.ContentRootPath,"Knowledge");
             var replies=JsonSerializer.Deserialize<Dictionary<string,string>>(await System.IO.File.ReadAllTextAsync(Path.Combine(dir,"assistant-replies.json"),ct))!;
             var text=Normalize(q);
@@ -65,7 +55,6 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
                 Matches("^(طلب مسود[ةه]|مسود[ةه]( طلب)?|بدي (اعمل|اقدم|انشئ) (طلب|مسود[ةه])|انشاء طلب)[ ؟?.!]*$")?"clarify":
                 !inside && Matches("الطقس|حاله الجو|انتخابات|بايثون|نكت[ةه]")?"out_of_scope":null;
             if(fixedIntent!=null)return Result(fixedIntent,replies[fixedIntent]);
-            if(quota.Balance<0.250m && quota.FreeRemaining<=0)return Result("insufficient","رصيدك غير كافٍ.");
             if(Matches("وكال[ةه] عدلي[ةه].*(لشخص|ما هي الاوراق)|غرام|عقوب|عمول.*رسمي|الاوراق (اللازم|المطلوب)|كم (ساعه|ساعة).*الدعم|رسوم (تجديد|اصدار|حكومي)") && !Matches("كيف اعترض"))
                 return Result("unknown",replies["unknown"]);
             if(Matches("بقييم|بقيم|اقيم|تقييم") && Matches("الزلم|وكيل") && !Matches("سعر|رسوم"))
@@ -178,12 +167,8 @@ public sealed class AssistantController(ApplicationDbContext db,AssistantWalletS
                     return Result("unknown",replies["unknown"]);
                 answer=string.Join("\n\n",evidence.Distinct().Select(i=>facts[i-1]));
             }
-            var code=await wallet.Charge(Uid,draft==null?"Inquiry":"Draft",key);
-            quota=await wallet.Read(Uid);
-            if(code=="INSUFFICIENT")return Result("insufficient","رصيدك غير كافٍ.");
-            if(code is not ("OK" or "DUPLICATE"))return Result("unavailable","المساعد غير متاح حالياً، حاول بعد قليل",http:503);
             cache.Set(key,new Saved(q,answer,draft),TimeSpan.FromMinutes(30));
-            return Result(code=="OK"?"ok":"duplicate",answer,draft);
+            return Result("ok",answer,draft);
         }finally{lock(Sync)gate.Busy=false;}
     }
 }

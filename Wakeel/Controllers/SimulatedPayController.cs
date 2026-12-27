@@ -8,7 +8,7 @@ namespace Wakeel.Controllers;
 
 public record BankEntry(string Reference,decimal Amount,string Recipient,string State);
 [Authorize(Roles="Client"),AutoValidateAntiforgeryToken,ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
-public class SimulatedPayController(ApplicationDbContext db,IPaymentProvider provider,PaymentService payments,PaymentSettings settings):Controller
+public class SimulatedPayController(ApplicationDbContext db,IPaymentProvider provider,PaymentService payments):Controller
 {
     string Uid=>User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     async Task<BankEntry?> Owned(string reference){
@@ -48,34 +48,9 @@ public class SimulatedPayController(ApplicationDbContext db,IPaymentProvider pro
     }
     public record AmountInput(decimal Amount);
     public class CreatedTopUp {public int Id{get;set;}public string MerchantReference{get;set;}="";public decimal Amount{get;set;}public string Status{get;set;}="";public DateTime ExpiresAt{get;set;}}
+    // Preserve reconciliation of historical top-ups; prevent new charges.
     [HttpPost("/wallet/topups")]
-    public async Task<IActionResult> Create([FromBody]AmountInput? input,[FromServices] PayPalOptions paypal,
-        [FromServices] PayPalWalletService paypalWallet){
-        if(!ModelState.IsValid || input==null || input.Amount is <1 or >50 || decimal.Round(input.Amount,3)!=input.Amount)return BadRequest(new {error="اختر مبلغاً بين 1 و50 ديناراً."});
-        if(paypal.Enabled){
-            try{return Json(await paypalWallet.Begin(Uid,input.Amount,30));}
-            catch(CheckoutException e){return Conflict(new {error=e.Message});}
-        }
-        // Keep the durable TOP reference before an external initiation whose response may be lost.
-        await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
-        if(provider.Name=="CliQ"){
-            var existing=await db.WalletTopUps.Where(t=>t.ProviderName=="CliQ" && t.UserId==Uid && t.Status=="Processing").OrderBy(t=>t.Id).FirstOrDefaultAsync();
-            if(existing!=null)return Json(new {reference=existing.MerchantReference,amount=existing.Amount,simulated=false});
-        }
-        var rows=await db.Database.SqlQuery<CreatedTopUp>($"EXEC dbo.CreateWalletTopUp {Uid},{input.Amount},{provider.Name},{settings.Timeout}").ToListAsync();
-        var row=rows.Single();
-        if(provider.Name=="CliQ")await tx.CommitAsync();
-        var merchant=provider.Name=="CliQ"?WalletSettlement.ExternalReference(row.MerchantReference):row.MerchantReference;
-        var url=new Uri("http://127.0.0.1/");
-        try{
-            var result=await provider.CreatePaymentAsync(new(merchant,row.Amount,"JOD","Wakeel Wallet",url,url,url));
-            await db.WalletTopUps.Where(t=>t.Id==row.Id).ExecuteUpdateAsync(s=>s.SetProperty(t=>t.ProviderMessageId,result.ProviderReference));
-        }catch(Exception e) when(provider.Name=="CliQ" && e is (HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or InvalidDataException or KeyNotFoundException)){
-            // Receipt is uncertain. Keep the original claim for reconciliation.
-        }
-        if(provider.Name=="Simulated")await tx.CommitAsync();
-        return Json(new {reference=row.MerchantReference,amount=row.Amount,simulated=provider.Name=="Simulated"});
-    }
+    public IActionResult Create()=>StatusCode(410,new {error="مساعد وكيل مجاني ولا يحتاج إلى شحن الرصيد."});
     [HttpPost("/wallet/topups/{reference}/status")]
     public async Task<IActionResult> Status(string reference){
         var row=await db.WalletTopUps.AsNoTracking().SingleOrDefaultAsync(t=>t.UserId==Uid && t.MerchantReference==reference && t.ProviderName==provider.Name);

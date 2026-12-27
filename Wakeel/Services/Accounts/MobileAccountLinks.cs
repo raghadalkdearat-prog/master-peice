@@ -11,6 +11,9 @@ internal static class MobileAccountLinks
         "/master-login/login.css",
         "/master-login/password-recovery.css",
         "/master-login/password-recovery.js",
+        "/shared/interface-language.css",
+        "/shared/interface-language.js",
+        "/shared/interface-language-workspaces.js",
         "/master-landing-page/assets/wakeel-mark.png"
     };
 
