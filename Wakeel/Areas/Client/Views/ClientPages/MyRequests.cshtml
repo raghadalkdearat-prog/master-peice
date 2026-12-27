@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 
 <html dir="rtl" lang="ar">
-<head>
+<head><base href="/Master-Client-Cycle/master-my-requests/my-requests.html">
 <script defer src="../../shared/service-details.js"></script>
 <meta charset="utf-8"/>
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")
@@ -20,7 +20,7 @@
 <script src="../../shared/service-catalog.js" defer></script>
 <script src="../../shared/wakeel-data.js" defer></script>
 <script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/car-ui.js" defer></script>
+<script src="../../shared/car-ui.js?v=2" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
@@ -30,15 +30,17 @@
 <script src="../../shared/payment-ui.js?v=checkout-2" defer></script>
 <script src="../../shared/review-ui.js" defer></script>
 <link rel="stylesheet" href="../../shared/client-update.css">
-<link rel="stylesheet" href="../../shared/client-assistant.css?v=paypal-wallet-1">
-<script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
+<link rel="stylesheet" href="../../shared/client-assistant.css?v=free-2">
+<script src="../../shared/client-assistant.js?v=free-3" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=6"></script>
 
 <script src="../../shared/communication-ui.js" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body>
   <div id="shared-navbar" class="landing-chrome"></div>

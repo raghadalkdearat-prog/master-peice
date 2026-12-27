@@ -2,7 +2,7 @@
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><base href="/master-register/register.html">
 <script defer src="../shared/service-details.js"></script>
   <meta charset="UTF-8">
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")
@@ -13,7 +13,7 @@
   
   
   
-  <link rel="stylesheet" href="../master-login/login.css">
+  <link rel="stylesheet" href="../master-login/login.css?v=direction-1">
   <link rel="stylesheet" href="register.css">
 <link rel="stylesheet" href="../shared/flow.css">
 <script src="../shared/account-schema.js" defer></script>
@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="../shared/sidebar.css">
 <script defer src="../shared/sidebar.js"></script>
 
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body>
   <div class="login-page register-page">
@@ -62,7 +64,7 @@
           <div class="visual-glow" aria-hidden="true"></div>
           <iframe
             class="login-lottie-frame"
-            src="https://lottie.host/embed/9f1748cf-c0db-4e84-b1a2-693c0884e627/1tC9XekUi0.lottie"
+            src="/master-login/auth-illustration.html"
             title="أنيميشن وكيل"
             loading="lazy"
             scrolling="no"

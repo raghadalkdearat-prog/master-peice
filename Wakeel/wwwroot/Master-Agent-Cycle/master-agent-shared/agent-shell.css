@@ -123,3 +123,19 @@
 @media(max-width:760px){.agent-app .dashboard{padding:24px 14px}.agent-app .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.agent-app .metric-number{font-size:27px}.agent-app .metric-context{display:none}.agent-app .request-cards{grid-template-columns:1fr}.agent-app .filters{padding:0 17px 18px}.agent-app .filters label{min-width:130px;flex:1}.agent-app .panel-body{padding:0 17px 18px}.agent-app .notice{flex-wrap:wrap}.agent-app .create-banner{padding:24px;gap:20px}.agent-app .banner-visual{display:none}.agent-app .panel-heading{flex-wrap:wrap}.agent-app .agent-stack{gap:18px}}
 @media(max-width:480px){.agent-app .form-grid,.agent-app .check-grid{grid-template-columns:1fr}.agent-app .action-row .button{flex:1}.agent-app .card-footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.agent-app *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.agent-app{scroll-behavior:auto}}
+
+/* English workspace content follows the document direction. */
+html[lang="en"][dir="ltr"] body.agent-app :is(.app-shell, dialog, .wk-agent-chat-panel, .wk-sidebar) {
+  direction: ltr;
+}
+html[lang="en"][dir="ltr"] body.agent-app :is(table, .ticket-item, .metric-number) {
+  text-align: start;
+}
+html[lang="en"][dir="ltr"] body.agent-app .chat-message.client {
+  margin-right: 0;
+  margin-inline-end: auto;
+}
+html[lang="en"][dir="ltr"] body.agent-app .document-art span {
+  margin-right: 0;
+  margin-inline-end: auto;
+}

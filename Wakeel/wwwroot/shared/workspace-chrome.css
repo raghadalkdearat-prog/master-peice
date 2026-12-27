@@ -1,0 +1,55 @@
+/* Agent/admin workspaces begin directly beside the full-height sidebar. */
+body.agent-app #shared-navbar,
+body.admin-app #shared-navbar { display: none !important; }
+body.agent-app .app-shell,
+body.admin-app .app-shell { min-height: 100dvh; }
+body.agent-app .wk-sidebar,
+body.admin-app .wk-sidebar { --wk-navbar-height: 0px; }
+body.agent-app .dashboard,
+body.admin-app .dashboard { padding-top: 32px; }
+body:is(.agent-app,.admin-app) .wk-sidebar-links > .wk-nav-group:first-child > h2 {
+  display: none;
+}
+body:is(.agent-app,.admin-app) .wk-sidebar .logout:is(:hover,:focus-visible) {
+  color: #b91c1c;
+}
+html[data-theme="dark"] body:is(.agent-app,.admin-app) .wk-sidebar .logout:is(:hover,:focus-visible) {
+  color: #fca5a5;
+}
+/* Sidebar messages open a compact inbox beside the navigation. */
+.wk-sidebar #wakeelChatButton.wk-agent-chat-side { margin-top:auto; border-top:1px solid var(--color-border); border-radius:10px; position:relative; }
+.wk-sidebar:has(.wk-agent-chat-side) .logout { margin-top:0; }
+.wk-sidebar .wk-agent-chat-side[aria-expanded="true"] { background:#eaf1ff; color:#2563eb; }
+.wk-sidebar .wk-agent-chat-side .chat-count { position:static; margin-inline-start:auto; display:grid; place-items:center; padding:0 5px; }
+.wk-sidebar .wk-agent-chat-side .chat-count[hidden] { display:none; }
+.wk-agent-chat-panel {
+  position:fixed; inset:auto; margin:0; padding:0; width:min(400px,calc(100vw - 24px));
+  max-height: min(520px,calc(100dvh - 24px)); overflow:hidden;
+  border:1px solid #dce6f3; border-radius:20px; background:#fff; color:#163a5f;
+  box-shadow:0 20px 60px #102c4930; font-family:var(--font-arabic);
+}
+.wk-agent-chat-panel:popover-open { display:flex; flex-direction:column; }
+.wk-agent-chat-panel::backdrop { background:transparent; }
+.wk-agent-chat-panel > header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; border-bottom:1px solid #e5edf5; }
+.wk-agent-chat-panel h2 { margin:0; font-size:17px; color:inherit; }
+.wk-agent-chat-panel header button { display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; border-radius:9px; background:#f0f5fb; color:inherit; font-size:23px; cursor:pointer; }
+.wk-agent-chat-threads { min-height:0; overflow:auto; overscroll-behavior:contain; }
+.wk-chat-preview { width:100%; display:flex; align-items:flex-start; gap:12px; text-align:start; border:0; border-bottom:1px solid #eaf0f6; padding:17px 20px; background:#fff; color:inherit; font:inherit; cursor:pointer; }
+.wk-chat-preview:last-child { border-bottom:0; }
+.wk-chat-preview:hover,.wk-chat-preview.has-unread { background:#f0f7fb; }
+.wk-chat-avatar { width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:12px; background:#e6f3f6; color:#137e8a; font-size:17px; font-weight:700; }
+.wk-chat-preview-copy { display:grid; gap:5px; flex:1; min-width:0; }
+.wk-chat-preview-copy strong { font-size:14px; }
+.wk-chat-preview-copy :is(small,.wk-chat-preview-request) { font-size:12px; color:#647d96; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wk-chat-preview-copy time { font-size:11px; color:#8296ad; }
+.wk-chat-preview-count { flex:none; display:grid; place-items:center; min-width:20px; height:20px; padding:0 4px; background:#149fa8; color:white; border-radius:999px; font-size:11px; }
+.wk-chat-preview-empty { padding:24px; font-size:13px; line-height:1.8; margin:0; }
+.wk-agent-chat-panel :is(button):focus-visible { outline:2px solid #2563eb; outline-offset:-3px; }
+html[data-theme="dark"] .wk-agent-chat-panel { background:#142235; border-color:#30455f; color:#e6edf7; }
+html[data-theme="dark"] .wk-agent-chat-panel > header { border-color:#30455f; }
+html[data-theme="dark"] .wk-agent-chat-panel header button { background:#20354c; color:#e6edf7; }
+html[data-theme="dark"] .wk-chat-preview { background:#142235; color:#e6edf7; border-color:#30455f; }
+html[data-theme="dark"] .wk-chat-preview:is(:hover,.has-unread) { background:#1d3549; }
+html[data-theme="dark"] .wk-chat-preview-copy :is(small,.wk-chat-preview-request,time) { color:#adc1d6; }
+html[data-theme="dark"] .wk-chat-avatar { background:#204551; color:#84e0de; }
+@media(max-width:900px) { body.agent-app .dashboard,body.admin-app .dashboard { padding-top:16px; } }

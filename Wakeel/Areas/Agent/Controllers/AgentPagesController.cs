@@ -7,30 +7,30 @@ namespace Wakeel.Areas.Agent.Controllers;
 [Area("Agent")]
 public class AgentPagesController : Controller
 {
-    [HttpGet("/Master-Agent-Cycle/master-agent-dash/dashboard.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Dashboard() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-my-requests/my-requests.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult MyRequests() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-notifications/notifications.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Notifications() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-payments/payments.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Payments() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-profile-settings/profile.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Profile() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-request-details/request-details.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult RequestDetails() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-requests/requests.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Requests() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-reviews/reviews.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Reviews() => View();
 
-    [HttpGet("/Master-Agent-Cycle/master-agent-support/support.html")]
+    [HttpGet("/[controller]/[action]")]
     public IActionResult Support() => View();
 }

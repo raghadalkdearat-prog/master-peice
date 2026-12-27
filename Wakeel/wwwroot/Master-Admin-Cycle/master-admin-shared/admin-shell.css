@@ -25,3 +25,11 @@
 @media(max-width:760px){.admin-app .banner-visual{display:none}.admin-app .search-summary{padding:0 17px 14px}}
 @media(max-width:540px){.admin-app .permission-grid,.admin-app .detail-meta{grid-template-columns:1fr}}
 .admin-app .dashboard{margin-block:0}
+
+/* English admin pages and dialogs follow the document direction. */
+html[lang="en"][dir="ltr"] body.admin-app :is(.app-shell, dialog, .wk-sidebar, .wk-agent-chat-panel) {
+  direction: ltr;
+}
+html[lang="en"][dir="ltr"] body.admin-app :is(table, .ticket-item, .metric-number) {
+  text-align: start;
+}

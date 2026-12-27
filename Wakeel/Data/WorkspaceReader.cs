@@ -17,7 +17,7 @@ public sealed class WorkspaceReader(ApplicationDbContext db, Wakeel.Services.Pay
     public async Task<object> LandingAsync(){
         var visible=db.Requests.AsNoTracking().Where(r=>r.Visibility=="Visible" && r.DeletedAt==null);
         var ratings=await db.Reviews.AsNoTracking().Where(v=>v.Visibility=="Visible" && v.Request.Visibility=="Visible" && v.Request.Status=="Completed" && v.Request.DeletedAt==null)
-            .OrderByDescending(v=>v.CreatedAt).Take(4).Select(v=>new{request=v.RequestId.ToString(),v.RequestId,rating=v.Rating,title=v.Title,comment=v.Comment,date=v.CreatedAt,visibility="visible"}).ToListAsync();
+            .OrderByDescending(v=>v.CreatedAt).Take(4).Select(v=>new{request=v.RequestId.ToString(),v.RequestId,authorName=db.Users.Where(u=>u.Id==v.Request.ClientUserId).Select(u=>u.FullName).FirstOrDefault(),rating=v.Rating,title=v.Title,comment=v.Comment,date=v.CreatedAt,visibility="visible"}).ToListAsync();
         var ids=ratings.Select(v=>v.RequestId).ToArray();
         var requests=await visible.Where(r=>r.Status=="Published").OrderByDescending(r=>r.UpdatedAt).Take(4).Concat(visible.Where(r=>ids.Contains(r.Id)))
             .Select(r=>new {id=r.Id.ToString(),title=r.Title,type=Code(r.ServiceType),status=r.Status.ToLower(),city=r.ProvinceId,date=r.CreatedAt,updatedAt=r.UpdatedAt,visibility="visible",displayNumber=r.RequestNumber}).ToListAsync();
@@ -116,7 +116,8 @@ public sealed class WorkspaceReader(ApplicationDbContext db, Wakeel.Services.Pay
                     deliveryReply=reply?.Reason,deliveryDecision=decision==null?null:new {decision.Reason,decision.AfterJson},
                     deliveredAt=deliveryVisible?r.DeliveredAt:null,deliveryNote=deliveryVisible?r.DeliveryNote:null,proofId=deliveryVisible?r.DeliveryProofId?.ToString():null,deliveryObjection=deliveryVisible?r.DeliveryObjection:null,description=r.Description, city=r.ProvinceId, ministryId=r.Department?.MinistryId,ministry=r.Department?.Ministry.Name,
                     departmentId=r.DepartmentId, department=r.Department?.Name,serviceId=r.CatalogueServiceId??"other",category=r.Department?.Ministry.Name??r.ServiceType,
-                    priority=Code(r.Priority),budget=r.Budget??0,targetDays=r.TargetDays,deadline=r.Deadline,date=r.CreatedAt,updatedAt=r.UpdatedAt,
+                    priority=Code(r.Priority),budget=r.Budget??0,targetDays=r.TargetDays,deadline=r.Deadline,
+                    durationFromCreationDays=RequestDeadline.DurationDays(r),date=r.CreatedAt,updatedAt=r.UpdatedAt,
                     status=Code(r.Status),visibility=Code(r.Visibility),stage=r.ExecutionStage,selected=offers.FirstOrDefault(o=>o.RequestId==r.Id && o.Status=="Accepted")?.Id.ToString(),
                     payment=payments.OrderBy(p=>p.Id).LastOrDefault(p=>p.RequestId==r.Id && (p.Status!="Cancelled" || cancelledBeforePayment))?.Id.ToString(),applicationUrl=r.ApplicationUrl,
                     sessionAt=offers.FirstOrDefault(o=>o.RequestId==r.Id && o.Status=="Accepted")?.SessionAt is DateTime sessionUtc ? new DateTimeOffset(DateTime.SpecifyKind(sessionUtc, DateTimeKind.Utc)) : (DateTimeOffset?)null, durationMinutes=r.DurationMinutes,
@@ -144,7 +145,7 @@ public sealed class WorkspaceReader(ApplicationDbContext db, Wakeel.Services.Pay
             notifications=await db.Notifications.AsNoTracking().Where(n=>n.RecipientUserId==uid).OrderByDescending(n=>n.Id).Select(n=>new {id=n.Id.ToString(),role,type=n.Type.ToLower(),title=n.Title.Replace("تم استرداد كامل الدفعة تجريبياً","تم تسجيل استرداد كامل الدفعة"),body=n.Body,request=n.RequestId.ToString(),ticket=n.SupportTicketId.ToString(),date=n.CreatedAt,read=n.ReadAt!=null,recipient=uid}).ToListAsync(),
             supportTickets=tickets.Select(t=>new {id=t.Id.ToString(),number=t.TicketNumber,owner=t.OwnerUserId,events=Array.Empty<object>(),subject=t.Subject,description=t.Description,request=t.RequestId?.ToString(),category=Code(t.Category),reason=Code(t.ReasonCode),status=Code(t.Status),priority=Code(t.Priority),date=t.CreatedAt,updatedAt=t.UpdatedAt,messages=messages.Where(m=>m.SupportTicketId==t.Id).Select(Msg)}),
             reviews=await db.Reviews.AsNoTracking().Where(r=>ids.Contains(r.RequestId) && (admin || r.Visibility=="Visible")).Select(r=>new {id=r.Id.ToString(),request=r.RequestId.ToString(),client=r.Request.ClientUserId,agent=r.Request.Offers.Where(o=>o.Status=="Accepted").Select(o=>o.AgentUserId).FirstOrDefault(),score=r.Rating,rating=r.Rating,title=r.Title,comment=r.Comment,visibility=r.Visibility.ToLower(),date=r.CreatedAt}).ToListAsync(),
-            activity=admin ? await db.AuditLogs.AsNoTracking().OrderByDescending(a=>a.Id).Select(a=>new {id=a.Id.ToString(),actor=a.ActorUserId,action=a.Action,entity=a.EntityName,target=a.RecordId,reason=a.Reason,date=a.CreatedAt}).ToListAsync():[],
+            activity=admin ? await db.AuditLogs.AsNoTracking().OrderByDescending(a=>a.Id).Select(a=>new {id=a.Id.ToString(),actor=a.ActorUserId,action=a.Action,entity=a.EntityName,target=a.RecordId,reason=a.Reason,date=a.CreatedAt,beforeJson=a.BeforeJson,afterJson=a.AfterJson}).ToListAsync():[],
             categories=admin?await db.ServiceCategories.AsNoTracking().OrderBy(s=>s.SortOrder).Select(s=>new {id=s.Id.ToString(),name=s.Name,status=s.Status.ToLower(),order=s.SortOrder}).ToListAsync():[]
         };
     }

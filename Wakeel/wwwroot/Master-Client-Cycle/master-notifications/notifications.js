@@ -35,7 +35,7 @@
       return `<article class="notice-item ${n.read?"is-read":"is-unread"}" data-id="${escapeHTML(n.id)}">
         <span class="notice-item-icon ${k.color}"><svg><use href="#${k.symbol}"/></svg></span>
         <div class="notice-item-body"><div class="notice-item-head"><span class="notice-type">${k.label}</span><time datetime="${escapeHTML(n.date)}">${formatDate(n.date)}</time></div>
-        <h3>${escapeHTML(n.title)}${!n.read?'<i class="notice-unread-dot" aria-label="غير مقروء"></i>':""}</h3><p>${escapeHTML(n.body)}</p>
+        <h3${n.type==="admin"?' translate="no"':""}>${escapeHTML(n.title)}${!n.read?'<i class="notice-unread-dot" aria-label="غير مقروء"></i>':""}</h3><p translate="no">${escapeHTML(n.body)}</p>
         ${href?`<a href="${href}" data-open="${escapeHTML(n.id)}" class="notice-go">${n.type==="support"?"فتح التذكرة":n.type==="message"?"فتح الرسائل":"فتح المعاملة"} <svg><use href="#i-arrow"/></svg></a>`:""}</div>
         <div class="notice-item-actions"><button type="button" data-toggle="${escapeHTML(n.id)}" title="${n.read?"تحديد كغير مقروء":"تحديد كمقروء"}" aria-label="${n.read?"تحديد كغير مقروء":"تحديد كمقروء"}">${n.read?'<svg><use href="#i-bell"/></svg>':'<svg><use href="#i-check"/></svg>'}</button><button type="button" data-delete="${escapeHTML(n.id)}" title="حذف الإشعار" aria-label="حذف الإشعار"><svg><use href="#i-x"/></svg></button></div>
       </article>`;

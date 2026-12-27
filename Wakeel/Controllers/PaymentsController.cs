@@ -62,7 +62,7 @@ public class PaymentsController(PaymentService service,IPaymentProvider provider
         string? ClientId,string? ActiveOrder,bool CapturePending,bool Ready);
 
     [HttpGet("/payments/paypal/{id:long}")]
-    public async Task<IActionResult> PayPal(long id)
+    public async Task<IActionResult> PayPal(long id, bool embedded = false)
     {
         if(!paypal.Enabled)return NotFound();
         var p=await db.Payments.AsNoTracking().Include(x=>x.Request).Include(x=>x.PaymentAttempts)
@@ -73,10 +73,13 @@ public class PaymentsController(PaymentService service,IPaymentProvider provider
         if(p.Status is ("Paid" or "Refunded") && attempt?.Status!="Paid")return NotFound();
         var ready=paypal.Ready && p.Request.Status=="AwaitingPayment" && p.Request.Visibility=="Visible" &&
             (p.Status=="Pending" || p.Status=="Processing" && attempt!=null);
-        return View("~/Views/PayPal/Checkout.cshtml",new PayPalPage(p.Id,p.RequestId,p.Request.RequestNumber,p.Request.Title,
+        var page = new PayPalPage(p.Id,p.RequestId,p.Request.RequestNumber,p.Request.Title,
             p.AgentAmount,p.OfficialFees,p.ServiceFee,p.TotalAmount!.Value,attempt?.ProviderAmount??paypal.Quote(p.TotalAmount.Value),
             p.Status,p.ReceiptNumber,ready?paypal.ClientId:null,attempt?.Status=="Processing"?attempt.ProviderReference:null,
-            attempt?.Status=="Processing" && attempt.MessageId!=null,ready));
+            attempt?.Status=="Processing" && attempt.MessageId!=null,ready);
+        if (!embedded) return View("~/Views/PayPal/Checkout.cshtml",page);
+        ViewData["EmbeddedCheckout"] = true;
+        return PartialView("~/Views/PayPal/_CheckoutContent.cshtml",page);
     }
 
     public record PayPalApproval(string? Order);

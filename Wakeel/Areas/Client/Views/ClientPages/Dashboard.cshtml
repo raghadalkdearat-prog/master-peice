@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 <html dir="rtl" lang="ar">
-<head>
+<head><base href="/Master-Client-Cycle/master-client-dash/client-dash.html">
 <script defer src="../../shared/service-details.js"></script>
 <meta charset="utf-8"/>
 @await Html.PartialAsync("~/Views/Shared/_Catalogue.cshtml")
@@ -19,7 +19,7 @@
 <script src="../../shared/service-catalog.js" defer></script>
 <script src="../../shared/wakeel-data.js" defer></script>
 <script src="../../shared/daleel-ui.js" defer></script>
-<script src="../../shared/car-ui.js" defer></script>
+<script src="../../shared/car-ui.js?v=2" defer></script>
 <link rel="stylesheet" href="../../shared/car.css">
 <script src="../../shared/demo-session.js" defer></script>
 <script src="../../shared/contact-config.js" defer></script>
@@ -30,15 +30,17 @@
 <script src="../../shared/review-ui.js" defer></script>
 <link rel="stylesheet" href="../../shared/client-update.css">
 <link rel="stylesheet" href="../../shared/client-refresh.css">
-<link rel="stylesheet" href="../../shared/client-assistant.css?v=paypal-wallet-1">
-<script src="../../shared/client-assistant.js?v=paypal-wallet-1" defer></script>
+<link rel="stylesheet" href="../../shared/client-assistant.css?v=free-2">
+<script src="../../shared/client-assistant.js?v=free-3" defer></script>
 <link rel="stylesheet" href="../../shared/design-tokens.css">
 <link rel="stylesheet" href="../../shared/sidebar.css">
-<script defer src="../../shared/sidebar.js"></script>
+<script defer src="../../shared/sidebar.js?v=6"></script>
 
 <script src="../../shared/communication-ui.js" defer></script>
 <script src="../../shared/documents-ui.js" defer></script>
 <script src="../../shared/session-reminders.js" defer></script>
+
+@await Html.PartialAsync("~/Views/Shared/_InterfaceLanguage.cshtml")
 </head>
 <body>
     <div id="shared-navbar" class="landing-chrome"></div>
@@ -114,7 +116,6 @@
 <section class="panel news-panel" id="updates"><div class="panel-heading"><div><h2>آخر التحديثات</h2><p>لا يفوتك أي جديد.</p></div><svg class="muted-icon"><use href="#i-bell"></use></svg></div><div class="update"><span class="update-icon blue"><svg><use href="#i-offer"></use></svg></span><div><strong>لديك 3 عروض جديدة</strong><p>على معاملة تجديد السجل التجاري</p><small>قبل ساعتين</small></div></div><div class="update"><span class="update-icon green"><svg><use href="#i-message"></use></svg></span><div><strong>رسالة جديدة من أحمد</strong><p>تم استلام المستندات وبدأ العمل</p><small>أمس</small></div></div></section>
 </div>
 </div>
-<div class="demo-note">الأرقام والطلبات المعروضة أمثلة تصميمية. سنربطها ببيانات الحساب الحقيقية عند بناء الـBackend.</div>
 </main>
 </div>
 </div>
@@ -124,7 +125,7 @@
  <script src="../shared/shared.js" defer></script>
 
 <script defer="True" src="../wakeel-client-links.js"></script>
-<script src="client-dash.js" defer></script></body>
+<script src="client-dash.js?v=3" defer></script></body>
 </html>
 
 

@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.RateLimiting;
 using Wakeel.Data;
@@ -18,7 +20,6 @@ if(mobileAccountOrigin!=null)
 builder.Services.AddControllersWithViews();
 builder.Services.AddAntiforgery(options=>options.Cookie.SecurePolicy=CookieSecurePolicy.SameAsRequest);
 builder.Services.AddMemoryCache();
-builder.Services.AddScoped<Wakeel.Services.Assistant.AssistantWalletStore>();
 builder.Services.AddHttpClient<Wakeel.Services.Assistant.OllamaAssistantClient>(c=>{
     c.BaseAddress=new Uri(builder.Configuration["Assistant:Ollama:BaseUrl"]!);c.Timeout=TimeSpan.FromSeconds(60);
 });
@@ -38,6 +39,23 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Tokens.EmailConfirmationTokenProvider = "WakeelPasswordRecovery";
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders()
   .AddTokenProvider<PasswordRecoveryTokenProvider>("WakeelPasswordRecovery");
+var google = builder.Configuration.GetSection("Authentication:Google");
+if (!string.IsNullOrWhiteSpace(google["ClientId"]) && !string.IsNullOrWhiteSpace(google["ClientSecret"]))
+{
+    builder.Services.AddAuthentication().AddGoogle(options =>
+    {
+        options.ClientId = google["ClientId"]!;
+        options.ClientSecret = google["ClientSecret"]!;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.ClaimActions.MapJsonKey("google_email_verified", "email_verified");
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.HandleResponse();
+            context.Response.Redirect("/account/google/failed");
+            return Task.CompletedTask;
+        };
+    });
+}
 builder.Services.Configure<PasswordRecoveryTokenOptions>(options => {
     options.Name = "WakeelPasswordRecovery";
     options.TokenLifespan = TimeSpan.FromMinutes(30);
@@ -45,6 +63,14 @@ builder.Services.Configure<PasswordRecoveryTokenOptions>(options => {
 builder.Services.AddScoped<PasswordRecoveryMail>();
 builder.Services.AddRateLimiter(options => {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("offer-comparison", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {
+            PermitLimit = 20, Window = TimeSpan.FromMinutes(1)
+        }));
+    options.AddPolicy("public-contact", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {
+            PermitLimit = 5, Window = TimeSpan.FromMinutes(15)
+        }));
     options.AddPolicy("password-recovery", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions {
             PermitLimit = 12, Window = TimeSpan.FromMinutes(15)
@@ -112,6 +138,47 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+var legacyPages = new Microsoft.AspNetCore.Rewrite.RewriteOptions();
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-audit/audit\.html$", "/AdminPages/Audit", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-dash/dashboard\.html$", "/AdminPages/Dashboard", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-notifications/notifications\.html$", "/AdminPages/Notifications", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-payments/payments\.html$", "/AdminPages/Payments", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-request-details/request-details\.html$", "/AdminPages/RequestDetails", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-requests/requests\.html$", "/AdminPages/Requests", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-services/services\.html$", "/AdminPages/Services", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-settings/settings\.html$", "/AdminPages/Settings", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-support/support\.html$", "/AdminPages/Support", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Admin-Cycle/master-admin-users/users\.html$", "/AdminPages/Users", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-dash/dashboard\.html$", "/AgentPages/Dashboard", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-my-requests/my-requests\.html$", "/AgentPages/MyRequests", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-notifications/notifications\.html$", "/AgentPages/Notifications", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-payments/payments\.html$", "/AgentPages/Payments", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-profile-settings/profile\.html$", "/AgentPages/Profile", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-request-details/request-details\.html$", "/AgentPages/RequestDetails", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-requests/requests\.html$", "/AgentPages/Requests", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-reviews/reviews\.html$", "/AgentPages/Reviews", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Agent-Cycle/master-agent-support/support\.html$", "/AgentPages/Support", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-car/car\.html$", "/ClientPages/Car", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-client-dash/client-dash\.html$", "/ClientPages/Dashboard", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-creat-request/creat-request\.html$", "/ClientPages/CreateRequest", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-daleel/daleel\.html$", "/ClientPages/Daleel", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-my-requests/my-requests\.html$", "/ClientPages/MyRequests", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-notifications/notifications\.html$", "/ClientPages/Notifications", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-payments/payments\.html$", "/ClientPages/Payments", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-posted-requests/posted-requests\.html$", "/ClientPages/PostedRequests", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-profile-settings/profile\.html$", "/ClientPages/Profile", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-property/property\.html$", "/ClientPages/Property", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-request-details/request-details\.html$", "/ClientPages/RequestDetails", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-Reviews/reviews\.html$", "/ClientPages/Reviews", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/master-Support-Help/support\.html$", "/ClientPages/Support", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/shared/footer\.html$", "/ClientPages/Footer", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^Master-Client-Cycle/shared/nav\.html$", "/ClientPages/Nav", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^master-landing-page/landing\.html$", "/Public/Landing", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^about$", "/Public/About", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^contact$", "/Public/Contact", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^master-login/login\.html$", "/Public/Login", StatusCodes.Status302Found);
+legacyPages.AddRedirect(@"^master-register/register\.html$", "/Public/Register", StatusCodes.Status302Found);
+app.UseRewriter(legacyPages);
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();

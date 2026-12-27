@@ -1,0 +1,84 @@
+.service-gallery {
+  display: flex;
+  gap: 10px;
+}
+
+.service-gallery-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: clamp(340px, 37vw, 490px);
+  border-radius: 16px;
+  background: #163a5f;
+  transition: flex-grow .35s ease;
+}
+
+.service-gallery-item[open] { flex-grow: 2.5; }
+
+.service-gallery-item img,
+.service-gallery-item::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.service-gallery-item img { object-fit: cover; }
+.service-gallery-item::before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(180deg, #102d49ed, transparent 40%);
+}
+
+.service-gallery-item summary {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 12px;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+.service-gallery-item summary::-webkit-details-marker { display: none; }
+.service-gallery-item summary:focus-visible { outline: 3px solid #7dd3fc; outline-offset: -5px; }
+.service-gallery-item summary > [aria-hidden] { flex: none; }
+.service-gallery-item[open] summary { justify-content: start; padding-inline: 22px; text-align: start; }
+
+.service-gallery-copy {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 22px;
+  inset-block-end: 22px;
+  pointer-events: none;
+}
+
+.service-gallery-copy p { margin: 0 0 12px; color: #fff; line-height: 1.6; }
+.service-gallery-copy .btn { pointer-events: auto; }
+
+@media (max-width: 760px) {
+  .service-gallery { flex-direction: column; }
+  .service-gallery-item, .service-gallery-item[open] { flex: none; }
+  .service-gallery-item { block-size: 72px; }
+  .service-gallery-item[open] { block-size: 300px; }
+  .service-gallery-item summary { justify-content: start; padding-inline: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-gallery-item { transition: none; }
+}
+
+.service-gallery-item img { z-index: -2; }
+.service-gallery-item summary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #102d49ed, transparent 40%); }
+.service-gallery-item::before { content: none; }
+
+.service-gallery-item[open] summary::before { background: linear-gradient(180deg, #102d49ed, transparent 40%, transparent 58%, #102d49bd); }

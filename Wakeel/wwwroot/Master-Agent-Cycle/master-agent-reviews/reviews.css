@@ -1,1 +1,11 @@
-/* التقييمات: shared client visual language lives in agent-shell.css. */
+#reviewsList .agent-review-entry{display:grid;gap:14px}
+.agent-review-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+#reviewsList .agent-review-heading h3{font-size:1.12rem;margin:0;color:inherit}
+#reviewsList .agent-review-heading p{margin:3px 0 0;color:var(--color-muted)}
+.agent-review-score{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:9px;background:#fff3d6;color:#804500}
+.agent-review-score .stars{color:inherit;letter-spacing:1px}
+#reviewsList .agent-review-copy{background:var(--color-canvas);border-inline-start:3px solid #7ca8e7;border-radius:8px;padding:11px 14px;color:inherit}
+#reviewsList .agent-review-copy p{color:inherit;margin:0;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap}
+#reviewsList .agent-review-copy strong{display:block;margin-block-end:4px}
+#reviewsList .agent-review-entry .text-action{justify-self:start}
+html[data-theme="dark"] .agent-review-score{background:#453318;color:#ffcf76}

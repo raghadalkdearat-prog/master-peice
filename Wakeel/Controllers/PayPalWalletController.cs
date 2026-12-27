@@ -14,7 +14,7 @@ public sealed class PayPalWalletController(PayPalWalletService wallet,ILogger<Pa
     private string Uid=>User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     [HttpPost("order")]
-    public Task<IActionResult> Order(string reference)=>Run(async()=>new {order=await wallet.Create(reference,Uid)});
+    public IActionResult Order(string reference)=>StatusCode(410,new {error="مساعد وكيل مجاني ولا يحتاج إلى شحن الرصيد."});
 
     [HttpPost("capture")]
     public Task<IActionResult> Capture(string reference,[FromBody] Approval? approval)=>

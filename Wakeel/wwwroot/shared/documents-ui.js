@@ -2,7 +2,7 @@
 const D=WakeelData,U=WakeelFlow;
 const id=new URLSearchParams(location.search).get("id");
 function render(){
- if(!location.pathname.includes("Master-Admin") || !window.AdminData?.can("requests.view"))return;
+ if(!new URL(document.baseURI).pathname.includes("Master-Admin") || !window.AdminData?.can("requests.view"))return;
  const anchor=document.getElementById("documentList"),r=D.request(id);
  if(!anchor || !r)return;
  const files=r.documents||[];
